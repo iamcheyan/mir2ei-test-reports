@@ -4,7 +4,7 @@
 
 | 项目 / 模块 | 测试计划 | 测试记录 |
 |---|---|---|
-| Zircon / M00 环境与三端准备、M04 聊天社交 | [M00 环境计划](plans/zircon/m00-environment.md) / [M04 三端聊天计划](plans/zircon/m04-three-client-chat.md) | [M00 隔离构建 r01](reports/zircon/m00-environment/2026-12-03-hx90-build-r01/README.md) / [M04 门槛复查 r02](https://github.com/iamcheyan/mir2ei-test-reports/blob/qa/zircon-m04-hx90-blocked-r01/reports/zircon/m04-three-client-chat/2026-12-03-hx90-blocked-r02/README.md) |
+| Zircon / M00 环境与三端准备、M04 聊天社交 | [M00 环境计划](plans/zircon/m00-environment.md) / [M04 三端聊天计划](plans/zircon/m04-three-client-chat.md) | [M00 隔离构建 r01](reports/zircon/m00-environment/2026-12-03-hx90-build-r01/README.md) / [M00 资源交接 r02](reports/zircon/m00-environment/2026-12-03-hx90-handoff-r02/README.md) / [M04 门槛复查 r02](https://github.com/iamcheyan/mir2ei-test-reports/blob/qa/zircon-m04-hx90-blocked-r01/reports/zircon/m04-three-client-chat/2026-12-03-hx90-blocked-r02/README.md) |
 | Zircon / NPC 商店 | — | [普通玩家出售木剑](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md) |
 
 [Zircon 历史测试与截图索引](reports/zircon/legacy/2026-12-03-source-migration/README.md)
