@@ -4,6 +4,7 @@
 - 任务日志复用同一 QuestInfo/QuestTask 文本；本轮通过共享格式化与名称断言覆盖该消费路径，不登录或执行实际任务操作。
 - NPC 任务起止位置也包括 `NPCInfo.RegionName` 的地图名、文件码和 `MapRegion.Description`；中文翻译地图/区域文本并保留文件码，英文逐字回退。
 - F700 背景的英文烘焙页签也纳入视觉验收；NPC 任务详情与经典任务窗需按当前语言覆盖标签，长说明/目标在面板内换行且不压住右侧装饰。
+- 经典 QuestDialog 页签/列表行按 F700 200px 几何验收；移除超长操作提示，任务标题不得溢出右侧装饰。
 - 当前 System.db 有 38 条 QuestInfo、46 条全局 QuestTask；45 条挂接到任务并可显示。剩余 #35 无 Quest、目标、怪物或说明，不可由任务 UI 到达；报告记录此孤立行。
 - 对应源码版本或分支：Zircon `fix/npc-dialog-layout-20261202`；计划对应当前 QuestInfo / QuestTask 数据显示路径，源码提交 SHA 在报告中记录。
 - 测试环境、客户端数量、角色与数据准备：HX90/Linux；一个 Godot 客户端审计进程，不启动 ServerCore、不登录、不连接服务端。每个语言态使用全新临时 XDG 目录和只读临时 System.db 副本，显式设置 `MIR3_EI_ROOT` 指向副本根目录。审计覆盖当前库所有 QuestInfo/QuestTask，并用确定性任务样例覆盖当前库缺少的任务类型或进度分支。截图裁剪到任务窗口，不含账号、聊天或个人资料。
@@ -13,7 +14,7 @@
 |---|---|---|---|
 | QUEST-TEXT-ZH-01 | 中文态遍历当前 System.db 中全部可见任务名、叙述字段、任务类型、目标及进度文本；覆盖 KillMonster、GainItem、VisitRegion、目标来源/地图、完成状态。 | 所有客户端生成的固定词语为中文；数据库驱动文本按映射显示中文；道具、怪物、NPC、地图名使用既有本地化映射；数字和占位符值正确。 | 中英文审计断言、脱敏后的任务窗口截图、覆盖计数。 |
 | QUEST-TEXT-JOURNAL-01 | 对当前任务数据核验任务日志消费的 QuestName、QuestType、叙述和目标格式化值。 | 名称、类型及共享文本本地化，英文态仍逐字回退到原值。 | 只含条数与结果的本地化断言摘要。 |
-| QUEST-TEXT-ART-01 | 800×600 查看 NPC 任务详情与经典 F700 任务窗。 | F700 页签以中文显示；长说明/目标在文字区内换行，不遮挡右侧装饰。 | 逐张复核的任务窗口截图。 |
+| QUEST-TEXT-ART-01 | 800×600 查看 NPC 任务详情与经典 F700 任务窗。 | F700 页签以中文显示；说明/目标在文字区换行且不遮挡右侧装饰；QuestDialog 行文本保持在 200px 内。 | 逐张复核的任务窗口截图。 |
 | QUEST-TEXT-EN-01 | 英文态对相同数据和任务分支执行审计。 | 数据库文本及任务语句逐字保留英文回退，任务数量/进度格式正确。 | 英文回退断言及必要的裁剪截图。 |
 | QUEST-TEXT-DATA-01 | 遍历 QuestInfo 的 QuestName、AcceptText、ProgressText、CompletedText、ArchiveText 与 QuestTask 的 MobDescription / MonsterDetails / RegionParameter。 | 当前 System.db 的每个可见原文都有明确的中文映射或已是中文；英语输出与源值相同；无漏审记录。 | 只含条数与映射覆盖结果的审计摘要，不公开原始数据库或日志。 |
 | QUEST-TEXT-LOC-01 | 遍历全部 QuestInfo 的起始/交付 NPC 区域名。 | 中文地图名和区域名已本地化、原数字文件码保留；英文态等于 `NPCInfo.RegionName` 原文。 | 只含条数和结果的本地化断言摘要。 |
