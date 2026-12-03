@@ -7,5 +7,6 @@
 | Zircon / M00 与 M04 三端联机、私聊及社交 | [三端聊天与社交计划](plans/zircon/m04-three-client-chat.md) | 等待首轮实测 |
 | Zircon / NPC 商店 | — | [普通玩家出售木剑](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md) |
 | Zircon / NPC 商店复测 | [普通玩家出售 r02 计划](plans/zircon/npc-shops-ordinary-weapon-sale-r02.md) | [普通玩家出售木剑 r02](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale-r02/README.md) |
+| Zircon / PC 经典界面中文覆盖 | [经典 UI 中文覆盖计划](plans/zircon/pc-classic-ui-chinese-overlays.md) | [F700/F201/F950 覆盖与复测](reports/zircon/classic-ui-chinese/2026-12-03-f700-f201-f950/README.md) |
 
 [归档与派单规则](AGENTS.md) · [计划模板](templates/plan.md) · [报告模板](templates/report.md)
