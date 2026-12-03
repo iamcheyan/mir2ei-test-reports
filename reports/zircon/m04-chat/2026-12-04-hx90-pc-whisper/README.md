@@ -8,6 +8,7 @@
 | M04 A → B | 从 A 输入 `/QaDecB M04-Alpha-914`，A 显示发出，B 显示收到 | PASS，[A](screenshots/A.png) 与 [B](screenshots/B.png) |
 | M04 B → A | 从 B 输入 `/QaDecA M04-Bravo-572`，B 显示发出，A 显示收到 | PASS，[B](screenshots/B.png) 与 [A](screenshots/A.png) |
 | M04 C 旁观 | C 同屏在线，A 再发普通聊天作为对照 | PASS，[C](screenshots/C.png) 显示 `M04-Public-836`，两条私聊均未出现 |
-| M04 范围 | 视野外及跨地图测试 | 待后续实测 |
+| M04 同图视野外 | B 离开 A 的视野后，A 发普通聊天和私聊 | PASS，[A](screenshots/range-A.png) 与 [C](screenshots/range-C.png) 显示普通聊天；[B](screenshots/range-B.png) 只收到私聊，C 未收到私聊 |
+| M04 跨地图 | 跨图私聊及频道范围 | 待测 |
 
 截图为实际 PC 客户端画面，聊天内容为合成测试消息。

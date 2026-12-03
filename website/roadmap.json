@@ -1,111 +1,111 @@
 {
-  "as_of": "2026-12-03 23:42 JST",
+  "as_of": "2026-12-04 JST",
   "environment": [
-    "PC 经典界面，Godot 4.6.3，.NET 10，隔离测试服。",
-    "三端联机计划使用三个普通角色和测试数据库。最近公开复查仍在等待环境交接、数据库基线与测试账号准备。"
+    "hx90，Godot 4.6.3 Mono，.NET 10。客户端与服务端均为 Zircon 7e84b360。",
+    "已同步 Debian 现有游戏库、账号库和服务端地图。三个新普通角色已在比奇县同屏。"
   ],
   "modules": [
     {
       "id": "M00",
       "title": "环境与账号",
-      "status": "blocked",
-      "note": "构建已通过，联机验收仍受阻。"
+      "status": "passed",
+      "note": "三个普通账号已注册、建角、登录并在比奇县同屏。"
     },
     {
       "id": "M01",
       "title": "选角与移动",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M02",
       "title": "物品装备仓库",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M03",
       "title": "三职业战斗",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M04",
       "title": "聊天好友邮件",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "partial",
+      "note": "双向私聊、同屏旁观不可见、同图视野外私聊均已通过。跨图、好友、黑名单和邮件待测。"
     },
     {
       "id": "M05",
       "title": "组队协作",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M06",
       "title": "面对面交易",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M07",
       "title": "PK 与红名",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M08",
       "title": "寄售与商城",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M09",
       "title": "行会与攻城",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M10",
       "title": "结婚排行观战",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M11",
       "title": "任务成就与 NPC 服务",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M12",
       "title": "生活系统与并发",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M13",
       "title": "界面交互",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M14",
       "title": "NPC 全图走查",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M15",
       "title": "属性公式与掉率",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     },
     {
       "id": "M16",
       "title": "资料与地图对账",
-      "status": "blocked",
-      "note": "等待 M00 联机环境验收。"
+      "status": "pending",
+      "note": "三端联机环境已就绪，待完成该模块实机验收。"
     }
   ]
 }
