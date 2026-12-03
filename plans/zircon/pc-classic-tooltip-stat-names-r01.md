@@ -9,7 +9,7 @@
 |---|---|---|---|
 | TOOLTIP-STATS-CN-01 | 遍历当前 System.db 中普通物品、宝石与套装的 Stat 行，调用生产 tooltip localizer。 | 所有当前可见属性标题、分组名、静态后缀和时间单位为中文；数值与区间/百分比格式不变。 | UI audit 按 Stat 记录映射结果与数量。 |
 | TOOLTIP-STATS-EN-02 | 对相同 Stat 行调用英语分支。 | 输出与原 `Stats.GetDisplay` 文本逐字一致。 | UI audit 精确字符串比较。 |
-| TOOLTIP-STATS-PREVIEW-03 | 使用真实 Weapon/Set ItemInfo 渲染属性行，并用内存 FireAttack AddedStats 构造代表性的镶嵌宝石行。 | 数值为正、中文标签完整可见、无裁切或个人资料；不声称当前 System.db 有 SocketGem ItemInfo。 | 800×600 viewport 中的脱敏裁剪截图。 |
+| TOOLTIP-STATS-PREVIEW-03 | 使用真实 Weapon/Set ItemInfo 渲染属性行，并用内存 FireAttack `Stats` 构造代表性的镶嵌宝石行。 | 数值为正、中文标签完整可见、无裁切或个人资料；不声称当前 System.db 有 SocketGem ItemInfo。 | 800×600 viewport 中的脱敏裁剪截图。 |
 | TOOLTIP-STATS-ISOLATION-04 | 退出客户端并核对临时目录。 | 无 ServerCore、登录、用户数据库或持久化变化；System.db 副本保持只读。 | 脱敏隔离摘要，不发布原始日志或数据库。 |
 
 每项标记 `PASS`、`FAIL`、`BLOCKED` 或 `SKIPPED`。报告交付到 `reports/zircon/classic-ui-chinese/2026-12-04-tooltip-stat-names-r01/`。
