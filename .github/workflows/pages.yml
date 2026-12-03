@@ -1,0 +1,40 @@
+name: QA dashboard
+on:
+  push:
+    branches: [main, "qa/**", "zircon-*"]
+    paths: ["plans/**", "reports/**", "website/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: qa-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'iamcheyan/mir2ei-test-reports'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - run: python website/build.py --output "$RUNNER_TEMP/qa-site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/qa-site
+      - uses: actions/deploy-pages@v4
+        id: deploy
