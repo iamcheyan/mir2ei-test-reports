@@ -10,5 +10,6 @@
 | Zircon / PC 经典界面中文覆盖 | [经典 UI 中文覆盖计划](plans/zircon/pc-classic-ui-chinese-overlays.md) | [F700/F201/F950 覆盖与复测](reports/zircon/classic-ui-chinese/2026-12-03-f700-f201-f950/README.md) |
 | Zircon / PC 经典物品提示中文化 | [提示字段计划](plans/zircon/item-tooltip-localization.md) | [Health/Mana/Consumable/冷却复测](reports/zircon/classic-ui-chinese/2026-12-03-item-tooltip-localization/README.md) |
 | Zircon / F201 等级生命魔法运行时标签 | [F201 标签计划](plans/zircon/f201-character-caption-localization.md) | [F201 LEVEL/HP/MP 中文复测](reports/zircon/classic-ui-chinese/2026-12-03-f201-dynamic-labels/README.md) |
+| Zircon / PC 经典登录账号密码字段 | [登录标签计划](plans/zircon/pc-classic-login-chinese-labels.md) | [ID/PASSWORD 中文标签](reports/zircon/classic-ui-chinese/2026-12-03-login-labels/README.md) |
 
 [归档与派单规则](AGENTS.md) · [计划模板](templates/plan.md) · [报告模板](templates/report.md)
