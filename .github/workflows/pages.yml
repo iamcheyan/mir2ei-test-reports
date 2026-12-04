@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17,47 * * * *'
+    - cron: '0 16 * * *' # 每天 01:00 JST 刷新最近推送列表
 permissions:
   contents: read
 concurrency:
@@ -31,6 +32,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fetch public Zircon client history for the activity list
+        run: git fetch --no-tags --depth=30 https://github.com/iamcheyan/Zircon-Godot.git HEAD:refs/remotes/activity/zircon-client
+      - name: Fetch recent public Zircon branch pushes
+        run: python website/fetch_activity.py
       - run: python -m pip install -r website/requirements.txt
       - run: python website/build.py --output "$RUNNER_TEMP/qa-site"
       - uses: actions/upload-pages-artifact@v3
