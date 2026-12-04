@@ -21,6 +21,14 @@ NPC #24 的菜单可正常打开，正文与五个选项均为中文。整轮只
 
 System.db 中该 NPC 的页面树为 `main → storage#func:storage`（含 `ACTION Storage`）与 `main → PreGetback#func:storage`（同样含 `ACTION Storage`），按钮 id 1 指向 storage 页；数据侧存在可达的 Storage 页。单一按钮包发出后未观察到后续页，究竟停在客户端命中还是服务端推进，**本轮证据不足以区分**，因此按计划记为 BLOCKED，未伪造服务响应、GM 发页或网络包。
 
+静态复核（源码 `9d745c521fb5c384b4983364ef02a03006d68d9c`）确认链路两端都没有拒绝分支：
+
+- 服务端 `NPCObject.NPCCall` 在 `DoActions` 里遇到 `NPCActionType.Storage` 直接 `ob.Enqueue(new S.NPCStorage { ObjectID = ObjectID })`，随后若页面 `Say` 为空会沿 `SuccessPage` 继续。
+- 客户端 `GameScene` 把 `S.NPCStorage` 接到 `OnJournalNpcStorageOpened`，它无条件调用 `OpenNpcStorage()`；后者只做 `WindowManager.Open(_storageDialog, _uiLayer)` 与 `RefreshStorage()`，没有额外 gate。
+- 经典模式下 `ApplyLegacyCoreTestLayouts()` 已对 `_storageDialog` 调用 `ApplyLegacyTestWindow`，即窗口本就切成 GameInter F1001 的 205×205 紧凑布局。
+
+也就是说，只要 `C.NPCButton` 真正到达，`S.NPCStorage` 与 F1001 都不会被拦住。整轮只出现一次 `button id=1`，与“后续点击没命中链接”一致：`[寄存:1]物品`、`[取回:2]寄存的物品` 这类文本的链接热区只覆盖方括号里的锚点，后缀是普通文字，点偏了不会发包。仓库里现成的 `ClickNpcLink()` 正是按 `NPCTextControl.ButtonAreas` 里该 Id 的首个字形矩形中心点击，可作为下一轮的确定性点击手段。
+
 因此 P01（第一页 12 件 + 中文标题）未取得，P02（翻页到第 13 件）与 P03（翻页后停服对照）未执行。
 
 ## 已取得的中文界面证据
