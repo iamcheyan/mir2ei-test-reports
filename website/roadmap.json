@@ -1,8 +1,9 @@
 {
-  "as_of": "2026-12-05 06:18 JST",
+  "as_of": "2026-12-05 07:45 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；复用当前 loopback 测试服与三个普通测试角色。",
-    "M00 三端运行态在线；本轮进程 FD 未显示 System.db/Users.db 文件，实际打开路径未核实；M04 邮件 BUG-002：切换通信页后发送时访问已释放 LineEdit，ObjectDisposedException，MailSend=0；M05 T-01 组队控件预检 BLOCKED，未发送邀请；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M16 当前库数据对账/地图实机验证 BLOCKED；M10 排行榜入口未找到。"
+    "M00 三端运行态在线；本轮进程 FD 未显示 System.db/Users.db 文件，实际打开路径未核实；M04 邮件 BUG-002：切换通信页后发送时访问已释放 LineEdit，ObjectDisposedException，MailSend=0；M05 T-01 组队控件预检 BLOCKED，未发送邀请；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M16 当前库数据对账/地图实机验证 BLOCKED；M10 排行榜入口未找到。",
+    "新增离线刷怪短缺复核：282 张配置刷怪地图、2,156 条规则中发现 9 条未达目标；已分辨普通地图规则的容量/区域证据与四条蚂蚁洞 Spawn 规则的配置疑点。仅为离线扫描，不代替完整 M16 数据对账或实机地图验收。"
   ],
   "modules": [
     {
@@ -105,7 +106,7 @@
       "id": "M16",
       "title": "资料与地图对账",
       "status": "blocked",
-      "note": "M16 T-01/T-02 需要当前 System.db 导出对账；T-03/T-04 需要当前怪物配置与地图运行态证据。本轮未读取、复制、导出或修改数据库，也未运行 DB 探针。既有离线白名单/地图候选仅为准备材料，不计验收 PASS；无 BUG 结论。见 [M16 阻塞报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-05-hx90-r02/README.md)。"
+      "note": "离线刷怪扫描发现 9 条配额不足并已逐项分类；完整白名单对账及运行时地图实测仍待完成，离线扫描不计实机通过。见新增短缺复核报告。"
     }
   ]
 }
