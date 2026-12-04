@@ -6,7 +6,7 @@
 - 隔离环境：Linux、Xvfb :100、Godot PC 800×600；本机未安装 Openbox/twm/fluxbox/xfwm4，因此不启动窗口管理器，直接用 xdotool 定向操作 Godot 窗口。清空 `WAYLAND_DISPLAY` 并传 `--display-driver x11` 强制 X11。中文、英文分别使用独立临时目录中的 ServerCore、只读 System.db 和新建 Users.db；ServerCore 只绑定 127.0.0.1 的专用端口。客户端使用全新 XDG 根目录和同一 System.db 校验和副本。不得连接现有 Debug/ServerCore、远端服或调用 `login_game.sh all`。
 - ServerCore runtime：将构建产物复制到每轮临时服务端根目录，使 `AppDomain.BaseDirectory`、`Server.ini`、`Database` 和 `Map` 指向同一隔离根；服务端日志留在临时目录并在结束后删除。
 - 日志处理：Godot 使用临时 XDG 根下的普通日志文件，测试后删除；不得把 `--log-file` 指向 `/dev/null` 或其它特殊设备。
-- 账号与外部服务：每轮通过 loopback 注册仅用于本次的合成账号/角色；账号与密码经登录界面手动输入，不放入进程参数。凭据随机生成，测试结束删除临时目录，不写入仓库、报告或公开日志。邮件只在游戏服务器内部处理，不附加物品、不扣金币、不调用 SMTP。
+- 账号与外部服务：每轮通过 loopback 注册仅用于本次的合成账号/角色；凭据随机生成后仅存入权限为 `0600` 的临时环境文件，并经 GUI 表单输入，不放入进程参数。测试后删除凭据文件、客户端日志和临时数据库，不写入仓库或公开报告。邮件只在游戏服务器内部处理，不附加物品、不扣金币、不调用 SMTP。
 
 | 用例 | 操作步骤 | 预期结果 | 证据 |
 |---|---|---|---|
