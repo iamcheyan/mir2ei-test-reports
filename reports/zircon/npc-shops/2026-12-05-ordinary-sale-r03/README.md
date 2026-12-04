@@ -49,4 +49,12 @@
 
 ## 结论
 
-本轮**无出售证据**，按要求标记 BLOCKED。已查证跟进方向（只读副本 `audit/baseline`）：比奇城只有一条安全区 `SafeZoneInfo[29] "Bichon Central SafeZone Landing"`，`StartClass=Warrior`、`ValidBindPoints=0`（3 个点区域、无点列表），其范围**不包含** #20 金氏 `(446,405)`、#16 杂货商 `(450,413)`、#13 啊康 `(402,356)` 这些商店 NPC。因此两条可行路径是：为本用例角色设置落在目标 NPC 邻格的合法 `BindPoint`，或改到“商店 NPC 本身位于安全区内”的城镇；两者都必须在安全区内登录，才不会触发 `ReconnectMap` 随机传送。在此之前出售保持未验，不计入任何通过。
+本轮**无出售证据**，按要求标记 BLOCKED。三条可能绕行路径已全部按数据层逐条排除，不存在“换个镇子就行”的捷径：
+
+| 候选路径 | 核查结果 |
+|---|---|
+| 换到“商店 NPC 位于安全区内”的城镇 | **不可行**。把**全部**安全区（含 `BitRegion` 位图区，地图宽高取自 `.map` 头 22–25 字节）展开成具体格子后比对 294 个 NPC：全库只有 1 个 NPC 落在安全区内——`map 7` 的 `#279 六面神石 @(51,222)`，是传送石，`EntryPage` 无商店类型。没有任何商店 NPC 位于安全区内。 |
+| 给角色设置落在 NPC 邻格的合法 `BindPoint` | **不可行**。`SEnvir.EnsureSafeZoneBindPoints()` 只把 `info.BindRegion.PointList` 里的格子填入 `ValidBindPoints`，无法指向安全区之外的 NPC 邻格。 |
+| 在安全区外登录以保留写入坐标 | **不可行**。`PlayerObject.StartGame` 的 `if (map != null && !InSafeZone) Teleport(map, map.GetRandomLocation())` 会立刻把角色传送到 `ReconnectMap` 随机点。 |
+
+因此在本轮测试条件下，普通账号无法以任何正常游戏操作到达商店 NPC 的相邻格，出售无法开始。要让本项可测，需要改变测试前置（例如允许为测试角色预置一个位于商店邻格的持久位置并在不触发上述传送的前提下登录），这属于测试范围决策，本轮未擅自越界。
