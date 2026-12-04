@@ -1,7 +1,7 @@
 # 测试报告 · Zircon / PC 经典界面 / 邮件不存在收件人提示
 
 - 执行日期和时区：2026-12-04，JST（UTC+09:00）
-- 客户端与服务端源码 SHA：`e06e3b74c03b9b8f59fdde99d868cd4a58669eeb`
+- 客户端与服务端源码 SHA：`365f566a083d838e92d5d25c18e208faa699f4bc`
 - 平台、版本、测试模式和数据类型：Linux x64；Godot 4.6.3 PC 客户端；800×600 X11/Xvfb；独立 loopback ServerCore 和可丢弃 Users.db；System.db 只读；合成邮件字段；无外部邮件服务。
 - 对应计划与上一轮报告：[邮件错误提示测试计划](../../../../plans/zircon/mail-notfound-error-localization.md)；本模块无上一轮报告。
 - 本次结论：中文 MailNotFound 实屏 PASS；英文运行时用例 BLOCKED（客户端实际向服务器选择了中文消息表）；附件安全区用例 SKIPPED（普通 UI 不可达）。
