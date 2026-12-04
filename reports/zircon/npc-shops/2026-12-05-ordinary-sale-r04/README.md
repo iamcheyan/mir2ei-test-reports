@@ -53,19 +53,19 @@ slot=2 Commoner Outfit (M)   x1  flags=Bound, Worthless  canSell=True
 
 不必动用 GM：**击杀低阶怪取掉落**即可获得非 `Worthless` 的可售物品。查 `System.db` 后确认比奇城（map 1）满足条件的掉落：
 
-| 怪物 | 等级/HP | 掉落（杂货商收购类型） | 掉率 |
+| 怪物 | 等级 / HP | 经 `MonsterInfo.Drops` 复核的可售掉落 | `DropInfo.Chance` |
 |---|---|---|---|
-| Chicken | lvl 5 / hp 7 | Healing Potion、Mana Potion（`Consumable`） | 1/2、1/5 |
-| Pig | lvl 6 / hp 15 | Healing Potion、Mana Potion（`Consumable`） | 1/2、1/5 |
-| Deer | lvl 7 / hp 20 | Oil Of Benediction（`Consumable`） | 1/100 |
+| Chicken | lvl 5 / HP 7 | Chicken Blood（`Consumable`, `CanSell=True`）；Chicken Meat（`Meat`，杂货商不收） | Chicken Blood 10（约 1/10）；Meat 1、10 |
+| Pig | lvl 6 / HP 15 | Healing Potion、Mana Potion、Rejuvenation Potion（均为 `Consumable`, `CanSell=True`）；Pork（`Meat`） | Potion 2 / 5（约 1/2、1/5）；Pork 1、10 |
+| Deer | 未复核；本轮不依赖 | 未复核 | 未复核 |
 
-刷新区距出生点很近：`Chicken` 区中心 `(400,402)`（`count=10`），距出生点 `(458,400)` 仅 60；`Pig`/`Deer` 区在 `(500,400)`。杂货商 #16 实测收购 `Consumable` 与 `Torch`，因此击杀 Chicken 拿到药水后卖回即可形成完整闭环。
+- **更正：上一版把 Pig 的药水掉落错误归到 Chicken。** 在临时只读 `System.db` 副本中，Chicken 只有 Chicken Blood/Chicken Meat 掉落；Pig 才有 Healing/Mana/Rejuvenation Potion。临时服务端设 `DistributeOrdinaryRespawns=False` 才会按这些区域点刷怪；默认分布生成会把普通怪散到全图合格格。杂货商 #16 收 `Consumable`/`Torch`，所以本轮优先追踪 Pig 药水或 Chicken Blood。
 
 第二轮改走 **按住左键连续寻路**（`MouseWalker`，比逐格按键可靠得多，实测 6 秒推进 10 格），从出生点 `(459,397)` 走到鸡群区 `(415,397)`，并从木桩/木桶旁多格点击尝试攻击。
 
 **先前结论已订正**：我曾把客户端出现 3 次 `S.ItemsGained` 当成“击杀掉落已触发”。核对源码后该推断是错的——`ItemsGained` 只在 `PlayerObject.GainItem` 真正把物品放进背包时发出（`PlayerObject.cs:6495`），而登录时下发的初始物品同样走这条路径。连续两轮实验（sale6/sale8）在**停服后**读隔离 `Users.db`，背包始终只有初始 3 件 `Bound, Worthless`、金币 0，说明那 3 条 `ItemsGained` 是初始物品同步，**击杀掉落并未进入背包**。
 
-因此真实状态是：走位与点击链路可用，但**既没有确证击杀生效，也没有完成拾取**。`PickUpRadius` 固定为 `1`（`PlayerObject.cs:2664`），掉落物必须落在角色格或相邻格，`Tab`（`ItemPickUp`）才有效；本轮未取得可验证的“物品进背包”证据。
+- `PickUpRadius=1`（`PlayerObject.cs:2664`），物品须在同格/邻格。另已查明 LegacyUi 中 `Tab` 被 `GameScene._Input` 先用于 BigMap（`GameScene.cs:12223-12245`），不会走 `KeyBindAction.ItemPickUp`；此前按 Tab 的尝试不构成拾取测试。应在游戏内左键点击地面物，并以停服 MirDB 复核。当前仍无可验证的“物品进背包”证据。
 
 ## 顺带修复的缺陷
 
