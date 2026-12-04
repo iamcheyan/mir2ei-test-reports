@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-05 05:25 JST",
+  "as_of": "2026-12-05 06:05 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；复用当前 loopback 测试服与三个普通测试角色。",
-    "M00 三端现有运行态可用；M04 邮件 BUG-002：切换通信页后点击发送，在 IsMailSendValid 访问已释放 LineEdit 并抛 ObjectDisposedException，MailSend=0；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M10 排行榜入口未找到。"
+    "M00 三端现有运行态可用；M04 邮件 BUG-002：切换通信页后发送时访问已释放 LineEdit，ObjectDisposedException，MailSend=0；M05 T-01 组队控件预检 BLOCKED，未发送邀请；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M10 排行榜入口未找到。"
   ],
   "modules": [
     {
@@ -38,8 +38,8 @@
     {
       "id": "M05",
       "title": "组队协作",
-      "status": "pending",
-      "note": "三端联机环境已就绪，待完成该模块实机验收。"
+      "status": "blocked",
+      "note": "M05 T-01 组队邀请预检 BLOCKED：A 端按 P 后未显示可辨认的队伍标题/成员/邀请控件；B 端 Alt+P 状态没有可核验指示，已尝试两次恢复但同步状态仍未确认。未发送邀请或改变成员关系；不据此登记 BUG。见 [M05 预检报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m05-party/2026-12-05-hx90-r01/README.md)。"
     },
     {
       "id": "M06",
