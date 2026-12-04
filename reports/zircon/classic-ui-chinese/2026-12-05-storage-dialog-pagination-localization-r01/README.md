@@ -15,9 +15,9 @@
 
 ## 阻塞点
 
-NPC #24 的菜单可正常打开，正文与五个选项均为中文。点击「寄存」/「取回」链接后，客户端日志记录 `[NPCLegacy] button id=1 observer=False`（确实发送了 `C.NPCButton`），但画面仍停在原菜单，`S.NPCStorage` 未触发，F1001 仓库窗没有打开。
+NPC #24 的菜单可正常打开，正文与五个选项均为中文。整轮只出现过一次 `[NPCLegacy] button id=1 observer=False` 客户端日志；此后在同一菜单上的多次点击都没有再产生该日志，画面也一直停在原菜单，`S.NPCStorage` 未触发、F1001 未出现。这说明后续点击很可能没有命中 NPC 正文里的链接热区（该链接只覆盖 `[寄存:1]` 锚点本身，不是整行文字），而不是服务端拒绝了按钮包。
 
-System.db 中该 NPC 的页面树为 `main → storage#func:storage`（含 `ACTION Storage`）与 `main → PreGetback#func:storage`（同样含 `ACTION Storage`），按钮 id 1 指向 storage 页。也就是说数据侧存在可达的 Storage 页，但本轮运行的客户端/服务端组合没有推进到该页；原因未定位，按计划记录为 BLOCKED，没有伪造服务响应、GM 发页或网络包。
+System.db 中该 NPC 的页面树为 `main → storage#func:storage`（含 `ACTION Storage`）与 `main → PreGetback#func:storage`（同样含 `ACTION Storage`），按钮 id 1 指向 storage 页；数据侧存在可达的 Storage 页。单一按钮包发出后未观察到后续页，究竟停在客户端命中还是服务端推进，**本轮证据不足以区分**，因此按计划记为 BLOCKED，未伪造服务响应、GM 发页或网络包。
 
 因此 P01（第一页 12 件 + 中文标题）未取得，P02（翻页到第 13 件）与 P03（翻页后停服对照）未执行。
 
@@ -32,4 +32,4 @@ System.db 中该 NPC 的页面树为 `main → storage#func:storage`（含 `ACTI
 
 ## 结论
 
-仓库分页仍需在能实际触发 `S.NPCStorage` 的环境复测。下一步应先在源码侧定位 NPCButton → NPCCall → `ACTION Storage` 的断点（例如 `Player.NPC`/`NPCPage` 状态是否在按钮包到达时已被清空），再重跑本计划；在此之前保持未验状态。
+仓库分页仍需复测。下一步应在菜单打开时先确认链接锚点（`[寄存:1]` / `[取回:2]`）的准确屏幕矩形并验证 hover 变红，再点击并同时观察客户端 `NPCLegacy button` 日志与服务端 `S.NPCStorage`；两处都出现后才继续翻页。在此之前保持未验状态。
