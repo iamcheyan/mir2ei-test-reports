@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-05 04:55 JST",
+  "as_of": "2026-12-05 05:25 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；复用当前 loopback 测试服与三个普通测试角色。",
-    "M00 三端同图已通过；M04 邮件确认客户端未发出请求（MailSend=0），但收件人/金币字段读取不可靠，根因待定；M01 鼠标移动可用；M02 仅绑定初始布衣、金币 0；M03 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 NPC/商店正常；M10 排行榜入口未找到。"
+    "M00 三端现有运行态可用；M04 邮件 BUG-002：切换通信页后点击发送，在 IsMailSendValid 访问已释放 LineEdit 并抛 ObjectDisposedException，MailSend=0；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M10 排行榜入口未找到。"
   ],
   "modules": [
     {
@@ -33,7 +33,7 @@
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观/好友/黑名单已有实机证据；解除屏蔽后私聊未在 A 端显示；跨图未达。邮件：已确证客户端从未发出 `MailSend`（多轮 0→0），但收件人与金币字段的截图读数互不一致，无法断定是输入缺陷还是渲染/OCR 问题，根因待定（建议给 `IsMailSendValid` 加诊断日志或改用现代 UI 复核）。前轮'收件箱为空 FAIL'与'收件人输入丢字符 BUG'两项归因均已降级，不作定论。"
+      "note": "私聊/旁观/好友/黑名单已有实机证据；解除屏蔽后私聊未在 A 端显示；跨图未达。邮件 BUG-002：QaDecB 切换离开并重进写邮件页后点击发送，客户端在 IsMailSendValid 读取已释放 LineEdit 时抛 ObjectDisposedException，MailSend=0。源码显示 ShowPage 释放页控件但保留 _sendButton；BuildSendPage 仅首次绑定事件并捕获局部 gold，页面重建后回调持有已释放控件。r05 的输入/截图辨读不确定项被本轮直接运行时异常与源码生命周期证据取代。当前未改代码、未重启。"
     },
     {
       "id": "M05",
@@ -93,7 +93,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 走近点击 NPC（服务端 `[NPCCall]` loc={X=403,Y=360} → npc=啊康），对话全中文无韩文残留；`购买物品`记录 `[NPCLegacy] button id=4` 并打开`商品`面板（木剑 50 / 匕首 100 / 青铜剑 500 / 乌木剑 1000 / 短剑 1000）。金币 0 时双击未产生 `[NPCBuy]`（EXPECTED_REJECT）。关闭商店面板与对话窗后坐标保持 [405,370] 不变（T-03 不穿透 PASS）。"
+      "note": "QaDecB 走近点击 NPC（服务端 `[NPCCall]` loc={X=403,Y=360} → npc=啊康），对话全中文无韩文残留；`购买物品`记录 `[NPCLegacy] button id=4` 并打开`商品`面板（木剑 50 / 匕首 100 / 青铜剑 500 / 乌木剑 1000 / 短剑 1000）。金币 0 时双击未产生 `[NPCBuy]`（EXPECTED_REJECT）。关闭商店面板与对话窗后坐标保持 [405,370] 不变（T-03 不穿透 PASS）。另有 PC 中文专项普通玩家实测出售木剑 PASS：1→0，金币 5,000→5,025，见 [独立出售报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md)；这项历史专项证据不替代 QaDec 当前背包资源不足时的出售用例。"
     },
     {
       "id": "M15",
