@@ -5,10 +5,10 @@
 - 环境：新的临时 worktree、临时 ServerCore 输出根、只读 `System.db` 副本、临时 `Users.db`；服务端仅绑定 loopback。一个 GUI 注册的普通账号/角色，`Admin=False`；登录凭据只放 0600 临时文件并从 GUI 输入。不使用 GM、`@make`、伪造包、购买、SMTP、附件或外部服务。
 - 位置 fixture：角色用 `CharPosSetter` 在停服时放到比奇城安全格 `(456,400)`，登录后不触发 `ReconnectMap` 传送；随后以左键 `MouseWalker` 正常走向 Chicken 刷新区中心 `(400,402)`（半径 50，鸡等级 5 / HP 7）。NPC #16 杂货商位于 `(450,413)`，服务端接受 `Consumable`/`Torch`。
 - 执行：在怪物相邻格普通攻击 Chicken；若掉落未生成，最多再击杀 10 只。走到掉落格或相邻格（服务端 `PickUpRadius=1`）按 Tab 拾取。通过停服后的临时库确认新物品名称、数量、`CanSell=True` 且无 `Bound/Worthless` 后，保存售前数据库副本。重启同一隔离服、普通 GUI 登录；打开 #16 NPC 出售页，选中该物品并出售 1 件。
-- 判定：实屏必须显示出售成功文案；售后停服 MirDB 复核同一物品数量减少 1、金币增加与 NPC 回购价一致、`CurrencyInfo.Gold.CurrencyGain` 增量一致。缺少任一持久证据就记 BLOCKED。
+- 判定：实屏必须显示出售成功文案；售后停服 MirDB 复核同一 `UserItem` 数量减少 1、`UserCurrency.Amount`（Gold）增加与 NPC 回购价一致。服务端 `MilestoneType.CurrencyGain` 记录只作辅助证据，不假设它是 `CurrencyInfo` 的持久属性。缺少数量或金币差分就记 BLOCKED。
 
 | 阶段 | 证据 |
 |---|---|
 | 获取 | 怪物死亡/拾取提示；售前背包截图；停服 MirDB：该 `UserItem` 的 Info、Count、Flags、CanSell、Gold |
 | 出售 | NPC 出售模式与成功提示截图 |
-| 复核 | 售前/售后 UserItem、Gold、CurrencyGain、邮件数差分 |
+| 复核 | 售前/售后 UserItem、UserCurrency.Amount、出售成功聊天/`CurrencyGain` 记录（若存在） |
