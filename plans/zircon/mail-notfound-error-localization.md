@@ -4,6 +4,7 @@
 - 附件安全区边界：`CommunicationDialog.TryRouteItem()` 在角色不处于安全区时拒绝把背包物品加入邮件；正常客户端无法触发服务端 `MailSendSafeZone` 分支。本轮不绕过 UI 发送伪造附件包，该分支记 `SKIPPED`。
 - 源码分支与计划基线：Zircon `fix/npc-dialog-layout-20261202`，计划时源码 SHA `365f566a083d838e92d5d25c18e208faa699f4bc`。
 - 隔离环境：Linux、Godot PC 800×600。中文、英文分别使用独立临时目录中的 ServerCore、只读 System.db 和新建 Users.db；ServerCore 只绑定 127.0.0.1 的专用端口。客户端使用全新 XDG 根目录和同一 System.db 校验和副本。不得连接现有 Debug/ServerCore、远端服或调用 `login_game.sh all`。
+- ServerCore runtime：将构建产物复制到每轮临时服务端根目录，使 `AppDomain.BaseDirectory`、`Server.ini`、`Database` 和 `Map` 指向同一隔离根；服务端日志留在临时目录并在结束后删除。
 - 日志处理：Godot 使用临时 XDG 根下的普通日志文件，测试后删除；不得把 `--log-file` 指向 `/dev/null` 或其它特殊设备。
 - 账号与外部服务：每轮通过 loopback 注册仅用于本次的合成账号/角色；凭据由运行时随机生成，不写入仓库、报告或公开日志。邮件只在游戏服务器内部处理，不附加物品、不扣金币、不调用 SMTP。
 
