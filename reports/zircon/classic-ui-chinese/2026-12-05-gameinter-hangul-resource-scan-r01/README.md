@@ -1,5 +1,7 @@
 # GameInter 韩文资源全量扫描：实机可达性结论 r01
 
+> **更正（2026-12-05，见 r02）**：本报告扫描的是现代 `Data/GameInter.Zl`，不是经典模式的首选 EI WIL/WIX 来源。经典 `MirSkin.GetTexture` 对有效 WIL 帧优先使用 `LegacyEI/Data/GameInter.wil/.wix`，只有 WIL 缺失、空帧或索引超界时才会继续尝试 ZL。因此本报告的 9450/2485/392/29 统计和 F160/F250/F280 资源外观不能单独作为经典运行时结论；请以[运行时资源复核 r02](../2026-12-05-classic-ui-runtime-resource-scan-r02/README.md)为准。本报告的既有实屏截图只证明截图中实际显示的页面。
+
 日期：2026-12-05  
 结果：**PASS（可达界面无韩文）；同时补充 2 条确切资源事实**  
 源码：`fix/npc-dialog-layout-20261202`，`485694db002173584e3397979c9c6b94dba8ed8f`
