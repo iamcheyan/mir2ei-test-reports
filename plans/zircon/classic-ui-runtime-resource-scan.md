@@ -9,9 +9,9 @@
 经典模式由 `MirSkin` 按库名读取 `LegacyEI/Data/<name>.wil/.wix`；WIL 帧有效时使用 WIL，缺失或无图时可能回退到 `/home/tetsuya/mir2ei/Data/<name>.Zl`。因此必须把对应 WIL 优先帧和 ZL 回退帧分开评估。扫描范围：
 
 - WIL：`GameInter`、`Interface1c`、`ProgUse`、`inventory`、`NPCface`。
-- ZL-only UI/图标库：`Interface`、`Interface1c-Extended`、`GameInter2`、`MIcon`、`Background`、`MiniMap`、`MiniMapIcon`、`CBIcons`、`QuestIcons`、`MiniGames`、`Flag`。
-- 有对应 WIL 的库同时检查 ZL 中超出 WIL 帧数的索引，以及被当前实现回退到 ZL 的空 WIL 索引。
-- 不扫描未注册到当前 LibraryFile 或不用于 PC UI 的物品、怪物、地图地面和角色外观图库。
+- ZL-only UI/图标库：`Interface`、`Interface1c-Extended`、`GameInter2`、`MIcon`、`Background`、`MiniMap`、`MiniMapIcon`、`CBIcons`、`QuestIcons`、`MiniGames`、`Flag`、`StoreItem`。`LibraryList` 把 `StoreItem` 映射到 `StoreItem.Zl`；Linux 下 `MirSkin.ResolvePath` 大小写不敏感地解析现有 `Data/Storeitem.Zl`。`DXItemCell`、NPC 商品页和游戏商店会显示此库的物品图。
+- 有对应 WIL 的库同时检查 ZL 中超出 WIL 帧数的索引，以及当前 `MirSkin.GetTexture` 在空 WIL 帧上回退到 ZL 的索引。
+- 不扫描未注册到当前 LibraryFile 或不用于 PC UI 的 `SaleItem`/`Storeitems`、怪物、地图地面和角色外观图库。
 
 ## 方法与安全范围
 
