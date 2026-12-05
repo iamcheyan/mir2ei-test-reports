@@ -9,7 +9,7 @@
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "保留此前三端连通记录。当前只有 A/C 在线，既有服务的数据库路径未证实，资源门未通过。隔离实例尚未启动。"
+      "note": "保留此前三端连通历史证据；当前 A/C 在线、B 已退出。资源门负载超过上限，且既有数据库路径未证实；未启动隔离实例。见 [M00 启动门复核 r01](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m00-environment/2026-12-06-hx90-r01/README.md)。"
     },
     {
       "id": "M01",
