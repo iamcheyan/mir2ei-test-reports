@@ -72,6 +72,8 @@ slot=2 Commoner Outfit (M)   x1  flags=Bound, Worthless  canSell=True
 - 使用临时 worktree、临时 ServerCore 输出根、只读 `System.db` 副本与临时 `Users.db`；核对 ServerCore 工作目录为 `/tmp/zircon-sale9.m0CZ2J/server/app`，仅监听 `127.0.0.1:27109` / `27110`。`Sale9Probe` 经 GUI 注册，停服 MirDB 核对 `Admin=False`。
 - 临时 `DistributeOrdinaryRespawns=False` 后客户端收到自然 Chicken/Pig 对象；普通客户端发出 `C.Attack`。Tab/BigMap 冲突修复后，Shift+Tab 不再打开 BigMap；未取得可核验的地面物拾取。
 - 最后停服审计：`Sale9Probe` 仍只有 3 件初始 `Bound, Worthless` 物品，Gold `0`；没有新增 `UserItem`，没有出售数量或金币变化。因此普通玩家出售闭环仍 **BLOCKED**。
+- 同一普通账号实开比奇 NPC #19 怡美的“出售防御工具”页：中文页标题“变卖”、按钮“卖出”、数量 0；仅浏览，未点击卖出。屏幕中的平民布衣是初始 `Bound|Worthless` 物品，不计作可售掉落。见[实屏截图](screenshots/NPC19-armor-sell-panel-800x600.png)。
+
 - `dotnet build GodotClient/ZirconClient.csproj -c Debug`（修复 `ce8f392e1e` 后）成功，0 errors、6 warnings。
 
 ## 顺带修复的缺陷
