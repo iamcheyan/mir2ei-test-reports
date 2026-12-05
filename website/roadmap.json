@@ -2,7 +2,8 @@
   "as_of": "2026-12-05 18:35 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；复用当前 loopback 测试服与三个普通测试角色。",
-    "M00 三端运行态在线；本轮进程 FD 未显示 System.db/Users.db 文件，实际打开路径未核实；M04 邮件 BUG-002 已修复并构建通过，B 端回归待安全重登；M05 T-01 组队控件预检 BLOCKED，未发送邀请；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 本轮击杀鸡、经验 7.50%→13.83%；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS（木剑 1→0、金币 5,000→5,025）；M16 完成非 live 副本部分汇总，候选职业差异待决，live 等价和实机用例未验；M10 排行榜入口未找到。"
+    "M00 三端运行态在线；进程 FD 未显示 System.db/Users.db 文件，实际打开路径未核实；M04 邮件 BUG-002 已修复并构建通过，B 端实机回归待安全重登；M05 T-01 组队控件预检 BLOCKED；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 普攻/经验 PASS；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS；M16 非 live 副本部分对账，候选技能职业差异待决；M10 排行榜入口未找到。",
+    "另有离线刷怪短缺复核：282 张配置刷怪地图、2,156 条规则中 9 条未达目标；该扫描不代替当前副本对账或实机地图验收。"
   ],
   "modules": [
     {
@@ -105,7 +106,7 @@
       "id": "M16",
       "title": "资料与地图对账",
       "status": "partial",
-      "note": "已对非 live 的 `System.db` 副本（版本 2026.10.18.8）执行只读导出，汇总计数与官网地图/刷新总量一致；rendered whitelist 候选 join 仅部分完成。MagicInfo/技能书职业字段出现 NEEDS_DB_DECISION 候选。官网本地 JSON 路径缺失，副本与 live 等价未核实；普通玩家实取、怪物/传送实机用例未测。见 [M16 r03](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-05-hx90-r03/README.md)。"
+      "note": "非 live `System.db` 副本（版本 2026.10.18.8）只读导出后，地图/刷新汇总与官网相同；官网候选 Index join 仅部分完成，技能职业/技能书有 `NEEDS_DB_DECISION` 候选。原始本地 JSON 路径缺失，副本与 live 等价、普通玩家获取样本和 T-03/T-04 实机地图验证未完成。另有独立离线刷怪扫描发现 9 条配额短缺候选；见 [副本核查 r03](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-05-hx90-r03/README.md) 与 [离线刷怪根因复核](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-spawn-shortfall-analysis/2026-12-05-hx90-r01/README.md)。"
     }
   ]
 }
