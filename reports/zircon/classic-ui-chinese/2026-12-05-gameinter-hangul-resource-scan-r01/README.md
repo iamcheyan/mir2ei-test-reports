@@ -46,3 +46,17 @@
 - 可达界面**未见韩文**；命中帧要么零引用、要么被窗口几何排除。
 - 但“总数已封闭”仍不能宣称：低密度命中的 392−29 帧多为 OCR 噪点但未逐帧判定，且其它图库（`Interface.Zl`、`Interface1c.Zl` 等）本轮未扫。
 - 遗留风险已具名：若将来调整 `InventoryDialog` 的 `_background.Location` 或滚动条裁剪框，`F250`/`F280` 的内嵌韩文可能重新进入可见区。
+
+## 补充：台账候选帧的当前源码引用核对
+
+对台账列出的 F344/F345/F277/F471/F651/F801/F920/F921/F1002，在当前 GodotClient 中精确检查 `Index`、`HoverIndex`、`PressedIndex`、`DisabledIndex` 赋值及图库配对：
+
+| 候选 | 当前源码证据 | 可见性结论 |
+|---|---|---|
+| F344、F345、F277、F471、F651、F801 | 未找到对应资源索引赋值或 `LibraryFile.GameInter` 配对。 | 当前 GodotClient 无可达控件引用；数值命中只见布局坐标、尺寸等无关值。 |
+| F920 | 无独立帧索引赋值；`GroupDialog.cs` 注释指出其图案已烘焙进 F900，当前背景控件使用 `LibraryFile.GameInter` / `Index=900`。 | F920 不作为独立控件帧绘制；实际可见背景 F900 已纳入已有 GroupDialog 实屏检查。 |
+| F921 | `GroupDialog.ApplyLegacyEiLayout()` 将 `PressedIndex=921` 绑定到 `ToggleAllow()`；图库为 `GameInter`，控件 `Modulate` alpha 为 0。 | 代码可达但完全透明；按下态帧不会显示其中像素。 |
+| F1002 | `PaperDoll.ResolvePresetEquipmentEffect()` 的装备图片编号映射 `1002 => 1000`；不是 GameInter 帧索引。 | 不构成 F1002 的 UI 资源引用。 |
+
+本补查只判定当前 GodotClient 的直接资源索引引用，不推断其它图库或运行时动态生成帧。剩余未封闭项仍为 363 个低密度 OCR 命中帧（392−29，Hangul 字符数少于 3）以及本轮未扫的其它图库。
+
