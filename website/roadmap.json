@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-06 03:16 JST",
+  "as_of": "2026-12-06 03:45 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；现有 loopback 测试服和三个普通 QA 客户端保持运行。",
-    "M04 B 已从 QA worktree 重启；现代邮件页 Send→Blocked→Send 可达，但收件人字段未录入、没有发送，BUG-002 仍 IN_FIX。M16 已用用户提供的本地白名单 JSON 与非 live 副本完成部分精确 join；五类数据差异待决，live 等价与实机样本未验。"
+    "M00 与现有服务的 loopback 三端连通已验证；进程句柄无法证实数据库实际路径，写状态验收受阻。M04 邮件表单和 M16 非 live 副本对账状态见对应报告。"
   ],
   "modules": [
     {
       "id": "M00",
       "title": "环境与账号",
-      "status": "passed",
-      "note": "三名普通测试角色已注册、建角、登录并在比奇县同屏；当前服务器和客户端保持在线。"
+      "status": "partial",
+      "note": "三端连通已验证。进程句柄无法证实数据库实际路径，写状态验收受阻。"
     },
     {
       "id": "M01",

@@ -1,10 +1,13 @@
 # M16 本地白名单与非 live 副本精确对账 r01
 
-日期：2026-12-06。状态：`PARTIAL`。
+日期：2026-12-06（JST）。结论：`PARTIAL`。
 
-## 范围与边界
+## 环境与核对方法
 
-对用户提供的 `mir3-website/data` JSON 与只读非 live `System.db` 副本进行精确 join。副本版本为 `2026.10.18.8`，只读导出前后文件哈希一致。没有读取或修改 live 数据库。此报告只汇总结果，不包含原始数据库行、具体物品索引或 NPC 坐标。
+- 平台：hx90 Linux 6.12.108 x64；快照 `System.db` 版本 `2026.10.18.8`。
+- 数据模式：对一次性非 live 副本做只读导出；导出前后文件哈希相同。使用用户提供的官网 `mir3-website/data` JSON，不连接 live 服务，也不读取或修改 live DB。
+- 对账步骤：先按官网实体 ID、显式 zircon index 和 alignment 状态归并；再对 ItemInfo、MagicInfo/Book、MonsterInfo、NPCInfo/MapRegion、MapInfo/MovementInfo/RespawnInfo 做精确连接。只发布计数和汇总，行级数据留在受限本机摘要。
+- 源代码构建：不适用（数据快照对账；未更改代码）。实机客户端/服务端流程：未执行。
 
 ## 结果
 
