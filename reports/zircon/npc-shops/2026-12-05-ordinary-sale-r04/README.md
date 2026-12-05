@@ -59,17 +59,24 @@ slot=2 Commoner Outfit (M)   x1  flags=Bound, Worthless  canSell=True
 | Pig | lvl 6 / HP 15 | Healing Potion、Mana Potion、Rejuvenation Potion（均为 `Consumable`, `CanSell=True`）；Pork（`Meat`） | Potion 2 / 5（约 1/2、1/5）；Pork 1、10 |
 | Deer | 未复核；本轮不依赖 | 未复核 | 未复核 |
 
-- **更正：上一版把 Pig 的药水掉落错误归到 Chicken。** 在临时只读 `System.db` 副本中，Chicken 只有 Chicken Blood/Chicken Meat 掉落；Pig 才有 Healing/Mana/Rejuvenation Potion。临时服务端设 `DistributeOrdinaryRespawns=False` 才会按这些区域点刷怪；默认分布生成会把普通怪散到全图合格格。杂货商 #16 收 `Consumable`/`Torch`，所以本轮优先追踪 Pig 药水或 Chicken Blood。
+- **更正：上一版把 Pig 的药水掉落错误归到 Chicken。** 临时只读 `System.db` 的 `MonsterInfo.Drops`：Chicken index 8 / AI 1 / HP 7 掉 Chicken Blood（`Consumable`, `CanSell=True`, Chance=10）和 Chicken Meat（`Meat`）；Pig index 9 / AI 2 / HP 15 才掉 Healing/Mana/Rejuvenation Potion（均可售，Chance=2 或 5）及普通装备。Pig 的药水适合 #16（`Consumable`/`Torch`）；掉出的 Armour/Helmet 可卖给 #19 怡美（服务端页面接受 `Armour`/`Helmet`）。临时服务端 `DistributeOrdinaryRespawns=False` 让这些普通怪按地图区域刷出；默认分布生成会把普通怪散到全图合格格。
 
 第二轮改走 **按住左键连续寻路**（`MouseWalker`，比逐格按键可靠得多，实测 6 秒推进 10 格），从出生点 `(459,397)` 走到鸡群区 `(415,397)`，并从木桩/木桶旁多格点击尝试攻击。
 
 **先前结论已订正**：我曾把客户端出现 3 次 `S.ItemsGained` 当成“击杀掉落已触发”。核对源码后该推断是错的——`ItemsGained` 只在 `PlayerObject.GainItem` 真正把物品放进背包时发出（`PlayerObject.cs:6495`），而登录时下发的初始物品同样走这条路径。连续两轮实验（sale6/sale8）在**停服后**读隔离 `Users.db`，背包始终只有初始 3 件 `Bound, Worthless`、金币 0，说明那 3 条 `ItemsGained` 是初始物品同步，**击杀掉落并未进入背包**。
 
-- `PickUpRadius=1`（`PlayerObject.cs:2664`），物品须在同格/邻格。另已查明 LegacyUi 中 `Tab` 被 `GameScene._Input` 先用于 BigMap（`GameScene.cs:12223-12245`），不会走 `KeyBindAction.ItemPickUp`；此前按 Tab 的尝试不构成拾取测试。应在游戏内左键点击地面物，并以停服 MirDB 复核。当前仍无可验证的“物品进背包”证据。
+- `PickUpRadius=1`（`PlayerObject.cs:2664`），物品须在同格/邻格。Tab 被 `GameScene._Input` 用于 BigMap；本地化/功能修复 `ce8f392e1e` 将默认 `KeyBindAction.ItemPickUp` 改为 `Shift+Tab`，保留普通 Tab 开关 BigMap。旧的 Tab 拾取尝试不构成证据。
+
+### sale9 后续复测（隔离服 127.0.0.1:27109）
+
+- 使用临时 worktree、临时 ServerCore 输出根、只读 `System.db` 副本与临时 `Users.db`；核对 ServerCore 工作目录为 `/tmp/zircon-sale9.m0CZ2J/server/app`，仅监听 `127.0.0.1:27109` / `27110`。`Sale9Probe` 经 GUI 注册，停服 MirDB 核对 `Admin=False`。
+- 临时 `DistributeOrdinaryRespawns=False` 后客户端收到自然 Chicken/Pig 对象；普通客户端发出 `C.Attack`。Tab/BigMap 冲突修复后，Shift+Tab 不再打开 BigMap；未取得可核验的地面物拾取。
+- 最后停服审计：`Sale9Probe` 仍只有 3 件初始 `Bound, Worthless` 物品，Gold `0`；没有新增 `UserItem`，没有出售数量或金币变化。因此普通玩家出售闭环仍 **BLOCKED**。
+- `dotnet build GodotClient/ZirconClient.csproj -c Debug`（修复 `ce8f392e1e` 后）成功，0 errors、6 warnings。
 
 ## 顺带修复的缺陷
 
-诊断期间发现并修复了客户端一处 i18n 问题（`6c2d5157`）：出售拒绝提示原本硬编码中文，英文/日文客户端也会显示中文，且把物品名当成了地点。本轮实屏看到的「无法出售 蜡烛，它不能被出售。」即为修复后的本地化文案（`Lang.UnableToSellHereCannotSold`）。
+- 诊断期间修复两处客户端问题：`6c2d5157` 本地化出售拒绝提示；`ce8f392e1e` 把普通物品拾取键改为 `Shift+Tab`，避免与 Tab BigMap 快捷键冲突。
 
 ## 环境
 
