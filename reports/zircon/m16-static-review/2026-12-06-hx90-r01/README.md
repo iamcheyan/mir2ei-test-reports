@@ -11,15 +11,16 @@
 
 ## 结果
 
-| 数据集 | 官网 JSON | 非 live 副本 join 结果 |
-|---|---:|---|
-| 物品 | 371 卡；366 条有 `game.zircon_index`，311 个唯一索引 | 500 行 ItemInfo 中命中 241 个唯一索引、70 个未命中。47 条 source-confirmed 映射中 10 条未命中；其余 60 个缺失索引仍属 candidate/unconfirmed。 |
-| 技能与技能书 | 61 技能；职业 13/26/22 | alignment 有 59 条 source-confirmed、2 条 candidate-only。61 行 MagicInfo 与 61 本 Book；按英文名精确连接 55 项，其中 54 项职业相同、52 项首级学习等级相同。存在职业/身份候选冲突。 |
-| 怪物 | 191 种；188 条有索引、148 个唯一索引；43 种页面刷怪数为 0 | 126 行 MonsterInfo 中命中 89 个唯一官网索引。43 条零刷怪记录中，17 条与有刷怪的官网同索引条目共享索引，24 个索引对应活动 RespawnInfo。另有 3 条没有直接 `zircon_index`；其中 1 条只有候选映射、2 条没有 alignment 候选。 |
-| NPC | 230 条活动 NPC | 230/230 `npc_index` 命中 NPCInfo；230/230 地图代码与 Region→Map 匹配且没有缺失 Region。227/230 官网坐标等于 PointRegion 中心；另 3 条坐标不同。 |
-| 地图与刷新 | 627 图、1,757 连接、282 刷怪图；汇总刷新数 70,664 | 副本 MapInfo/MovementInfo 分别 627/627、1,757/1,757；2,156 条 RespawnInfo 的 Count 合计 70,664。官网逐图 `totalMobCount` 合计 70,685，两个地图行的净差额为 +21。 |
-| 技能书来源 | 61 本 Book | 49 本有关联活动怪物的 DropInfo，19 本出现在 NPCGood，12 本暂未见这两类来源。 |
-| 任务 | 24 份任务攻略 | 副本有 38 条 QuestInfo；两者并非一对一。 |
+| 用例 | 期望 | 实际（非 live 副本） | 状态 |
+|---|---|---|---|
+| 物品索引 | source-confirmed 官网映射能在 ItemInfo 命中 | 311 个唯一索引命中 241 个；47 条 source-confirmed 中 10 条未命中，另 60 个缺失索引仍为候选 | `NEEDS_DB_DECISION` |
+| 技能/技能书 | 职业、身份和学习级别映射一致 | 61 技能；59 条 source-confirmed、2 条 candidate-only；55 个名称连接中 54 个职业相同、52 个首级学习等级相同 | `NEEDS_DB_DECISION` |
+| 怪物/刷新 | 官网直接索引与副本定义和刷新关系可核对 | 89/148 个唯一索引命中；3 条无直接索引；43 条零刷怪中 17 条共享有刷怪同索引，24 个索引对应活动 RespawnInfo | `NEEDS_DB_DECISION` |
+| NPC 索引/位置 | NPC 索引、地图代码和位置一致 | 230/230 索引与地图代码命中，227/230 坐标等于 PointRegion 中心 | `NEEDS_DB_DECISION` |
+| 地图/刷新总量 | 汇总与逐图计数一致 | 汇总都是 70,664；官网逐图总和 70,685，两个地图行净差 +21 | `NEEDS_DB_DECISION` |
+| 技能书实取 | 15 件普通玩家样本确认可获取渠道 | 仅静态关系计数：49 本有关联活动怪物的 DropInfo，19 本在 NPCGood，12 本暂未见这两类来源；15 件实取未做 | `SKIPPED` |
+| 任务关联 | 任务攻略与 QuestInfo 的关系可逐项核对 | 官网 24 份攻略，副本 38 条 QuestInfo；完整一对一关联未做 | `SKIPPED` |
+| T-03/T-04 实机地图 | 实际核对怪物渲染/卡墙和传送可达性 | 本轮未运行游戏内地图流程 | `SKIPPED` |
 
 ## NEEDS_DB_DECISION
 
