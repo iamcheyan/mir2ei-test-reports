@@ -1,9 +1,8 @@
 {
-  "as_of": "2026-12-05 18:35 JST",
+  "as_of": "2026-12-06 01:32 JST",
   "environment": [
-    "hx90，Godot 4.6.3 Mono，.NET 10；复用当前 loopback 测试服与三个普通测试角色。",
-    "M00 三端运行态在线；进程 FD 未显示 System.db/Users.db 文件，实际打开路径未核实；M04 邮件 BUG-002 已修复并构建通过，B 端实机回归待安全重登；M05 T-01 组队控件预检 BLOCKED；M01 鼠标步行可用；M02 仅绑定初始布衣、金币 0；M03 T-01 普攻/经验 PASS；M12 昼夜广播 BUG；M13 多窗口通过；M14 PC 中文出售报告 PASS；M16 非 live 副本部分对账，候选技能职业差异待决；M10 排行榜入口未找到。",
-    "另有离线刷怪短缺复核：282 张配置刷怪地图、2,156 条规则中 9 条未达目标；该扫描不代替当前副本对账或实机地图验收。"
+    "hx90，Godot 4.6.3 Mono，.NET 10；现有 loopback 测试服和三个普通 QA 客户端保持运行。",
+    "M00–M16 试玩已恢复，正在用本地公开白名单数据进行离线精确对账；本轮状态恢复不构成新的功能 PASS。"
   ],
   "modules": [
     {
@@ -34,7 +33,7 @@
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观/好友/黑名单已有实机证据；解除屏蔽后私聊未在 A 端显示；跨图未达。邮件 BUG-002 的控件闭包已修复并构建通过，当前 B 仍运行旧进程；由于没有安全重登来源，未做实机回归，状态保持 IN_FIX。r06 记录运行时根因，r07 记录构建与重登阻塞。"
+      "note": "私聊/旁观/好友/黑名单已有实机证据。邮件页生命周期缺陷已修复并构建通过，B 端运行时回归待做；解除屏蔽恢复和跨图仍待测。"
     },
     {
       "id": "M05",
@@ -106,7 +105,7 @@
       "id": "M16",
       "title": "资料与地图对账",
       "status": "partial",
-      "note": "非 live `System.db` 副本（版本 2026.10.18.8）只读导出后，地图/刷新汇总与官网相同；官网候选 Index join 仅部分完成，技能职业/技能书有 `NEEDS_DB_DECISION` 候选。原始本地 JSON 路径缺失，副本与 live 等价、普通玩家获取样本和 T-03/T-04 实机地图验证未完成。另有独立离线刷怪扫描发现 9 条配额短缺候选；见 [副本核查 r03](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-05-hx90-r03/README.md) 与 [离线刷怪根因复核](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-spawn-shortfall-analysis/2026-12-05-hx90-r01/README.md)。"
+      "note": "离线刷怪短缺复核已公开；M16 白名单 JSON 已准备并正在与数据快照精确对账。完整实机地图/物品可获取性验收仍未完成。"
     }
   ]
 }
