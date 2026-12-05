@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-06 04:04 JST",
+  "as_of": "2026-12-06 04:18 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。既有 loopback ServerCore 与 A/C 在线，B 已退出。",
-    "M00 启动门受阻。复核时 1 分钟负载为 6.85，高于上限 4，且既有 QA 进程仍在运行。"
+    "M00 04:18 JST 资源复核 load `6.58/7.32/8.41` 超过 `≤4`；CPU PSI avg10 与可用内存符合。既有 ServerCore/A/C 仍运行，DB 路径未证实，隔离实例未启动。"
   ],
   "modules": [
     {
