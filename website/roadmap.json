@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-06 01:32 JST",
+  "as_of": "2026-12-06 03:16 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10；现有 loopback 测试服和三个普通 QA 客户端保持运行。",
-    "M00–M16 试玩已恢复，正在用本地公开白名单数据进行离线精确对账；本轮状态恢复不构成新的功能 PASS。"
+    "M04 B 已从 QA worktree 重启；现代邮件页 Send→Blocked→Send 可达，但收件人字段未录入、没有发送，BUG-002 仍 IN_FIX。M16 已用用户提供的本地白名单 JSON 与非 live 副本完成部分精确 join；五类数据差异待决，live 等价与实机样本未验。"
   ],
   "modules": [
     {
@@ -33,7 +33,7 @@
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观/好友/黑名单已有实机证据。邮件页生命周期缺陷已修复并构建通过，B 端运行时回归待做；解除屏蔽恢复和跨图仍待测。"
+      "note": "私聊/旁观/好友/黑名单已有实机证据。邮件 BUG-002 的控件闭包已修复并构建；B 端从 QA worktree 重启，现代邮件页可打开并经过 Send→Blocked→Send，但收件人未录入、没有 MailSend，运行时修复未验证。解除屏蔽恢复/跨图仍待测。见 [M04 邮件页回归阻塞 r08](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m04-followup/2026-12-06-hx90-r01/README.md)。"
     },
     {
       "id": "M05",
@@ -105,7 +105,7 @@
       "id": "M16",
       "title": "资料与地图对账",
       "status": "partial",
-      "note": "离线刷怪短缺复核已公开；M16 白名单 JSON 已准备并正在与数据快照精确对账。完整实机地图/物品可获取性验收仍未完成。"
+      "note": "使用用户提供的本地 JSON 与非 live System.db 副本完成部分精确 join：10 个 source-confirmed 物品映射未见于副本、技能职业/书字段有候选冲突、两张地图逐图刷怪合计差 21、3 个官网怪物无直接索引、3 个 NPC 坐标不同；五类均为 `NEEDS_DB_DECISION`，仅描述副本差异。live 等价、15 件普通玩家获取样本及 T-03/T-04 实机验收未完成。见 [M16 精确对账 r01](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-06-hx90-r01/README.md) 与 [离线刷怪根因复核](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-spawn-shortfall-analysis/2026-12-05-hx90-r01/README.md)."
     }
   ]
 }
