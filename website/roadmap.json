@@ -33,7 +33,7 @@
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观/好友/黑名单已有实机证据。邮件 BUG-002 的控件闭包已修复并构建；B 端从 QA worktree 重启，现代邮件页可打开并经过 Send→Blocked→Send，但收件人未录入、没有 MailSend，运行时修复未验证。解除屏蔽恢复/跨图仍待测。见 [M04 邮件页回归阻塞 r08](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m04-followup/2026-12-06-hx90-r01/README.md)。"
+      "note": "B 已从 QA worktree 重启并完成写邮件页切换。收件人输入与投递未验证，BUG-002 仍为 IN_FIX。当前服务的数据库隔离无法从进程句柄证明，邮件、解除屏蔽恢复和跨图继续受阻。见 [M04 续测](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m04-followup/2026-12-06-hx90-r01/README.md)。"
     },
     {
       "id": "M05",
