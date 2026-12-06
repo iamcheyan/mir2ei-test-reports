@@ -92,7 +92,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 新增普通 NPC `NPCCall`/`NPCResponse` 与选项进入鞋类子页证据。全图扫描、其他城镇服务和买卖/修理/仓库/传送闭环仍未完成。PC 中文专项普通玩家出售木剑 PASS 不替代 QaDec 当前角色出售验收。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC `NPCCall`/`NPCResponse` 与鞋类子页证据保留。本轮向六面神石资料坐标 `(498,465)` 普通步行仅产生 ObjectMove，未收到六面神石对象或 NPCResponse，未扣费/切图。全图扫描、其他城镇服务、买卖/修理/仓库/传送闭环仍未完成。"
     },
     {
       "id": "M15",
