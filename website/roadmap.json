@@ -69,7 +69,7 @@
       "id": "M10",
       "title": "结婚排行观战",
       "status": "blocked",
-      "note": "legacy 下 R 切换聊天记录（设计行为）；HUD 菜单按钮也打开设置窗而非 MenuDialog（GameScene.cs:4960），当前布局未观察到排行榜入口（BLOCKED）。婚姻、外观、Inspect、观战、师徒未测；前置 M06 未完成。"
+      "note": "legacy N/HUD 菜单进入设置窗口；当前 legacy UI 未找到排行榜入口，未产生 RankRequest、Rankings 或 Inspect 包。现代 MenuDialog/RankingDialog 源码不能替代 legacy 实机证据；婚姻、外观、观战、师徒与 M06 前置仍未验收。见本地 M10-report.md。"
     },
     {
       "id": "M11",
