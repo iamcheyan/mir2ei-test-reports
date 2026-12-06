@@ -80,8 +80,7 @@
     {
       "id": "M12",
       "title": "生活系统与并发",
-      "status": "partial",
-      "note": "BUG-001（P2，OPEN）：DayChanged 约 1 次/秒广播，三端各累计约 1.6 万条。生活系统及并发实机用例受 M00 数据库隔离门阻塞。"
+      "note": "BUG-001（P2，OPEN）：DayChanged 约 1 次/秒广播，三端各累计约 1.6 万条。新增前端边界：`DungeonEnabled=false`，legacy/HUD/默认键位无 Dungeon Finder 入口；客户端无 Crafting dialog/发送入口而服务端仍保留 Crafting 协议。挖矿、伴侣、坐骑、副本、制作与并发实机仍未验收。"
     },
     {
       "id": "M13",
