@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-06 04:18 JST",
+  "as_of": "2026-12-06 13:20 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。既有 loopback ServerCore 与 A/C 在线，B 已退出。",
-    "M00 04:18 JST 资源复核 load `6.58/7.32/8.41` 超过 `≤4`；CPU PSI avg10 与可用内存符合。既有 ServerCore/A/C 仍运行，DB 路径未证实，隔离实例未启动。"
+    "M00 隔离资源门通过后恢复同一套 QA ServerCore；B 入场通过，A/C 画面黑/空白，三端同屏验收阻塞。"
   ],
   "modules": [
     {
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "保留此前三端连通历史证据；当前 A/C 在线、B 已退出。资源门负载超过上限，且既有数据库路径未证实；未启动隔离实例。见 [M00 启动门复核 r01](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m00-environment/2026-12-06-hx90-r01/README.md)。"
+      "note": "同一套 QA ServerCore 已恢复，B 普通客户端进入游戏世界；A/C TCP 已连接但画面黑/空白，三端同屏/移动同步 BLOCKED。未执行写状态操作。"
     },
     {
       "id": "M01",
