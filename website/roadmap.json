@@ -87,7 +87,7 @@
       "id": "M13",
       "title": "界面交互",
       "status": "partial",
-      "note": "设置开关/滑块、Q/W 窗口、背包空格不穿点、E/P/F/J 窗口、Z 腰带（248×46、6 槽）、技能书页签（Fire→Ice→Lightning）均 PASS。EI/legacy 腰带为固定行、不可拖动（源码 `BeltDialog.PositionLocked`，KNOWN_LIMIT）。本轮 hx90 仅确认一次 ESC 可关闭当前合并面板；图像读取中断后，本机 OCR/日志不足以证明双窗置顶、逐层 ESC、物品格点击不穿点，相关项保持 BLOCKED；窗口置顶/滚动、分辨率、音频输出与持久化仍未测。"
+      "note": "既有设置/滑块与窗口入口证据保留；本轮 legacy 设置窗口可达，但音效关闭控件在当前缩放下多次点击未可靠命中，`user://Zircon.ini` 的 LegacyEffectSoundEnabled 保持 true。实际音频输出、重启持久化、分辨率、窗口层级与穿点仍未验收。"
     },
     {
       "id": "M14",
