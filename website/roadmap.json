@@ -44,8 +44,8 @@
     {
       "id": "M06",
       "title": "面对面交易",
-      "status": "pending",
-      "note": "尚未开始；交易/持久化验收受 M00 数据库隔离门阻塞。"
+      "status": "blocked",
+      "note": "legacy 交易入口预检：聊天焦点按裸 C 明确进入 Chat；释放焦点后再次按 C 仍无 TradeRequest 出站包或服务端拒绝结果，未改变交易/物品/金币状态。交易开关、距离拒绝、取消、防骗、资产守恒仍未验收。见本地 M06-report.md。"
     },
     {
       "id": "M07",
