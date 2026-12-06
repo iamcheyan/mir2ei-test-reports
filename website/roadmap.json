@@ -93,7 +93,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 走近点击 NPC（服务端 `[NPCCall]` loc={X=403,Y=360} → npc=啊康），对话全中文无韩文残留；`购买物品`记录 `[NPCLegacy] button id=4` 并打开`商品`面板（木剑 50 / 匕首 100 / 青铜剑 500 / 乌木剑 1000 / 短剑 1000）。金币 0 时双击未产生 `[NPCBuy]`（EXPECTED_REJECT）。关闭商店面板与对话窗后坐标保持 [405,370] 不变（T-03 不穿透 PASS）。另有 PC 中文专项普通玩家实测出售木剑 PASS：1→0，金币 5,000→5,025，见 [独立出售报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md)；这项历史专项证据不替代 QaDec 当前背包资源不足时的出售用例。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 新增普通 NPC `NPCCall`/`NPCResponse` 与选项进入鞋类子页证据。全图扫描、其他城镇服务和买卖/修理/仓库/传送闭环仍未完成。PC 中文专项普通玩家出售木剑 PASS 不替代 QaDec 当前角色出售验收。"
     },
     {
       "id": "M15",
