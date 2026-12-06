@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-06 13:20 JST",
   "environment": [
-    "hx90，Godot 4.6.3 Mono，.NET 10。既有 loopback ServerCore 与 A/C 在线，B 已退出。",
-    "M00 隔离资源门通过后恢复同一套 QA ServerCore；B 入场通过，A/C 画面黑/空白，三端同屏验收阻塞。"
+    "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
+    "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
   ],
   "modules": [
     {
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "同一套 QA ServerCore 已恢复，B 普通客户端进入游戏世界；A/C TCP 已连接但画面黑/空白，三端同屏/移动同步 BLOCKED。未执行写状态操作。"
+      "note": "单实例重启和三端连接已确认。点击移动后取得的累计事件数不能证明角色移动同步；数据库实际路径未核实。M00 保持部分验收。"
     },
     {
       "id": "M01",
