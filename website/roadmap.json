@@ -39,7 +39,7 @@
       "id": "M05",
       "title": "组队协作",
       "status": "blocked",
-      "note": "M05 T-01 仍 BLOCKED：既有预检未确认 P/Alt+P 队伍邀请控件；本轮优先级转向 M04 社交路径，未改变组队关系。见 [M05 预检报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m05-party/2026-12-05-hx90-r01/README.md)。"
+      "note": "M05 T-01 续测：B legacy 组队窗权限热区点击两次均产生 GroupSwitch 并恢复；A 添加热区显示输入框并接受 QaDecB 文本，但 Enter 后无 GroupInvite 出站包、B 无邀请弹窗、服务端无邀请结果。邀请接受/拒绝、成员变化、频道、LFG、踢人/退队仍未验收。见本地 M05-report.md。"
     },
     {
       "id": "M06",
