@@ -74,8 +74,8 @@
     {
       "id": "M11",
       "title": "任务成就与 NPC 服务",
-      "status": "pending",
-      "note": "尚未开始；任务状态变更受 M00 数据库隔离门阻塞。"
+      "status": "blocked",
+      "note": "legacy Ctrl+W 实测显示角色/装备面板，未出现可辨认运势窗口或 FortuneCheck 请求；任务、里程碑、NPC 进阶、宝箱/礼包与真实运势均未验收。见本地 M11-report.md。"
     },
     {
       "id": "M12",
