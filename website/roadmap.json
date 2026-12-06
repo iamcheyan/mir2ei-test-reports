@@ -50,8 +50,8 @@
     {
       "id": "M07",
       "title": "PK 与红名",
-      "status": "pending",
-      "note": "尚未开始；角色状态变更受 M00 数据库隔离门阻塞。"
+      "status": "blocked",
+      "note": "T-01 安全区 PK 前置预检：A Ctrl+H 成功产生 ChangeAttackMode，随后恢复初始模式；A/B 初始比奇坐标不相邻，B 普通移动虽有 ObjectMove 但无最终坐标独立证据，未形成有效玩家攻击目标，未产生伤害/PK 状态。其余模式矩阵、灰红名、守卫与死亡惩罚仍未验收。见本地 M07-report.md。"
     },
     {
       "id": "M08",
