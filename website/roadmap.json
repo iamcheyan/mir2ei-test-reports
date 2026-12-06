@@ -56,14 +56,14 @@
     {
       "id": "M08",
       "title": "寄售与商城",
-      "status": "pending",
-      "note": "尚未开始；寄售和购买验收受 M00 数据库隔离门阻塞。"
+      "status": "blocked",
+      "note": "客户端 GameStoreEnabled=false、ConsignmentEnabled=false，寄售/商城入口与购买、赠礼、收藏请求均关闭，未改变资产。寄售税费、撤单、商城商品与赠礼未验收。见本地 M08-report.md。"
     },
     {
       "id": "M09",
       "title": "行会与攻城",
-      "status": "pending",
-      "note": "尚未开始；行会成员与仓库写状态受 M00 数据库隔离门阻塞。"
+      "status": "blocked",
+      "note": "GuildDialog 创建/成员/仓库/行会战/城堡控件源码存在，但 M00/M04/M07 前置与资金、成员、物品状态未满足；本轮未创建行会、改公告、操作仓库、宣战或攻城。见本地 M09-report.md。"
     },
     {
       "id": "M10",
