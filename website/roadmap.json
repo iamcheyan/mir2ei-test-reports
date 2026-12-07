@@ -27,7 +27,7 @@
       "id": "M03",
       "title": "三职业战斗",
       "status": "partial",
-      "note": "本轮实测 T-01：QaDecA 选中鸡 `ObjectID=189`，普通攻击触发 `ObjectAttack`、受击/攻击音效、`GainedExperience`、`ChickenDie`，经验由 29.35% 升至 35.68%，HP 攻击期间下降后恢复。新增 T-02/T-03 前置证据：E 可打开技能书，但 StartGame `Magics=0`、`Set1=[]`，已学/已绑定技能均为 0，火系 entries=0；F1 未产生施法或 ObjectSpell。T-04 至 T-06（道士闭环、怪物 AI、死亡复活）未测。"
+      "note": "本轮实测 T-01：QaDecA 选中鸡 `ObjectID=189`，普通攻击触发 `ObjectAttack`、受击/攻击音效、`GainedExperience`、`ChickenDie`，经验由 29.35% 升至 35.68%，HP 攻击期间下降后恢复。T-02/T-03 前置证据：E 可打开技能书但 `Magics=0`、`Set1=[]`，已学/已绑定技能为 0，F1 未产生施法或 ObjectSpell。新增安全区观察：静止约 20 秒仅有猪/牛/卫士生成与首帧，无 ObjectAttack/伤害/死亡/经验事件；不外推野外 AI/Buff。T-04、T-05、T-06（道士闭环、野外怪物 AI、死亡复活）未测。"
     },
     {
       "id": "M04",
