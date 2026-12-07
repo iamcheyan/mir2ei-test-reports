@@ -9,7 +9,7 @@
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "单实例停启、资源门、三端普通登录与地图首帧已确认；QA worktree 缺失的 Debug/Client 只读资源链接已补齐。QaDecA 单步移动在 A/C 有事件证据但 B 未同步，数据库实际路径未核实；M00 保持部分验收。"
+      "note": "单实例停启、资源门、三端普通登录与地图首帧已确认；QA worktree 缺失的 Debug/Client 只读资源链接已补齐。活动 ServerCore CWD 为 `Debug/ServerCore`，仅监听 loopback 7000/3000，但 `/proc` FD 与启动日志均未暴露 `System.db`/`Users.db` 路径，数据库实际路径与隔离性未核实；QaDecA 单步移动在 A/C 有事件证据但 B 未同步，M00 保持部分验收。"
     },
     {
       "id": "M01",
