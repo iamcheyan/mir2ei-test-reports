@@ -92,7 +92,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC `NPCCall`/`NPCResponse` 与鞋类子页、怡美 `ObjectID=40` 对话入口证据保留。店员 `ObjectID=39` 两次普通点击未触发请求；独立 CellToScreen 几何复核证明图书管理员 `(473,428)` 初始对象基线约 `(484,1008)` 在 1400×900 画面外，旧视觉点 `(846,321)` 实为怡美 `(480,407)`，普通移动未取得新中心/坐标，图书管理员保持目标不可达/点击映射 BLOCKED，不判脚本缺陷。六面神石资料坐标普通步行仅产生 ObjectMove，未收到对象或 NPCResponse，未扣费/切图。全图扫描、其他城镇服务、买卖/修理/仓库/传送闭环仍未完成。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 `ObjectID=40` 对话入口证据保留。店员 `ObjectID=39` 两次普通点击未触发请求；比奇啊康 `ObjectID=13` 静态提供普通/特殊修理，但本轮当前对象列表未出现啊康，点击可见铁匠外观无 NPCLegacy/NPCResponse，修理页记 BLOCKED，不判脚本缺陷。独立 CellToScreen 几何复核证明图书管理员 `(473,428)` 初始对象基线约 `(484,1008)` 在 1400×900 画面外，旧视觉点 `(846,321)` 实为怡美 `(480,407)`，普通移动未取得新中心/坐标，图书管理员保持目标不可达/点击映射 BLOCKED，不判脚本缺陷。六面神石资料坐标普通步行仅产生 ObjectMove，未收到对象或 NPCResponse，未扣费/切图。全图扫描、其他城镇服务、买卖/修理/仓库/传送闭环仍未完成。"
     },
     {
       "id": "M15",
