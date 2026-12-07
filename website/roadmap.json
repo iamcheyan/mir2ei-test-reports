@@ -92,7 +92,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC `NPCCall`/`NPCResponse` 与鞋类子页证据保留。本轮向六面神石资料坐标 `(498,465)` 普通步行仅产生 ObjectMove，未收到六面神石对象或 NPCResponse，未扣费/切图。全图扫描、其他城镇服务、买卖/修理/仓库/传送闭环仍未完成。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC `NPCCall`/`NPCResponse` 与鞋类子页证据保留。本轮当前场景列出店员 39、图书管理员 47、慧媛 51、怡美 40，普通点击实际命中怡美 `ObjectID=40`，产生 `NPCLegacy`/`NPCResponse`，截图确认非空对话与多个选项、地图仍可见；第一项未产生新响应或页面变化，脚本链未验收。六面神石资料坐标普通步行仅产生 ObjectMove，未收到对象或 NPCResponse，未扣费/切图。全图扫描、其他城镇服务、买卖/修理/仓库/传送闭环仍未完成。"
     },
     {
       "id": "M15",
