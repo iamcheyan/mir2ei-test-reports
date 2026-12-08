@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 14:39 JST",
+  "as_of": "2026-12-08 14:46 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
@@ -97,8 +97,8 @@
     {
       "id": "M15",
       "title": "属性公式与掉率",
-      "status": "pending",
-      "note": "离线公式采样方案已记录；实机战斗采样受 M00 数据库隔离门阻塞。"
+      "status": "partial",
+      "note": "已归档源码只读审计：RefreshStats/基础属性聚合、物理/魔法公共公式、经验主链、掉落主链和 EventInfo 处理器路径可追踪；配置、角色/怪物实例、随机伤害、四档掉率、事件状态和持久化标 `KNOWN_LIMIT`/`NEEDS_RUNTIME`/`BLOCKED`。未启动服务/客户端，三职业面板、装备套装/Buff、七元素伤害、经验组队、掉率和事件实机均未验收。"
     },
     {
       "id": "M16",
