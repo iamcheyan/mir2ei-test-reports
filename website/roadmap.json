@@ -9,7 +9,7 @@
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；A Up 后三端 ObjectMove 计数各增 1，但截图无姓名标签，完整身份级移动同步仍未闭环。既有 Debug/ServerCore 运行态不再用于写状态验收。"
+      "note": "hx90 迁移基线已复核：QA 分支 HEAD `798aa4b1` clean，.NET 10.0.403、Godot 4.6.3；`Debug/Client -> /home/tetsuya/mir2ei`，两份客户端 System.db hash 一致，QA worktree 根 System.db 缺失。专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；A Up 后三端 ObjectMove 计数各增 1，但截图无姓名标签，完整身份级移动同步仍未闭环。PC 中文专项出售门已关闭，但独立 SaleAudit 角色结果不替代 QaDec 当前角色验收。"
     },
     {
       "id": "M01",
@@ -21,7 +21,7 @@
       "id": "M02",
       "title": "物品装备仓库",
       "status": "blocked",
-      "note": "本轮实测 QaDecB 背包仅一件 `平民布衣（男）`（Weight 5、等级 1、Male），提示为 Bound Item：不可出售/交易/丢弃；金币 0、负重 11/52。前轮'背包为空'不准确。因无可交易物与金币，商店出售与购买链不可测（BLOCKED）。"
+      "note": "QaDecB 当前普通角色仅有 Bound 平民布衣、金币 0，M02 当前角色商店购买/出售/交易仍 BLOCKED。PC 中文专项另有独立 HX90 普通 Admin=False SaleAudit 角色出售复测：木剑 1→0、金币 5,000→5,025，客户端回执与停服隔离库读回一致，公开报告 commit `c0d465e890f6`；该结果不改变 QaDec 当前角色资源门。"
     },
     {
       "id": "M03",
@@ -91,7 +91,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 ObjectID=40 对话入口证据保留。新增专用隔离副本前置复测：服务端静态列出比奇 19 个 NPC，但客户端全程无 ObjectNPC 下发，截图为黑屏，因此没有普通点击或脚本链结果；不把静态列表当实机 PASS，不判服务端脚本 BUG。店员 ObjectID=39、啊康修理、图书管理员、六面神石、全图扫描和其他服务闭环仍未完成。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 ObjectID=40 对话入口证据保留。PC 中文专项普通玩家出售复测已在 HX90 以 Admin=False SaleAudit 角色和隔离库直接确认木剑 1→0、金币 5,000→5,025，公开 r02 报告 c0d465e890f6；不计入 QaDec 当前角色。新增专用隔离副本前置复测：服务端静态列出比奇 19 个 NPC，但客户端全程无 ObjectNPC 下发，截图为黑屏，因此没有普通点击或脚本链结果；不把静态列表当实机 PASS，不判服务端脚本 BUG。店员 ObjectID=39、啊康修理、图书管理员、六面神石、全图扫描和其他服务闭环仍未完成。"
     },
     {
       "id": "M15",
