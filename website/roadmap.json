@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 12:37 JST",
+  "as_of": "2026-12-08 14:08 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
