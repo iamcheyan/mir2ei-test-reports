@@ -51,7 +51,7 @@
       "id": "M07",
       "title": "PK 与红名",
       "status": "blocked",
-      "note": "T-01 安全区 PK 前置预检：A Ctrl+H 成功产生 ChangeAttackMode，随后恢复初始模式；A/B 初始比奇坐标不相邻，B 普通移动虽有 ObjectMove 但无最终坐标独立证据，未形成有效玩家攻击目标，未产生伤害/PK 状态。其余模式矩阵、灰红名、守卫与死亡惩罚仍未验收。见本地 M07-report.md。"
+      "note": "T-01 安全区 PK 前置预检：A/B 初始比奇坐标不相邻，B 普通移动虽有 ObjectMove 但无最终坐标独立证据，未形成有效玩家攻击目标，未产生伤害/PK 状态。新增五种攻击模式 UI/服务端回显轮换 PASS：`Group → Guild → WarRedBrown → All → Peaceful`，完成五次 Ctrl+H 后恢复和平初态；未测试实际攻击行为。五种模式行为矩阵、灰红名、守卫与死亡惩罚仍未验收。见本地 M07-report.md。"
     },
     {
       "id": "M08",
