@@ -39,7 +39,7 @@
       "id": "M05",
       "title": "组队协作",
       "status": "blocked",
-      "note": "M05 T-01 续测：B legacy 组队窗权限热区点击两次均产生 GroupSwitch 并恢复；A 添加热区显示输入框并接受 QaDecB 文本，但 Enter 后无 GroupInvite 出站包、B 无邀请弹窗、服务端无邀请结果。邀请接受/拒绝、成员变化、频道、LFG、踢人/退队仍未验收。见本地 M05-report.md。"
+      "note": "M05 T-01 既有 legacy 权限/输入框复测仍无 GroupInvite；新增现代 UI 普通 QaDecA/B 隔离复测，P 与一次 HUD 组队按钮点击后仍世界/HUD且无 GroupInvite/GroupRequest，但 X server 输入焦点异常，不能证明输入进入分发，不记 PASS/EXPECTED_REJECT/BUG。邀请接受/拒绝、成员变化、频道、LFG、踢人/退队仍未验收。见本地 M05-report.md。"
     },
     {
       "id": "M06",
