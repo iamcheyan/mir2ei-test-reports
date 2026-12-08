@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 14:08 JST",
+  "as_of": "2026-12-08 14:39 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
@@ -104,7 +104,7 @@
       "id": "M16",
       "title": "资料与地图对账",
       "status": "partial",
-      "note": "使用用户提供的本地 JSON 与非 live System.db 副本完成部分精确 join：10 个 source-confirmed 物品映射未见于副本、技能职业/书字段有候选冲突、两张地图逐图刷怪合计差 21、3 个官网怪物无直接索引、3 个 NPC 坐标不同；五类均为 `NEEDS_DB_DECISION`。本轮独立离线地图审计另见 627 张磁盘地图、1,039 条 MovementInfo、3 个不可站端点和 53 条单向边；仅为静态候选。live 等价、15 件普通玩家获取样本及 T-03/T-04 实机验收未完成。"
+      "note": "使用用户提供的本地 JSON 与已证明为非 live 来源的掌机部署备份成对副本完成部分精确 join；专用隔离副本只读探针复核版本 2026.10.18.8，导出 ItemInfo=500、MagicInfo=61、MonsterInfo=126、NPCInfo=294、MapInfo=627、MovementInfo=1757、RespawnInfo=2156、DropInfo=5617、QuestInfo=38、QuestReward=38。既有 10 个 source-confirmed 物品映射未见于副本、技能职业/书字段有候选冲突、两张地图逐图刷怪合计差 21、3 个官网怪物无直接索引、3 个 NPC 坐标不同；均为 `NEEDS_DB_DECISION`。静态地图审计的 3 个不可站端点和 53 条单向边仍只是候选；live 等价、15 件普通玩家获取样本及 T-03/T-04 实机验收未完成。"
     }
   ]
 }
