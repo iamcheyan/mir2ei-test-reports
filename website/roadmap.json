@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 14:46 JST",
+  "as_of": "2026-12-08 14:52 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
@@ -86,7 +86,7 @@
       "id": "M13",
       "title": "界面交互",
       "status": "partial",
-      "note": "既有设置/滑块与窗口入口证据保留；实际音频输出采样受宿主 PipeWire 节点阻塞：pipewire/pipewire-pulse/wireplumber units、进程和 socket active，但 pactl connection refused、pw-cli host down、无 sink/source，记 KNOWN_LIMIT，不判客户端 BUG；hx90 1280×720 地图世界/HUD、Q/W 窗口、聊天焦点拦截等既有边界保留；帮助正文、聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip、设置持久化和多分辨率继续未验收。"
+      "note": "既有设置/音效 UI、Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；实际音频输出受宿主 PipeWire 节点阻塞，设置持久化未证实；1280×720 可见但 1600×900、2K、4K 与 `ZIRCON_UI_SCALE=2` 均有逻辑视口/布局裁切；Ctrl+F 过滤入口可达但保存未证实，Ctrl+O 保存所有/关闭通过而重载/重置未闭环，Ctrl+C 货币入口未达；聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip 等继续未验收。"
     },
     {
       "id": "M14",
