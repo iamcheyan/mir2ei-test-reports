@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 21:32 JST",
+  "as_of": "2026-12-08 01:24 JST",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
@@ -15,7 +15,7 @@
       "id": "M01",
       "title": "选角与移动",
       "status": "partial",
-      "note": "专用隔离副本 QaDecA Up/Down 一步移动与 T-06 完整退出/重登取得直接证据；Alt+X 确认后 GameLogout 回选人并重登成功；随后 Alt+Q + F800 YES 使客户端以退出码 0 完整退出，重新启动同一临时槽位后 Login 角色数 1、StartGame=Success，稳定画面再次进入比奇县。T-01 错误密码与重复名均为 EXPECTED_REJECT，QaDecB 临时角色删除 PASS。T-03 进一步按非 live 连接数据从实际 `(322,319)` 向 `0 / Palace Entrance @(186,198)` 普通逐步行走 261 步，取得大量 `UserLocation` 回包但没有门事件或第二次 `MapView` 加载，继续 BLOCKED。T-04 取得 V 显隐小地图、T 切换 legacy 128↔256 surface、Tab 大地图开关和非空聊天输入焦点阻止 Tab 切图的截图/日志边界；仍按部分通过处理。D 自动跑、右键跑步、卷轴、地图焦点隔离和多端完整同步仍未验收."
+      "note": "专用隔离副本 QaDecA Up/Down 一步移动与 T-06 完整退出/重登取得直接证据；Alt+X 确认后 GameLogout 回选人并重登成功；随后 Alt+Q + F800 YES 使客户端以退出码 0 完整退出，重新启动同一临时槽位后 Login 角色数 1、StartGame=Success，稳定画面再次进入比奇县。T-01 错误密码与重复名均为 EXPECTED_REJECT，QaDecB 临时角色删除 PASS。T-03 进一步按非 live 连接数据从实际 `(322,319)` 向 `0 / Palace Entrance @(186,198)` 普通逐步行走 261 步，取得大量 `UserLocation` 回包但没有门事件或第二次 `MapView` 加载，继续 BLOCKED。T-04 取得 V 显隐小地图、T 切换 legacy 128↔256 surface、Tab 大地图开关和非空聊天输入焦点阻止 Tab 切图的截图/日志边界；右键短按/长按本轮未取得 `distance=2`/`running` 证据；legacy 裸 D 优先打开任务窗，现代自动跑分支不可达；负重、卷轴、地图焦点隔离和多端完整同步仍未验收."
     },
     {
       "id": "M02",
