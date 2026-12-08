@@ -9,7 +9,7 @@
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "hx90 迁移基线已复核：QA 分支归档已推送且工作树 clean，.NET 10.0.403、Godot 4.6.3；`Debug/Client -> /home/tetsuya/mir2ei`，两份客户端 System.db hash 一致，QA worktree 根 System.db 缺失。专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；本轮 A Up/地面点击未改变 HUD 坐标，B 无对应新增移动事件，C 截图黑屏，完整身份级移动同步仍未闭环。PC 中文专项出售门已关闭，但独立 SaleAudit 角色结果不替代 QaDec 当前角色验收。"
+      "note": "hx90 迁移基线已复核：QA 分支归档已推送且工作树 clean，.NET 10.0.403、Godot 4.6.3；`Debug/Client -> /home/tetsuya/mir2ei`，两份客户端 System.db hash 一致，QA worktree 根 System.db 缺失。专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；本轮 A Up/地面点击未改变 HUD 坐标，B 无对应新增移动事件，C 截图黑屏，完整身份级移动同步仍未闭环。普通 QaDecA 通过正常聊天 UI 提交 `@level 10` 后收到 `Command @LEVEL does not exist.`，记 EXPECTED_REJECT，无等级变更。PC 中文专项出售门已关闭，但独立 SaleAudit 角色结果不替代 QaDec 当前角色验收。"
     },
     {
       "id": "M01",
