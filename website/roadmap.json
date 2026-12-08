@@ -45,7 +45,7 @@
       "id": "M06",
       "title": "面对面交易",
       "status": "blocked",
-      "note": "legacy 交易入口预检：聊天焦点按裸 C 明确进入 Chat；释放焦点后再次按 C 仍无 TradeRequest 出站包或服务端拒绝结果，未改变交易/物品/金币状态。交易开关、距离拒绝、取消、防骗、资产守恒仍未验收。见本地 M06-report.md。"
+      "note": "legacy 交易入口预检仍无可归因 TradeRequest；新增隔离普通 QaDecA/B 远距离复测，两者 `(311,297)`/`(456,397)` 相距很远，T 后两端仍世界/HUD且无拒绝/交易回执，但 X server 输入焦点异常，不能证明按键进入分发，不记 PASS/EXPECTED_REJECT/BUG。交易开关、距离拒绝、取消、防骗、资产守恒仍未验收。见本地 M06-report.md。"
     },
     {
       "id": "M07",
