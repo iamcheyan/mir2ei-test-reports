@@ -75,7 +75,7 @@
       "id": "M11",
       "title": "任务成就与 NPC 服务",
       "status": "blocked",
-      "note": "legacy 裸 J 实机打开左侧任务日志，可见 `QUESTS`/`DONE QUESTS` 页签且列表为空，再按 J 关闭并恢复世界/HUD，入口子项 PASS；裸 L 打开底部中央空任务追踪器，再按 L 关闭并保持世界/HUD可见，入口子项 PASS；未触碰任务状态。legacy Ctrl+W 实测显示角色/装备面板，未出现可辨认运势窗口或 FortuneCheck 请求；任务接取/推进/提交/放弃重接、追踪内容更新、里程碑、NPC 进阶、宝箱/礼包与真实运势仍未验收。见本地 M11-report.md。"
+      "note": "legacy 裸 J 实机打开左侧任务日志，可见 `QUESTS`/`DONE QUESTS` 页签且列表为空，再按 J 关闭并恢复世界/HUD，入口子项 PASS；裸 L 打开底部中央空任务追踪器，再按 L 关闭并保持世界/HUD可见，入口子项 PASS；任务窗 legacy 下方翻页热区点击后无页面/标签/内容变化，未产生 SendQuest、Milestone 或奖励请求，翻页/里程碑入口 BLOCKED；未点击上方跟踪/接受热区。legacy Ctrl+W 实测显示角色/装备面板，未出现可辨认运势窗口或 FortuneCheck 请求；任务接取/推进/提交/放弃重接、追踪内容更新、NPC 进阶、宝箱/礼包与真实运势仍未验收。见本地 M11-report.md。"
     },
     {
       "id": "M12",
