@@ -85,7 +85,7 @@
     {
       "id": "M13",
       "title": "界面交互",
-      "note": "既有设置/音效 UI、BGM 开关与音量滑块、效果音开关与音量滑块、阴影混合开关在专用用户目录落盘并重启恢复；环绕音开关可在 UI 内切换但源码不调用 Save，重启恢复 OFF，记 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；Ctrl+H 攻击模式轮换与 Ctrl+O 聊天选项闭环 PASS。新增单点穿点复测仍只证明一个空槽未观察到穿透。最新 Ctrl+F 复测因基线黑屏、后续截图与 FilterDropDialog 不匹配，无法确认窗口句柄/焦点/字段，不新增结果；既有过滤保存 BLOCKED。实际音频输出受宿主 PipeWire 节点阻塞；高分辨率与 UI scale 有逻辑视口/布局裁切；聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip 等继续未验收。"
+      "note": "既有设置/音效 UI、BGM/效果音/阴影开关与音量滑块落盘证据保留；环绕音 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助、角色窗、Tooltip、窗口拖动、Ctrl+H/Ctrl+O 等边界保留。新增 GodotClient HUD audit 窄范围 PASS：16 个 HUD 入口均 handlers=1、灰块增量 0，6 项打开窗口、10 项无响应；不能扩大为全入口可用 PASS，入口响应矩阵继续 BLOCKED。Ctrl+F 最新复测无效；实际音频、高分辨率/UI scale、货币、聊天翻页/K、技能条、F10、滚轮、穿点等继续未验收。"
     },
     {
       "id": "M14",
