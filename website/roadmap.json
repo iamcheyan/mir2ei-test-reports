@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08 01:24 JST",
+  "as_of": "2026-12-09",
   "environment": [
     "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
     "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
@@ -85,7 +85,7 @@
     {
       "id": "M13",
       "title": "界面交互",
-      "note": "既有设置/音效 UI、BGM 开关与音量滑块、效果音开关与音量滑块、阴影混合开关在专用用户目录落盘并重启恢复；环绕音开关可在 UI 内切换但源码不调用 Save，重启恢复 OFF，记 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；Ctrl+H 攻击模式轮换产生可读 `Attack: Group`、`Attack: Guild` 系统提示并取得服务端回显 PASS；Ctrl+O 聊天选项保存所有、重新加载、重置所有和关闭取得普通 UI 状态恢复 PASS。Ctrl+F 在当前 legacy 实机直接打开行会窗口“문파”，没有掉落过滤字段、保存按钮或 SetDropFilters 日志，过滤保存闭环继续 BLOCKED。实际音频输出受宿主 PipeWire 节点阻塞；其它设置持久化未证实；1280×720 可见但 1600×900、2K、4K 与 `ZIRCON_UI_SCALE=2` 均有逻辑视口/布局裁切；Ctrl+C 货币入口未达；F10 HUD 显隐在焦点复测中仍无可见变化或 ToggleHudVisibility 日志，聊天翻页/K 模式、技能条、滚轮、已穿戴装备 Tooltip 等继续未验收."
+      "note": "既有设置/音效 UI、BGM 开关与音量滑块、效果音开关与音量滑块、阴影混合开关在专用用户目录落盘并重启恢复；环绕音开关可在 UI 内切换但源码不调用 Save，重启恢复 OFF，记 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；Ctrl+H 攻击模式轮换与 Ctrl+O 聊天选项闭环 PASS。新增单点穿点复测：点击 legacy 背包一个明确空槽后，窗口仍打开且 HUD 坐标未变；日志事件与周期同步交错，只记录该点未观察到穿透，不外推整个窗口。实际音频输出受宿主 PipeWire 节点阻塞；其它设置持久化未证实；1280×720 可见但高分辨率与 UI scale 有逻辑视口/布局裁切；Ctrl+F 过滤保存继续 BLOCKED，Ctrl+C 货币入口未达；聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip 等继续未验收。"
     },
     {
       "id": "M14",
