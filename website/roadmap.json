@@ -51,7 +51,7 @@
       "id": "M07",
       "title": "PK 与红名",
       "status": "blocked",
-      "note": "T-01 安全区 PK 前置预检：曾有 A/B 非相邻且无最终坐标证据，未形成有效玩家攻击目标。新增一次 QaDecA/QaDecC 隔离同时登录确认均在比奇县地图 0，位置 `(311,297)` 与 `(456,400)` 相距 145 格；未长距离移动或发动攻击，未产生伤害/PK 变化。另有五种攻击模式 UI/服务端回显轮换 PASS：`Group → Guild → WarRedBrown → All → Peaceful`，五次 Ctrl+H 后恢复和平初态；未测试实际攻击行为。五种模式行为矩阵、灰红名、守卫与死亡惩罚仍未验收。见本地 M07-report.md。"
+      "note": "T-01 安全区普通移动前置复测：同一隔离 ServerCore 持续连接 QaDecA/QaDecC；A 保持 (311,297)，C 从 (456,400) 普通左/上移动到 (400,345) 后再 80 组同方向按键仍受阻，Chebyshev 距离 89。日志有大量 ObjectMove，但未形成近身攻击目标，未发动攻击，未产生伤害/PK 变化。此前五种攻击模式 UI/服务端回显轮换 PASS：Group → Guild → WarRedBrown → All → Peaceful，五次 Ctrl+H 后恢复和平。行为矩阵、灰红名、守卫与死亡惩罚仍未验收；见本地 M07-report.md。"
     },
     {
       "id": "M08",
