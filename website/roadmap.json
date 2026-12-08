@@ -57,7 +57,7 @@
       "id": "M08",
       "title": "寄售与商城",
       "status": "blocked",
-      "note": "客户端 GameStoreEnabled=false、ConsignmentEnabled=false，寄售/商城入口与购买、赠礼、收藏请求均关闭，未改变资产。寄售税费、撤单、商城商品与赠礼未验收。见本地 M08-report.md。"
+      "note": "客户端 GameStoreEnabled=false、ConsignmentEnabled=false；现代 --zircon-ui 普通 QaDecA 初始化可见本地商城商品，但按 Y 不开商城窗口，未产生购买、赠礼、收藏、寄售或 MarketPlace 请求，记入口 KNOWN_LIMIT。未改变资产；寄售税费、撤单、商城商品购买与赠礼仍未验收。见本地 M08-report.md。"
     },
     {
       "id": "M09",
