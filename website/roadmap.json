@@ -9,7 +9,7 @@
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "hx90 迁移基线已复核：QA 分支归档已推送且工作树 clean，.NET 10.0.403、Godot 4.6.3；`Debug/Client -> /home/tetsuya/mir2ei`，两份客户端 System.db hash 一致，QA worktree 根 System.db 缺失。专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；本轮 A Up/地面点击未改变 HUD 坐标，B 无对应新增移动事件，C 截图黑屏，完整身份级移动同步仍未闭环。普通 QaDecA 通过正常聊天 UI 提交 `@level 10` 后收到 `Command @LEVEL does not exist.`，记 EXPECTED_REJECT，无等级变更。T-03 三套独立 Xvfb `:101/:102/:103` 均完成 1280×720 截图与独立输入文件验证，记 PASS。PC 中文专项出售门已关闭，但独立 SaleAudit 角色结果不替代 QaDec 当前角色验收。"
+      "note": "hx90 迁移基线已复核：QA 分支归档已推送且工作树 clean，.NET 10.0.403、Godot 4.6.3；`Debug/Client -> /home/tetsuya/mir2ei`，两份客户端 System.db hash 一致，QA worktree 根 System.db 缺失。专用临时副本 `/tmp/zircon-m00-isolated.VguFtc` 已完成隔离证明：System.db/Users.db 来自掌机部署备份，ServerCore 实际 CWD/命令行/FD/监听均在临时目录，QaDecA/B/C 普通登录与地图首帧通过；完整身份级移动同步仍未闭环。普通 QaDecA 的 `@level 10` 被拒绝，T-03 三套独立 Xvfb 截图与输入隔离 PASS；目标卡要求的 PlayerA/B/C 独立注册凭据当前不存在，三职业新建 BLOCKED。PC 中文专项出售门已关闭，但 SaleAudit 结果不替代 QaDec 当前角色验收。"
     },
     {
       "id": "M01",
@@ -85,7 +85,7 @@
     {
       "id": "M13",
       "title": "界面交互",
-      "note": "既有设置/音效 UI、BGM 开关与音量滑块、效果音开关与音量滑块、阴影混合开关在专用用户目录落盘并重启恢复；环绕音开关可在 UI 内切换但源码不调用 Save，重启恢复 OFF，记 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；Ctrl+H 攻击模式轮换与 Ctrl+O 聊天选项闭环 PASS。新增单点穿点复测：点击 legacy 背包一个明确空槽后，窗口仍打开且 HUD 坐标未变；日志事件与周期同步交错，只记录该点未观察到穿透，不外推整个窗口。实际音频输出受宿主 PipeWire 节点阻塞；其它设置持久化未证实；1280×720 可见但高分辨率与 UI scale 有逻辑视口/布局裁切；Ctrl+F 过滤保存继续 BLOCKED，Ctrl+C 货币入口未达；聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip 等继续未验收。"
+      "note": "既有设置/音效 UI、BGM 开关与音量滑块、效果音开关与音量滑块、阴影混合开关在专用用户目录落盘并重启恢复；环绕音开关可在 UI 内切换但源码不调用 Save，重启恢复 OFF，记 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助入口、角色窗属性/装备往返、木剑 Tooltip、背包标题拖动、Q/W 窗口置顶证据保留；Ctrl+H 攻击模式轮换与 Ctrl+O 聊天选项闭环 PASS。新增单点穿点复测仍只证明一个空槽未观察到穿透。最新 Ctrl+F 复测因基线黑屏、后续截图与 FilterDropDialog 不匹配，无法确认窗口句柄/焦点/字段，不新增结果；既有过滤保存 BLOCKED。实际音频输出受宿主 PipeWire 节点阻塞；高分辨率与 UI scale 有逻辑视口/布局裁切；聊天翻页/K 模式、技能条、F10 HUD、滚轮、已穿戴装备 Tooltip 等继续未验收。"
     },
     {
       "id": "M14",
