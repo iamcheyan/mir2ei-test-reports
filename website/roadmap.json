@@ -75,7 +75,7 @@
       "id": "M11",
       "title": "任务成就与 NPC 服务",
       "status": "blocked",
-      "note": "legacy 裸 J 实机打开左侧任务日志，可见 `QUESTS`/`DONE QUESTS` 页签且列表为空，再按 J 关闭并恢复世界/HUD，入口子项 PASS；裸 L 打开底部中央空任务追踪器，再按 L 关闭并保持世界/HUD可见，入口子项 PASS；任务窗 legacy 下方翻页热区点击后无页面/标签/内容变化，未产生 SendQuest、Milestone 或奖励请求，翻页/里程碑入口 BLOCKED；未点击上方跟踪/接受热区。legacy Ctrl+W 实测显示角色/装备面板，未出现可辨认运势窗口或 FortuneCheck 请求；任务接取/推进/提交/放弃重接、追踪内容更新、NPC 进阶、宝箱/礼包与真实运势仍未验收。见本地 M11-report.md。"
+      "note": "legacy 裸 J 任务日志和裸 L 任务追踪器入口 PASS；翻页/里程碑及任务链继续 BLOCKED。现代 `--zircon-ui` 普通 QaDecA 按实际绑定 Ctrl+W 可打开运势查询窗口并显示本地物品结果列表，记窄范围入口 PASS；未点击行内查询，未产生 FortuneCheck，真实运势、物品消耗、任务/NPC 进阶、宝箱礼包仍未验收。见本地 M11-report.md。"
     },
     {
       "id": "M12",
