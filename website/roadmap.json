@@ -27,7 +27,7 @@
       "id": "M03",
       "title": "三职业战斗",
       "status": "partial",
-      "note": "既有 QaDecA 普攻/击杀/经验 PASS 证据保留；专用隔离副本按 `MapView.CellToScreen` 校准目标坐标后，普通点击选中猪 `ObjectID=179`，记录 C.Attack、ObjectStruck、HealthChanged、ObjectDied、GainedExperience，经验 `0.00%→17.25%`，新增独立 T-01 PASS；同轮猪反击产生 PigAttack/ObjectAttack，玩家 HP `52→50`，只记交战反击边界，不计野外待机 AI/Buff PASS。技能书 `Magics=0`/`Set1=[]`，技能施放、道士召唤、野外 AI、死亡复活仍未验收。"
+      "note": "既有 QaDecA 普攻/击杀/经验 PASS 证据保留；专用隔离副本按 `MapView.CellToScreen` 校准目标坐标后，普通点击选中猪 `ObjectID=179`，记录 C.Attack、ObjectStruck、HealthChanged、ObjectDied、GainedExperience，经验 `0.00%→17.25%`，新增独立 T-01 PASS；同轮猪反击产生 PigAttack/ObjectAttack，玩家 HP `52→50`，只记交战反击边界。新增死亡前置复测中猪 `ObjectID=151` 与玩家相距较远，普通方向键未形成移动或攻击，未产生死亡/复活事件；不新增 PASS/BUG。技能书 `Magics=0`/`Set1=[]`，技能施放、道士召唤、野外 AI、死亡复活仍未验收。"
     },
     {
       "id": "M04",
