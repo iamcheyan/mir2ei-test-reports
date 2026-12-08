@@ -85,7 +85,7 @@
     {
       "id": "M13",
       "title": "界面交互",
-      "note": "既有设置/音效 UI、BGM/效果音/阴影开关与音量滑块落盘证据保留；环绕音 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助、角色窗、Tooltip、窗口拖动、Ctrl+H/Ctrl+O 等边界保留。新增 GodotClient HUD audit 窄范围 PASS：16 个 HUD 入口均 handlers=1、灰块增量 0，6 项打开窗口、10 项无响应；不能扩大为全入口可用 PASS，入口响应矩阵继续 BLOCKED。Ctrl+F 最新复测无效；实际音频、高分辨率/UI scale、货币、聊天翻页/K、技能条、F10、滚轮、穿点等继续未验收。"
+      "note": "既有设置/音效 UI、BGM/效果音/阴影开关与音量滑块落盘证据保留；环绕音 KNOWN_LIMIT。Q/W/E/P/F/J、Z 腰带、帮助、角色窗、Tooltip、窗口拖动、Ctrl+H/Ctrl+O 等边界保留。新增 GodotClient HUD audit 窄范围 PASS：16 个 HUD 入口均 handlers=1、灰块增量 0，7 项打开窗口、9 项无响应；不能扩大为全入口可用 PASS，入口响应矩阵继续 BLOCKED。Ctrl+F 最新复测无效；实际音频、高分辨率/UI scale、货币、聊天翻页/K、技能条、F10、滚轮、穿点等继续未验收。"
     },
     {
       "id": "M14",
