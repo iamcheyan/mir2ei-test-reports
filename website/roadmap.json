@@ -91,7 +91,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 `ObjectID=40` 对话入口证据保留。专用隔离副本本轮请求 1400×900 但实际 X 窗口为 800×600，按截图估点点击左侧可见 NPC 实际命中牛，出现 C.Attack/ObjectAttack/ObjectStruck/HealthChanged，无 NPCLegacy/NPCCall/NPCResponse/NPCBuy；该轮只记录坐标边界，不判 NPC 或客户端 BUG。店员 `ObjectID=39`、啊康修理、图书管理员、六面神石以及全图扫描和其他服务闭环仍未完成。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 ObjectID=40 对话入口证据保留。新增专用隔离副本前置复测：服务端静态列出比奇 19 个 NPC，但客户端全程无 ObjectNPC 下发，截图为黑屏，因此没有普通点击或脚本链结果；不把静态列表当实机 PASS，不判服务端脚本 BUG。店员 ObjectID=39、啊康修理、图书管理员、六面神石、全图扫描和其他服务闭环仍未完成。"
     },
     {
       "id": "M15",
