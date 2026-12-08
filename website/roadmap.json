@@ -33,7 +33,7 @@
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观既有证据保留；legacy `,` 通信窗口与 `.` 写邮件页可开关，写信字段/发送控件可见，入口 PASS，未填写或发送；收件箱页签本轮屏幕点击未可靠命中，误开地图 NPC 菜单，未产生 MailOpened/MailDelete/MailGetItem，收件箱仍 BLOCKED；邮件历史仅触发 MailSend 无投递回执；本轮普通好友页可达但输入焦点未被独立证明，好友、黑名单、跨图与状态持久化继续阻塞。见本地 M04-report.md。"
+      "note": "私聊/旁观既有证据保留；legacy `,` 通信窗口与 `.` 写邮件页可开关，写信字段可见，未填写/发送；收件箱页签点击未可靠命中，误开地图 NPC 菜单；Ctrl+F 后出现覆盖层但截图辨认为「行会」、日志无 FilterDrop/BlockList 切换事件，屏蔽入口仍 BLOCKED；邮件历史仅触发 MailSend 无投递回执；好友、黑名单、跨图及状态持久化继续阻塞。见本地 M04-report.md。"
     },
     {
       "id": "M05",
