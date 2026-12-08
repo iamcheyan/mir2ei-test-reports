@@ -91,7 +91,7 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 ObjectID=40 对话入口证据保留。PC 中文专项普通玩家出售复测已在 HX90 以 Admin=False SaleAudit 角色和隔离库直接确认木剑 1→0、金币 5,000→5,025，公开 r02 报告 c0d465e890f6；不计入 QaDec 当前角色。新增专用隔离副本前置复测：服务端静态列出比奇 19 个 NPC，但客户端全程无 ObjectNPC 下发，截图为黑屏，因此没有普通点击或脚本链结果；不把静态列表当实机 PASS，不判服务端脚本 BUG。店员 ObjectID=39、啊康修理、图书管理员、六面神石、全图扫描和其他服务闭环仍未完成。"
+      "note": "QaDecB 既有比奇 NPC/商店对话与金币不足 EXPECTED_REJECT、关闭不穿透证据保留；hx90 QaDecA 普通 NPC NPCCall/NPCResponse 与鞋类子页、怡美 ObjectID=40 对话入口证据保留。PC 中文专项普通玩家出售复测已在 HX90 以 Admin=False SaleAudit 角色和隔离库直接确认木剑 1→0、金币 5,000→5,025，公开 r02 报告 c0d465e890f6；不计入 QaDec 当前角色。新增 Xvfb 隔离地图 1 复测收到怪物与移动回包，服务端 NPC 静态坐标在初始视野外，普通移动后客户端仍无 ObjectNPC，未形成 NPC 点击/脚本链；不把静态列表当实机 PASS，不判服务端脚本 BUG。店员 ObjectID=39、啊康修理、图书管理员、六面神石、全图扫描和其他服务闭环仍未完成。"
     },
     {
       "id": "M15",
