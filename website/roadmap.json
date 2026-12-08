@@ -80,7 +80,7 @@
     {
       "id": "M12",
       "status": "partial",
-      "note": "BUG-001（P2，OPEN）：DayChanged 约 1 次/秒广播，三端各累计约 1.6 万条。legacy 裸 A 自动药水窗口可打开/关闭，显示 HP/MP 配置行；未触碰药品选择或启用控件，自动使用、阈值生效和资源消耗仍未验收。legacy 裸 S 与 Ctrl+S 均打开 Horse 窗口并再次按键关闭；窗口可见上马/下马/隐藏/召回按钮，本轮未点击动作，坐骑正向流程仍未验收。`DungeonEnabled=false`，legacy/HUD/默认键位无 Dungeon Finder 入口；客户端无 Crafting dialog/发送入口而服务端仍保留 Crafting 协议。QaDecA 普通 UI 按 `U` 未打开伴侣窗口；无坐骑时按 `M` 收到 `MountFailed`，角色保持步行，记 EXPECTED_REJECT。FishingDialog 与服务端 FishingCast 协议存在，但 `StartFishing()` 无生产调用方、默认键位无入口，记 KNOWN_LIMIT；伴侣领养/召唤/包裹/过滤、挖矿/钓鱼产出、副本、制作与并发实机仍未验收。"
+      "note": "BUG-001（P2，OPEN）：DayChanged 约 1 次/秒广播，三端各累计约 1.6 万条。legacy 裸 A 自动药水窗口可打开/关闭，显示 HP/MP 配置行；未触碰药品选择或启用控件，自动使用、阈值生效和资源消耗仍未验收。legacy 裸 S 与 Ctrl+S 均打开 Horse 窗口并再次按键关闭；无坐骑时裸 M 收到 `MountFailed`，角色保持步行，记 EXPECTED_REJECT。Horse“上马”按钮 UI 实际命中但发送不存在的 `@上马` 聊天命令并收到可见错误，记 KNOWN_LIMIT；坐骑获取/正向动作、速度/外观同步、禁骑区域与重登持久化仍未验收。`DungeonEnabled=false`，legacy/HUD/默认键位无 Dungeon Finder 入口；客户端无 Crafting dialog/发送入口而服务端仍保留 Crafting 协议。QaDecA 普通 UI 按 `U` 未打开伴侣窗口；FishingDialog 与服务端 FishingCast 协议存在，但 `StartFishing()` 无生产调用方、默认键位无入口，记 KNOWN_LIMIT；伴侣领养/召唤/包裹/过滤、挖矿/钓鱼产出、副本、制作与并发实机仍未验收。"
     },
     {
       "id": "M13",
