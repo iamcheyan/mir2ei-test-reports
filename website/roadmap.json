@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-06 13:20 JST",
+  "as_of": "2026-12-11（部分模块已更新）",
   "environment": [
-    "hx90，Godot 4.6.3 Mono，.NET 10。已恢复同一套 loopback QA ServerCore；A/B/C 均连接。",
-    "三个客户端逐一置前后均显示游戏世界；未确认移动同步或实际数据库路径。"
+    "hx90，Godot 4.6.3 Mono，.NET 10；使用普通测试角色、单实例 loopback 和一次性数据库副本。",
+    "已记录有效轮次的进程工作目录、监听地址和实际数据库打开路径；各模块仍有未覆盖用例。"
   ],
   "modules": [
     {
       "id": "M00",
       "title": "环境与账号",
       "status": "partial",
-      "note": "单实例重启和三端连接已确认。点击移动后取得的累计事件数不能证明角色移动同步；数据库实际路径未核实。M00 保持部分验收。"
+      "note": "隔离启动和三端普通角色互见、指定角色三步位移已获窄范围证据；完整服务端坐标对账及其他前置仍未完成。"
     },
     {
       "id": "M01",
@@ -20,32 +20,32 @@
     {
       "id": "M02",
       "title": "物品装备仓库",
-      "status": "blocked",
-      "note": "本轮实测 QaDecB 背包仅一件 `平民布衣（男）`（Weight 5、等级 1、Male），提示为 Bound Item：不可出售/交易/丢弃；金币 0、负重 11/52。前轮'背包为空'不准确。因无可交易物与金币，商店出售与购买链不可测（BLOCKED）。"
+      "status": "partial",
+      "note": "普通角色出售一瓶魔法药，周期保存副本读回物品 1→0、金币 715→757（窄 PASS）。武器出售、仓库及装备等仍待验。详见隔离回归报告。"
     },
     {
       "id": "M03",
       "title": "三职业战斗",
       "status": "partial",
-      "note": "本轮实测 T-01：`[Combat] 选中目标: 鸡 ObjectID=161`，目标移除，经验由 7.50% 升至 13.83%（HP 65→66）。移动约束：NPC 对话会吞掉移动、每段移动后 5 秒服务端锁、需按 0.map 通行位规划方向。T-02 至 T-06（技能学习/施放、道士闭环、怪物 AI、死亡复活）未测。"
+      "note": "普通击杀、经验和一次升级已有证据。BUG-015 OPEN：死亡重进后客户端血量显示异常；保存副本读回 HP=52 而客户端显示 0/52，原因待确认。主动复活、死亡惩罚及技能仍未完成。详见隔离回归报告。"
     },
     {
       "id": "M04",
       "title": "聊天好友邮件",
       "status": "partial",
-      "note": "私聊/旁观/好友/黑名单既有证据保留。2026-12-06 B 端邮件页 Send→Blocked→Send 导航通过；输入字段目标窗口无法确认，未发送。数据库路径无法证明，邮件、解除屏蔽恢复、跨图状态变更仍阻塞。见 [M04 续测](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m04-followup/2026-12-06-hx90-r01/README.md)。"
+      "note": "好友添加与删除、屏蔽期间私聊拦截及解除后恢复已有窄范围证据；邮件、在线状态与聊天历史仍未完成。"
     },
     {
       "id": "M05",
       "title": "组队协作",
-      "status": "blocked",
-      "note": "M05 T-01 组队邀请预检 BLOCKED：A 端按 P 后未显示可辨认的队伍标题/成员/邀请控件；B 端 Alt+P 状态没有可核验指示，已尝试两次恢复但同步状态仍未确认。未发送邀请或改变成员关系；不据此登记 BUG。见 [M05 预检报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m05-party/2026-12-05-hx90-r01/README.md)。"
+      "status": "partial",
+      "note": "普通邀请、接受、离队及队伍频道隔离已有证据；踢人和队长转移未见实现，组队经验与其他用例待验。"
     },
     {
       "id": "M06",
       "title": "面对面交易",
-      "status": "pending",
-      "note": "尚未开始；交易/持久化验收受 M00 数据库隔离门阻塞。"
+      "status": "partial",
+      "note": "普通双人交易实际转移 715 金币，周期保存副本读回双方余额总额不变（窄 PASS）；输入 100 未成立，部分金额、防骗时序与断线清理待验。详见隔离回归报告。"
     },
     {
       "id": "M07",
@@ -81,7 +81,7 @@
       "id": "M12",
       "title": "生活系统与并发",
       "status": "partial",
-      "note": "BUG-001（P2，OPEN）：DayChanged 约 1 次/秒广播，三端各累计约 1.6 万条。生活系统及并发实机用例受 M00 数据库隔离门阻塞。"
+      "note": "自动治疗药链接并启用后，低血量恢复且保存副本显示药水 3→2（窄 PASS）；阈值边界、多槽和重启后行为待验。BUG-001 仍 OPEN。详见隔离回归报告。"
     },
     {
       "id": "M13",
@@ -93,19 +93,19 @@
       "id": "M14",
       "title": "NPC 全图走查",
       "status": "partial",
-      "note": "QaDecB 走近点击 NPC（服务端 `[NPCCall]` loc={X=403,Y=360} → npc=啊康），对话全中文无韩文残留；`购买物品`记录 `[NPCLegacy] button id=4` 并打开`商品`面板（木剑 50 / 匕首 100 / 青铜剑 500 / 乌木剑 1000 / 短剑 1000）。金币 0 时双击未产生 `[NPCBuy]`（EXPECTED_REJECT）。关闭商店面板与对话窗后坐标保持 [405,370] 不变（T-03 不穿透 PASS）。另有 PC 中文专项普通玩家实测出售木剑 PASS：1→0，金币 5,000→5,025，见 [独立出售报告](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md)；这项历史专项证据不替代 QaDec 当前背包资源不足时的出售用例。"
+      "note": "比奇普通 NPC 对话、商品页及绑定物品拒绝已有证据；普通角色在杂货商出售魔法药的窄范围闭环详见隔离回归报告。全图走查、武器出售及其他服务仍待验。"
     },
     {
       "id": "M15",
       "title": "属性公式与掉率",
-      "status": "pending",
-      "note": "离线公式采样方案已记录；实机战斗采样受 M00 数据库隔离门阻塞。"
+      "status": "partial",
+      "note": "普通武士升至 2 级后的 HP 和包袱上限与副本基准一致；法师最大 HP/MP 有观察，但当前值未确认。多职业、多等级及战斗公式仍待验。"
     },
     {
       "id": "M16",
       "title": "资料与地图对账",
       "status": "partial",
-      "note": "使用用户提供的本地 JSON 与非 live System.db 副本完成部分精确 join：10 个 source-confirmed 物品映射未见于副本、技能职业/书字段有候选冲突、两张地图逐图刷怪合计差 21、3 个官网怪物无直接索引、3 个 NPC 坐标不同；五类均为 `NEEDS_DB_DECISION`，仅描述副本差异。live 等价、15 件普通玩家获取样本及 T-03/T-04 实机验收未完成。见 [M16 精确对账 r01](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-static-review/2026-12-06-hx90-r01/README.md) 与 [离线刷怪根因复核](https://github.com/iamcheyan/mir2ei-test-reports/blob/main/reports/zircon/m16-spawn-shortfall-analysis/2026-12-05-hx90-r01/README.md)."
+      "note": "BUG-003–007 保持 NEEDS_DB_DECISION：职业与技能书映射、物品索引、逐图刷新、怪物索引和 NPC 坐标均需数据所有者裁决；两份物品缺失计数摘要为 10/11，口径待统一。副本与目标数据源的版本等价及普通玩家获取样本尚未证实。详见隔离回归报告。"
     }
   ]
 }

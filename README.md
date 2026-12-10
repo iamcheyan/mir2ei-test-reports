@@ -8,6 +8,7 @@
 |---|---|---|
 | Zircon / M00 与 M04 三端联机、私聊及社交 | [三端聊天与社交计划](plans/zircon/m04-three-client-chat.md) | 等待首轮实测 |
 | Zircon / NPC 商店 | — | [普通玩家出售木剑](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md) |
+| Zircon / 普通玩家隔离回归 | — | [出售、金币交易、自动药水及 BUG-015](reports/zircon/hx90-regression/2026-12-11-isolated/README.md) |
 
 [Zircon 历史测试与截图索引](reports/zircon/legacy/2026-12-03-source-migration/README.md)
 
