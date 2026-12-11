@@ -25,7 +25,8 @@
 | M13 / r106 | `ZIRCON_UI_SCALE=2` 现代界面，逻辑视口 1024x768；背包首格中键收到 `ItemLock`，保存副本 `Pork flags=Locked`。 | 缩放 2 的槽位命中与落库窄 PASS；截图见右/下缘裁切，视口支持范围未定义，不登记缺陷。 |
 | M02 / r107 | A 丢 1 金币（`CurrencyChanged`、地面 Gold）；B 点击地面金币无 `CurrencyChanged`/`ItemsGained`，截图金币仍在地面；保存 A 714、B 0。 | 保护期内他人不可拾取掉落金币，窄 PASS；10 分钟/公会/队伍解锁规则未实测。 |
 | M04 / r108 | `.` 打开写邮件，点击收件人行并填写收件人/主题/正文后发送，收到 `MailSend`；保存副本中 B 账户出现 `sender=QaDecA`、`subject=QA-R108`、`message=hello from r108`、`opened=False`。 | 撰写→收件人解析→投递落库窄 PASS；收件端打开/已读、附件与金币、拒绝分支未覆盖。 |
-| M04 / BUG-017 / r109–r111 | 保存副本中 B 账户已有两封 `opened=False` 邮件，登录后收件箱为空；同会话新邮件 `MailNew` 可显示。临时诊断记录 `MailList` 到达时 `count=2`、`subscribers=False`。 | **BUG-017 OPEN**（P2）。根因已定位：登录包早于事件订阅被丢弃；未修复、未回归，已读回执未验证。 |
+| M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
+| M04 / BUG-017 / r109–r111 | 保存副本中 B 账户已有两封 `opened=False` 邮件，登录后收件箱为空；同会话新邮件 `MailNew` 可显示。临时诊断记录 `MailList` 到达时 `count=2`、`subscribers=False`。 | **BUG-017 OPEN**（P2）。根因已定位：登录包早于事件订阅被丢弃；未修复、未回归，BUG 场景下既有邮件的打开/已读未验证。 |
 | M14 / r92 | 普通点击杂货商（对象 37）→购买物品→选择自由通行证并确认数量 1；收到 `CurrencyChanged`、`ItemsGained`。周期保存副本金币 715→665，背包新增 `Freedom Pass ×1`。 | 单件普通购买窄 PASS；数量>1、金币不足与其它商店未覆盖。 |
 | M14 / r96 | 零金币角色选择 100 金币随机传送卷后，系统提示“没有足够的 Gold”，无 `ItemsGained`/`CurrencyChanged`；保存副本金币仍 0、无卷轴。 | 超出余额购买被拒绝（EXPECTED_REJECT，同类不重复计数）；边界金额与数量>1 未覆盖。 |
 | M06 / r54 | 双方确认交易，周期保存副本读回 A 金币 715→0、B 0→715。 | 单向全额交易窄 PASS；尝试输入 100 未成立，实际提交 715。部分金额与防骗时序未覆盖。 |
