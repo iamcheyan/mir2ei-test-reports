@@ -31,6 +31,7 @@
 | M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
 | M04 / r123（更正 r120–r122） | 打印附件格全局矩形 `(377,497)+(36,36)` 后按中心选中 Pork 并点击附件格，记录 `can=True safe=True`、`linked to=SendMail:0`、`send links=1`；保存副本 `AttachOK items=Porkx1@0`、背包 porkSlot=-1。 | 附件链接→发送→落库窄 PASS；r120–r122 因点击坐标落在格外而作废，BUG-018 INVALID。 |
 | M04 / r124 | A 正常发送 Pork 附件；B 在线收到 `MailNew`，顶行显示 `ClaimTest`；打开详情点击附件格后 `ItemsGained` + `MailItemDelete`。保存副本 B `Pork slot=3`、邮件 `opened=True items=空`。 | 附件发送→展示→领取入库窄 PASS；数量上限、不可交易/绑定拒绝与并发领取未覆盖。 |
+| M04 / r125 | A 写邮件金币框填 50 发送；收到 `MailSend`/`ItemsChanged`/`CurrencyChanged`，B 收 `MailNew`。保存副本 A 715→665，B 邮件 `GoldMail items=Goldx50@0`。 | 金币邮件扣款与落库窄 PASS；收件端领取、余额不足/自寄/黑名单/满仓拒绝未覆盖。 |
 | M04 / BUG-017 / r109–r111 | 保存副本中 B 账户已有两封 `opened=False` 邮件，登录后收件箱为空；同会话新邮件 `MailNew` 可显示。临时诊断记录 `MailList` 到达时 `count=2`、`subscribers=False`。 | **BUG-017 OPEN**（P2）。根因已定位：登录包早于事件订阅被丢弃；未修复、未回归，BUG 场景下既有邮件的打开/已读未验证。 |
 | M14 / r92 | 普通点击杂货商（对象 37）→购买物品→选择自由通行证并确认数量 1；收到 `CurrencyChanged`、`ItemsGained`。周期保存副本金币 715→665，背包新增 `Freedom Pass ×1`。 | 单件普通购买窄 PASS；数量>1、金币不足与其它商店未覆盖。 |
 | M14 / r96 | 零金币角色选择 100 金币随机传送卷后，系统提示“没有足够的 Gold”，无 `ItemsGained`/`CurrencyChanged`；保存副本金币仍 0、无卷轴。 | 超出余额购买被拒绝（EXPECTED_REJECT，同类不重复计数）；边界金额与数量>1 未覆盖。 |
