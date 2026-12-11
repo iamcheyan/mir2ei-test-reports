@@ -39,6 +39,7 @@
 | M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
 | M04 / BUG-002 / r131 | 写邮件页 → 收件箱 → 返回写邮件，填写收件人/主题/正文后发送；收到 `MailSend`，保存副本出现 `TabBug opened=False`。 | **BUG-002 `FIXED_VERIFIED`**（legacy 通信窗口路径）；未再出现释放控件异常，现代皮肤同页未单独复测。 |
 | M04 / r148 | legacy 通信窗口屏蔽页点「添加屏蔽」，内联输入框键入 `QaDecB` 并回车；收到 `BlockAdd`，列表显示该名字。保存副本 `BlockingList` 指向 `accountIndex=2 QaDecB`。 | 屏蔽添加与持久化窄 PASS；屏蔽后的私聊/邮件/交易拒绝与删除屏蔽未覆盖。 |
+| M04 / r149 | 以已落库屏蔽关系启动，QaDecB 写邮件给屏蔽方 QaDecA；收到 `MailSend` 与一条系统 `Chat`，无 `ItemsChanged`。保存副本双方邮件数均为 0。 | 屏蔽后寄信被拒的窄证据（EXPECTED_REJECT）；聊天文案未捕获，删除屏蔽与附件/金币邮件未覆盖。 |
 | M04 / r123（更正 r120–r122） | 打印附件格全局矩形 `(377,497)+(36,36)` 后按中心选中 Pork 并点击附件格，记录 `can=True safe=True`、`linked to=SendMail:0`、`send links=1`；保存副本 `AttachOK items=Porkx1@0`、背包 porkSlot=-1。 | 附件链接→发送→落库窄 PASS；r120–r122 因点击坐标落在格外而作废，BUG-018 INVALID。 |
 | M04 / r124 | A 正常发送 Pork 附件；B 在线收到 `MailNew`，顶行显示 `ClaimTest`；打开详情点击附件格后 `ItemsGained` + `MailItemDelete`。保存副本 B `Pork slot=3`、邮件 `opened=True items=空`。 | 附件发送→展示→领取入库窄 PASS；数量上限、不可交易/绑定拒绝与并发领取未覆盖。 |
 | M04 / r125 | A 写邮件金币框填 50 发送；收到 `MailSend`/`ItemsChanged`/`CurrencyChanged`，B 收 `MailNew`。保存副本 A 715→665，B 邮件 `GoldMail items=Goldx50@0`。 | 金币邮件扣款与落库窄 PASS；收件端领取、余额不足/自寄/黑名单/满仓拒绝未覆盖。 |
