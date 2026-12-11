@@ -27,6 +27,7 @@
 | M01 / r114 | 杂货商购买随机传送卷（-100 金币）；右键无事件，双击后 `ItemChanged` + `TeleportOut`/`TeleportIn`；保存位置 (447,411)→(706,64)，卷轴已消耗。 | 购买→双击消耗→随机传送窄 PASS；落点合法性、回城卷与六面神石未覆盖。 |
 | M01 / r118 | 从 r114 保存副本 `(706,64)` 重启新服务与客户端；登录记录位置仍 `(706,64)`，周期保存后只读不变。 | 随机传送后位置跨新进程持久化窄 PASS；跨地图索引与失败回退未覆盖。 |
 | M02 / r119 | 槽位日志确认右键 `Inventory:2→Equipment:1`；再点背包 6 发生 `Inventory:6→Equipment:1` 交换；护甲位右键 `Equipment:1→Inventory:2`。保存 `slot2 None`、`slot6 Bound`，与移动序列一致。 | 护甲穿戴、装备交换与卸下窄 PASS；无复制/标记改写；等级职业性别拒绝与双端外观未覆盖。 |
+| M10 / r130 | 普通 `R` 打开排行榜；职业按钮切到「战士」、在线按钮切到「显示全部」，列表显示 `Lv.1 QaDecA`；选中后点「观察」展开面板，显示 `AC 0-0`、`DC 3-6`、`MAC 0-0` 等。 | 排行窗口、筛选往返、列表选择与观察面板窄 PASS；多页滚动、观战与婚姻/师徒外观未覆盖。 |
 | M04 / r108 | `.` 打开写邮件，点击收件人行并填写收件人/主题/正文后发送，收到 `MailSend`；保存副本中 B 账户出现 `sender=QaDecA`、`subject=QA-R108`、`message=hello from r108`、`opened=False`。 | 撰写→收件人解析→投递落库窄 PASS；收件端打开/已读、附件与金币、拒绝分支未覆盖。 |
 | M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
 | M04 / r123（更正 r120–r122） | 打印附件格全局矩形 `(377,497)+(36,36)` 后按中心选中 Pork 并点击附件格，记录 `can=True safe=True`、`linked to=SendMail:0`、`send links=1`；保存副本 `AttachOK items=Porkx1@0`、背包 porkSlot=-1。 | 附件链接→发送→落库窄 PASS；r120–r122 因点击坐标落在格外而作废，BUG-018 INVALID。 |
