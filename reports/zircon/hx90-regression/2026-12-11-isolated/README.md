@@ -29,6 +29,7 @@
 | M02 / r119 | 槽位日志确认右键 `Inventory:2→Equipment:1`；再点背包 6 发生 `Inventory:6→Equipment:1` 交换；护甲位右键 `Equipment:1→Inventory:2`。保存 `slot2 None`、`slot6 Bound`，与移动序列一致。 | 护甲穿戴、装备交换与卸下窄 PASS；无复制/标记改写；等级职业性别拒绝与双端外观未覆盖。 |
 | M04 / r108 | `.` 打开写邮件，点击收件人行并填写收件人/主题/正文后发送，收到 `MailSend`；保存副本中 B 账户出现 `sender=QaDecA`、`subject=QA-R108`、`message=hello from r108`、`opened=False`。 | 撰写→收件人解析→投递落库窄 PASS；收件端打开/已读、附件与金币、拒绝分支未覆盖。 |
 | M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
+| M04 / BUG-018 / r120–r122 | 三种普通方式把 Pork 放入第一附件格（拖拽、两步选择、先填字段后放附件），截图均显示附件格有猪肉；发送后 `MailSend`+`ItemsChanged`，但保存副本邮件 `items` 为空、猪肉仍在背包 slot=0。 | **BUG-018 OPEN**（P2）。附件未随邮件转移；根因（链接未写入/被清除或服务端拒绝）待日志确认。 |
 | M04 / BUG-017 / r109–r111 | 保存副本中 B 账户已有两封 `opened=False` 邮件，登录后收件箱为空；同会话新邮件 `MailNew` 可显示。临时诊断记录 `MailList` 到达时 `count=2`、`subscribers=False`。 | **BUG-017 OPEN**（P2）。根因已定位：登录包早于事件订阅被丢弃；未修复、未回归，BUG 场景下既有邮件的打开/已读未验证。 |
 | M14 / r92 | 普通点击杂货商（对象 37）→购买物品→选择自由通行证并确认数量 1；收到 `CurrencyChanged`、`ItemsGained`。周期保存副本金币 715→665，背包新增 `Freedom Pass ×1`。 | 单件普通购买窄 PASS；数量>1、金币不足与其它商店未覆盖。 |
 | M14 / r96 | 零金币角色选择 100 金币随机传送卷后，系统提示“没有足够的 Gold”，无 `ItemsGained`/`CurrencyChanged`；保存副本金币仍 0、无卷轴。 | 超出余额购买被拒绝（EXPECTED_REJECT，同类不重复计数）；边界金额与数量>1 未覆盖。 |
