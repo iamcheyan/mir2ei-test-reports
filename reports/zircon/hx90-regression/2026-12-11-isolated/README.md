@@ -20,6 +20,7 @@
 | M02 / r94 | 男性角色右键男性布衣成功（`ItemMove`，AC 0–0→2–2，保存槽位 slot=1001）；右键女性布衣无 `ItemMove`，布衣仍在背包 slot=5。 | 女性布衣拦截记 EXPECTED_REJECT 窄证据；未捕获拒绝文案，等级/职业反向尚未覆盖。 |
 | M02 / r98 | 选中金币后 Shift 点击地面：`CurrencyChanged` + `ObjectItem` Gold Cell=(446,410)；点击地面金币后再次 `CurrencyChanged` 并 `ObjectRemove`；保存金币仍 715。 | 丢 1 拾 1 往返窄 PASS，净变化为零；未读回中间 714，未覆盖多枚/他人拾取。 |
 | M02 / r100 | 中键点击 Pork：`ItemLock`，保存副本 `flags=Locked`；选中后 Shift 点击地面无 `ObjectItem`/`ItemChanged`；再中键解锁后保存 `flags=None`。 | 加锁/解锁持久化与锁定丢弃拦截窄 PASS；未覆盖锁定物品出售/交易/仓库存入的服务端校验。 |
+| M12 / r101 | 尝试把金创药（小）与太阳水链接到自动药水前两行；选择堆叠药水时弹出数量框，后续点击落在弹窗。复核第一行 HP=100、第二行 HP=0，无 `ItemChanged`/消耗。 | 双槽优先级前置未成立，未裁断；计数不变。 |
 | M14 / r92 | 普通点击杂货商（对象 37）→购买物品→选择自由通行证并确认数量 1；收到 `CurrencyChanged`、`ItemsGained`。周期保存副本金币 715→665，背包新增 `Freedom Pass ×1`。 | 单件普通购买窄 PASS；数量>1、金币不足与其它商店未覆盖。 |
 | M14 / r96 | 零金币角色选择 100 金币随机传送卷后，系统提示“没有足够的 Gold”，无 `ItemsGained`/`CurrencyChanged`；保存副本金币仍 0、无卷轴。 | 超出余额购买被拒绝（EXPECTED_REJECT，同类不重复计数）；边界金额与数量>1 未覆盖。 |
 | M06 / r54 | 双方确认交易，周期保存副本读回 A 金币 715→0、B 0→715。 | 单向全额交易窄 PASS；尝试输入 100 未成立，实际提交 715。部分金额与防骗时序未覆盖。 |
