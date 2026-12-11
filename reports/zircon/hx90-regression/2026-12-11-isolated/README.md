@@ -30,6 +30,7 @@
 | M10 / r130 | 普通 `R` 打开排行榜；职业按钮切到「战士」、在线按钮切到「显示全部」，列表显示 `Lv.1 QaDecA`；选中后点「观察」展开面板，显示 `AC 0-0`、`DC 3-6`、`MAC 0-0` 等。 | 排行窗口、筛选往返、列表选择与观察面板窄 PASS；多页滚动、观战与婚姻/师徒外观未覆盖。 |
 | M04 / r108 | `.` 打开写邮件，点击收件人行并填写收件人/主题/正文后发送，收到 `MailSend`；保存副本中 B 账户出现 `sender=QaDecA`、`subject=QA-R108`、`message=hello from r108`、`opened=False`。 | 撰写→收件人解析→投递落库窄 PASS；收件端打开/已读、附件与金币、拒绝分支未覆盖。 |
 | M04 / r112 | B 在线时 A 发送 `ReadTest`，B 收到 `MailNew`，顶行显示 `ReadTest`；点击后详情显示发件人、主题、正文 `open me now`、金币 0；保存副本 `ReadTest opened=True`。 | 实时投递→打开→已读落库窄 PASS；登录既有邮件仍受 BUG-017 影响，附件与金币未覆盖。 |
+| M04 / BUG-002 / r131 | 写邮件页 → 收件箱 → 返回写邮件，填写收件人/主题/正文后发送；收到 `MailSend`，保存副本出现 `TabBug opened=False`。 | **BUG-002 `FIXED_VERIFIED`**（legacy 通信窗口路径）；未再出现释放控件异常，现代皮肤同页未单独复测。 |
 | M04 / r123（更正 r120–r122） | 打印附件格全局矩形 `(377,497)+(36,36)` 后按中心选中 Pork 并点击附件格，记录 `can=True safe=True`、`linked to=SendMail:0`、`send links=1`；保存副本 `AttachOK items=Porkx1@0`、背包 porkSlot=-1。 | 附件链接→发送→落库窄 PASS；r120–r122 因点击坐标落在格外而作废，BUG-018 INVALID。 |
 | M04 / r124 | A 正常发送 Pork 附件；B 在线收到 `MailNew`，顶行显示 `ClaimTest`；打开详情点击附件格后 `ItemsGained` + `MailItemDelete`。保存副本 B `Pork slot=3`、邮件 `opened=True items=空`。 | 附件发送→展示→领取入库窄 PASS；数量上限、不可交易/绑定拒绝与并发领取未覆盖。 |
 | M04 / r125 | A 写邮件金币框填 50 发送；收到 `MailSend`/`ItemsChanged`/`CurrencyChanged`，B 收 `MailNew`。保存副本 A 715→665，B 邮件 `GoldMail items=Goldx50@0`。 | 金币邮件扣款与落库窄 PASS；收件端领取、余额不足/自寄/黑名单/满仓拒绝未覆盖。 |
