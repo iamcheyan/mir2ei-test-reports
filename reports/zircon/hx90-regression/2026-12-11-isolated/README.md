@@ -22,6 +22,7 @@
 | M02 / r100 | 中键点击 Pork：`ItemLock`，保存副本 `flags=Locked`；选中后 Shift 点击地面无 `ObjectItem`/`ItemChanged`；再中键解锁后保存 `flags=None`。 | 加锁/解锁持久化与锁定丢弃拦截窄 PASS；未覆盖锁定物品出售/交易/仓库存入的服务端校验。 |
 | M12 / r101 | 尝试把金创药（小）与太阳水链接到自动药水前两行；选择堆叠药水时弹出数量框，后续点击落在弹窗。复核第一行 HP=100、第二行 HP=0，无 `ItemChanged`/消耗。 | 双槽优先级前置未成立，未裁断；计数不变。 |
 | M14 / r102 | 杂货商→购买物品→自由通行证→购买；数量框 ▲ 使 1→3，确认后 `CurrencyChanged`、`ItemsGained`。保存金币 715→565，背包 `Freedom Pass ×3`。 | 数量>1 普通购买窄 PASS（按钮路径）；文本输入边界仍单独保留。 |
+| M14 / r132 | 杂货商→购买物品→自由通行证→购买；数量框直接键入 `3` 后回车，收到 `CurrencyChanged`、`ItemsGained`。保存金币 715→565，`Freedom Pass ×3`。 | 数量文本输入→回车确认购买窄 PASS；上限、非数字与金币不足未覆盖。 |
 | M13 / r106 | `ZIRCON_UI_SCALE=2` 现代界面，逻辑视口 1024x768；背包首格中键收到 `ItemLock`，保存副本 `Pork flags=Locked`。 | 缩放 2 的槽位命中与落库窄 PASS；截图见右/下缘裁切，视口支持范围未定义，不登记缺陷。 |
 | M02 / r107 | A 丢 1 金币（`CurrencyChanged`、地面 Gold）；B 点击地面金币无 `CurrencyChanged`/`ItemsGained`，截图金币仍在地面；保存 A 714、B 0。 | 保护期内他人不可拾取掉落金币，窄 PASS；10 分钟/公会/队伍解锁规则未实测。 |
 | M01 / r114 | 杂货商购买随机传送卷（-100 金币）；右键无事件，双击后 `ItemChanged` + `TeleportOut`/`TeleportIn`；保存位置 (447,411)→(706,64)，卷轴已消耗。 | 购买→双击消耗→随机传送窄 PASS；落点合法性、回城卷与六面神石未覆盖。 |
