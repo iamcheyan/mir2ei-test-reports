@@ -26,6 +26,7 @@
 | M13 / r106 | `ZIRCON_UI_SCALE=2` 现代界面，逻辑视口 1024x768；背包首格中键收到 `ItemLock`，保存副本 `Pork flags=Locked`。 | 缩放 2 的槽位命中与落库窄 PASS；截图见右/下缘裁切，视口支持范围未定义，不登记缺陷。 |
 | M13 / r142 | `O` 打开配置→声音页，取消「后台播放声音」并把音乐音量拖到约 63；`Zircon.ini` 写入 `SoundInBackground=false`、`MusicVolume=63`。退出重启后勾选框仍未勾、滑块位置一致。 | 设置写入与跨客户端重启读取窄 PASS；实际音频输出、静音、分辨率与全屏未覆盖。 |
 | M13 / r143 | `Ctrl+C` 货币窗口显示贡献点 0、声望 0、游戏金币 0、金币 715、狩猎金币 1；`Ctrl+F` 过滤窗口含 10 个输入框与保存按钮，键入 `Pork` 后保留但未观察到 ini 落盘。 | 货币窗口显示窄 PASS；过滤保存位置与效果未确认，仅观察。 |
+| M13 / r157 | 配置→游戏页把分辨率 1280×768 改为 1024×768；窗口即时变为 1024x768，`Zircon.ini` 写入 `GameSize=Vector2i(1024,768)`；不带 `--window` 重启仍为 1024x768。 | 分辨率切换即时生效并跨重启保留窄 PASS；全屏/无边框组合与其它档位未覆盖。 |
 | M02 / r107 | A 丢 1 金币（`CurrencyChanged`、地面 Gold）；B 点击地面金币无 `CurrencyChanged`/`ItemsGained`，截图金币仍在地面；保存 A 714、B 0。 | 保护期内他人不可拾取掉落金币，窄 PASS；10 分钟/公会/队伍解锁规则未实测。 |
 | M02 / r134 | A 丢猪肉后，B 立即点击地面物品无 `ItemsGained`；约 11 分 20 秒后再点只收到 `ObjectRemove`，保存副本双方均无该物品。 | 立即拾取被拒的窄证据；地面清理与保护到期发生竞态，无法区分到期放行，不判缺陷、计数不变。 |
 | M02 / r136 | A 右键背包 Wood Sword 换装；B 收到 `ObjectPlayer`/`DataObjectPlayer`，A 的 PlayerView 武器由 `M-Weapon11` 变为 `M-Weapon1`。保存副本 `Wood Sword slot=1000`。 | 换武器双端外观实时同步窄 PASS；护甲/发型/变身与视野外加入未覆盖。 |
