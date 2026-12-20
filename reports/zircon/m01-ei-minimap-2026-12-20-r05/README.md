@@ -1,7 +1,7 @@
 # 测试报告 · Zircon / M01 / EI 小地图 V/T 修复复测 r05
 
 - 执行日期和时区：2026-12-20 JST
-- 源码提交：`c536a3e224cf5e6b4f98677407537e5cbf801d68`
+- 源码提交：`1fd55d2dcb3ba1a4a9c670e84fbac10434c8037e`
 - 源码分支：`qa/m01-resume-20261220`
 - 测试模式：普通 QaAlpha、PC 默认 EI 复古 UI、Godot 4.6.3 Mono、独立 loopback ServerCore、复制 System.db 和 disposable Users.db
 - 本次范围：M01 / T-04 的 EI 小地图显示、尺寸切换和移动恢复；补充 T-01 临时角色删除后新进程重登复核
