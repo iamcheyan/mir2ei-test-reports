@@ -1,7 +1,7 @@
 # 测试报告 · Zircon / M01 / EI 小地图 V/T 修复复测 r05
 
 - 执行日期和时区：2026-12-20 JST
-- 源码提交：`54160b34ee664ee3665c35061c7fffd19a7e59db`
+- 源码提交：`f74cd9257480d3b8b03a69dd769aee544cc46766`
 - 源码分支：`qa/m01-resume-20261220`
 - 测试模式：普通 QaAlpha、PC 默认 EI 复古 UI、Godot 4.6.3 Mono、独立 loopback ServerCore、复制 System.db 和 disposable Users.db
 - 本次范围：M01 / T-04 的 EI 小地图显示、尺寸切换和移动恢复
@@ -27,4 +27,4 @@
 
 测试服务只监听 loopback，服务端 CWD、打开的运行文件、数据库哈希和端口清理证明均保存在执行机的 M01 证据目录。System.db 前后哈希一致；Users.db 是一次性副本。公开报告不包含账号、密码、密钥、原始截图、原始日志或数据库。
 
-M01 仍为 `IN_PROGRESS`。本次将 T-04 子项推进为窄范围 PASS，并修复 BUG-025；T-03 的第二处不同真实地图连接仍未闭环。当前台账计数为：`PASS 29 / EXPECTED_REJECT 2 / KNOWN_LIMIT 1 / BUG 0 / BLOCKED 4`。没有进入 M02。
+M01 仍为 `IN_PROGRESS`。本次将 T-04 子项推进为窄范围 PASS，并修复 BUG-025；随后对未复测的 `0→D001` 门点执行独立 BFS 和普通 EI 方向键路线，前 180 步持续收到 `UserLocation` 后停在市场建筑/树木边缘，没有第二次 `MapChanged`，T-03 继续 `BLOCKED`，不判传送 BUG。当前台账计数为：`PASS 29 / EXPECTED_REJECT 2 / KNOWN_LIMIT 1 / BUG 0 / BLOCKED 4`。没有进入 M02。
