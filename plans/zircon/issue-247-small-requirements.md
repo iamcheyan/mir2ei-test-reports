@@ -21,11 +21,11 @@
 | R07 | 客户端与 Godot 构建 | `Client`、`GodotClient` | Windows targeting 下 Release build 通过 | PASS |
 | R08 | 渲染核心与缓存编译 | `RenderingCore`、`RenderingCacheChecks` | Release build 通过；记录 warning/error | PASS |
 | R09 | 标签渲染编译门禁 | `LabelRenderingChecks` | Release build 通过；Windows/DX11 执行另列 | PASS |
-| R10 | 真实服务启动隔离检查 | 临时目录、loopback、临时数据库；禁止现有 Debug/Users.db | 能证明监听地址、工作目录、数据库路径均隔离；失败则 BLOCKED | NEXT |
+| R10 | 真实服务启动隔离检查 | 临时目录、loopback、临时数据库；禁止现有 Debug/Users.db | 能证明监听地址、工作目录、数据库路径均隔离；失败则 BLOCKED | BLOCKED（2026-12-21 r01，云机轮次无回执） |
 | R11 | 本地登录到进游戏 | 仅使用隔离测试账号和本地 loopback 服务 | 完整登录并进入游戏；不能只看 build/log | NEXT |
 | R12 | 地图/贴图行为验证 | 一个明确地图或渲染场景 | 游戏内画面或独立离线对照，记录场景和证据 | NEXT |
 | R13 | 战斗/掉落一个窄场景 | 一个可重复的战斗或掉落规则 | 输入、预期、实际、结果可复现 | NEXT |
-| R14 | callback/推送故障恢复 | 模拟 callback 丢失、push 失败、worker 重启 | 不重复执行已完成批次；stalled 能有限重试 | NEXT |
+| R14 | callback/推送故障恢复 | 模拟 callback 丢失、push 失败、worker 重启 | 不重复执行已完成批次；stalled 能有限重试 | 本地 PASS；真实云机 E2E BLOCKED |
 | R15 | 汇总运行 | 只汇总已完成独立报告 | 生成总索引，明确行为测试、编译门禁和 BLOCKED | NEXT |
 
 ## 派发协议
@@ -38,4 +38,4 @@
 
 ## 当前下一项
 
-先派 R10。它只负责证明服务启动和测试数据隔离，不同时测试登录、地图、战斗或渲染。R10 通过后再派 R11。
+恢复 grok-bot 在线后，先重试同一个 R10；它只负责证明服务启动和测试数据隔离，不同时测试登录、地图、战斗或渲染。取得可读报告、commit 和 push 回执后，再派 R11。R14 的本地可靠性实现已验证，但不能替代真实云机 E2E。

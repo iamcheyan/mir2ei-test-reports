@@ -4,7 +4,7 @@
 
 | 项目 / 模块 | 测试计划 | 测试记录 |
 |---|---|---|
-| Zircon / Issue #247 Pi 批次执行可行性 | [本地 Pi 批次计划](plans/zircon/issue-247-local-pi-batch-runner.md) | [三个自动检查通过；调度器仍待实现](reports/zircon/local-pi-batch-runner/2026-12-21/README.md) |
+| Zircon / Issue #247 Pi 批次执行可行性 | [本地 Pi 批次计划](plans/zircon/issue-247-local-pi-batch-runner.md) | [三个自动检查通过；调度器仍待实现](reports/zircon/local-pi-batch-runner/2026-12-21/README.md)；[调度故障恢复本地 PASS、云端 BLOCKED](reports/zircon/issue247-small-requirements/2026-12-21-r14-reliability/README.md) |
 | Zircon / M00 与 M04 三端联机、私聊及社交 | [三端聊天与社交计划](plans/zircon/m04-three-client-chat.md) | 等待首轮实测 |
 | Zircon / NPC 商店 | — | [普通玩家出售木剑](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale/README.md) |
 | Zircon / NPC 商店复测 | [普通玩家出售 r02 计划](plans/zircon/npc-shops-ordinary-weapon-sale-r02.md) | [普通玩家出售木剑 r02](reports/zircon/npc-shops/2026-12-03-ordinary-weapon-sale-r02/README.md) |
