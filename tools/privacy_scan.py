@@ -84,7 +84,7 @@ def findings(path: str, content: bytes) -> list[tuple[str, int]]:
             # Match complete identifier tokens to avoid partial matches in
             # ordinary control names; punctuation-delimited identities still
             # match, while embedded character sequences do not.
-            pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(identity) + r"(?![A-Za-z0-9])", re.I)
+            pattern = re.compile(r"(?<!\w)" + re.escape(identity) + r"(?!\w)", re.I)
             match = pattern.search(text)
             if match:
                 result.append(("local-personal-identifier", text.count("\n", 0, match.start()) + 1))

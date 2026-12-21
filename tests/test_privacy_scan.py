@@ -11,17 +11,18 @@ spec.loader.exec_module(privacy_scan)
 
 class PrivacyScanRegressionTests(unittest.TestCase):
     def setUp(self):
-        privacy_scan.private_identifiers = lambda: ["synthetic" + "marker"]
+        privacy_scan.private_identifiers = lambda: ["synthetic" + "marker", "b" + "ox"]
 
     def test_identifier_substrings_in_ordinary_control_names_are_allowed(self):
-        for name in ("ChatTextBox", "UsernameBox", "BoxModel"):
+        for name in ("ChatTextBox", "UsernameBox", "BoxModel", "ésyntheticmarkerz"):
             with self.subTest(name=name):
                 self.assertFalse(privacy_scan.findings("README.md", name.encode()))
 
     def test_complete_private_identifier_is_still_blocked(self):
         sample = "synthetic" + "marker"
-        findings = privacy_scan.findings("README.md", ("owner: " + sample).encode())
-        self.assertIn("local-personal-identifier", [kind for kind, _ in findings])
+        for text in ("owner: " + sample, "owner: (" + "b" + "ox)"):
+            findings = privacy_scan.findings("README.md", text.encode())
+            self.assertIn("local-personal-identifier", [kind for kind, _ in findings])
 
     def test_sensitive_samples_remain_blocked(self):
         cases = (
