@@ -17,7 +17,7 @@
 
 批次 manifest 使用固定 ID、固定检查项目、源码 SHA 和超时。执行器拒绝任意 shell 命令；输入只选 manifest 中的预定义检查。
 
-状态建议：`pending → running → done | failed | stalled`。每次尝试分配唯一 attempt ID，记录开始/结束时间、Pi 进程退出码、测试进程退出码、结果摘要和源码 SHA。仅允许一个批次运行；重复回传按 attempt ID 幂等处理。超时标记 stalled，有限次数重试；源码 SHA 改变时旧队列暂停，避免混跑不同代码版本。
+状态：`pending → running → done | failed | stalled`。每次尝试分配唯一 attempt ID，记录开始/结束时间、Pi 进程退出码、测试进程退出码、结果摘要和源码 SHA。仅允许一个批次运行；重复回传按 attempt ID 幂等处理。租约过期后先保留原 attempt ID 进入 callback grace window，给 worker 的持久 outbox 留出补交时间；窗口后才允许新的有限重试。源码 SHA 改变时旧队列暂停，避免混跑不同代码版本。
 
 ## 通信方案
 
@@ -34,8 +34,8 @@
 3. **范围扩充**：先研究测试结构和时长，再按功能分成 5–10 分钟批次。需要真实服务、游戏客户端或测试账号的批次单独制定隔离计划，并符合 Zircon 的 `AGENTS.md`。
 4. **无人值守验收**：连续成功至少 10 个有明确覆盖范围的批次；每批存档报告和可复核证据。相同命令重复十次不算十个覆盖批次。
 
-在 `scripts/zircon_batch_runner.py` 已实现最小 broker/worker 代码：SQLite 队列、固定任务 allowlist、最多两次尝试、超时租约、bearer token 校验、来源 Tailnet 地址限制、重复回调幂等及 Pi-only worker。`scripts/test_zircon_batch_runner.py` 的 8 项状态机/输入/API 单元检查均通过。manifest 有十个候选槽位：现有三项隔离测试，加七个不同组件的 Release build gate；构建不应冒充游戏行为测试。目前 **源码与本地模拟已验证，生产服务未部署**，也没有测量各构建时长。
+在 `scripts/zircon_batch_runner.py` 已实现 SQLite 持久队列、固定任务 allowlist、有限重试、超时租约和 callback grace、bearer token 校验、来源 Tailnet 地址限制、条件事务幂等、worker 持久 outbox、callback 失败重投、重启恢复及 Pi-only worker。Pi 必须通过生成的 Bash wrapper 写出机器可读的真实命令退出码，不能用自然语言 PASS 代替命令证据。`scripts/test_zircon_batch_runner.py` 现有 15 项状态机、输入/API、outbox 和 broker-worker HTTP 端到端检查均通过。manifest 有十个候选槽位：现有三项隔离测试，加七个不同组件的 Release build gate；构建不应冒充游戏行为测试。目前代码和本地端到端模拟已验证，grok-bot 云机仍需在线才能验证真实 Pi/游戏批次。
 
 ## 当前已知限制
 
-Pi 已在干净隔离 worktree 通过三项现有自动检查，并在一次临时 Tailnet-only HTTP 试验中把固定批次结果 POST 回 PVE，收到 202。broker/worker 源码和模板已准备，但需要 grok-bot 在线后做端到端测试；持久服务尚未安装启用。
+Pi 已在干净隔离 worktree 通过三项现有自动检查，并在一次临时 Tailnet-only HTTP 试验中把固定批次结果 POST 回 PVE，收到 202。当前代码补齐了 callback 丢失、worker 断线/重启、推送失败、租约竞态和 Pi 机器证据校验；15 项本地测试包含真实 HTTP broker-worker 闭环。持久 systemd 模板仍未安装启用，且本轮无法对离线的 grok-bot 云机做新的真实游戏行为验证。
