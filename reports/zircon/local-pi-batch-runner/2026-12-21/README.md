@@ -4,7 +4,7 @@
 - 客户端与服务端源码 SHA：`aee415ae3379`（PVE 与 grok-bot 测试 worktree 一致；未启动游戏客户端或服务端）
 - 平台、版本、测试模式和数据类型：Debian 13 云端 worker；Pi 1.10.0，Tuzi provider；.NET SDK 10.0.401；隔离 worktree、纯自动化临时测试数据
 - 对应计划：[Issue #247 本地 Pi 批次执行计划](../../plans/zircon/issue-247-local-pi-batch-runner.md)
-- 本次结论：**Pi 执行可行，三个独立自动化检查均通过。持久化调度、自动回调、重试及连续 10 个覆盖批次尚未实现。**
+- 本次结论：**Pi 执行可行，三个独立自动化检查均通过。批次 broker/worker 原型的 8 项单元检查通过；持续服务部署、真实自动领取和 10 项执行尚待 grok-bot 在线。**
 
 | 用例 | 类型 | 操作步骤 | 预期 | 实际 | 状态 | 证据 |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,9 @@
 | B02 GroundLootChecks | 自动化 | 同一 worktree 运行 Release 检查 | 检查通过 | exit 0；分组、标签、选择、特效和分配检查通过 | PASS | Pi 执行返回摘要；全部通过 |
 | B03 HandheldActionsChecks | 自动化 | 同一 worktree 运行 Release 检查 | 检查通过 | exit 0；16 项检查通过 | PASS | Pi 执行返回摘要 |
 | B04 Tailnet callback | 自动化 | grok-bot Pi 重跑 B01 后把固定结果 POST 到 PVE 仅绑定 Tailscale 地址的临时接收器 | PVE 接收并校验 batch ID、状态和退出码 | HTTP 202；PVE 临时结果内容核验通过，监听器随后关闭 | PASS（一次性回调验证） | 未保留 token 或访问日志 |
-| B05 持久化调度与幂等回调 | 静态 | 检查原型实现 | 本地能派发、远端能回传、状态幂等落盘 | 本轮尚未实现 | BLOCKED | 下一阶段实现 |
+| B05 Broker 状态机/API 单测 | 自动化 | 在 PVE 临时 SQLite DB 上运行 `python3 scripts/test_zircon_batch_runner.py` | 检查 allowlist、领取、重试、租约、重复回调、错误授权和私有 token 权限 | 8 项通过，耗时约 0.5 秒 | PASS（本地模拟） | 不包含真实云机执行 |
+| B06 broker/worker 部署及自动领取 | 端到端 | grok-bot 离线时停止部署 | 生产 worker 自动领取并派发下批 | 尚未部署；等待 worker 在线 | BLOCKED | 见当前阻塞 |
+
 
 ## 隔离与执行说明
 
@@ -28,4 +30,4 @@
 1. 原 SVC grok-wake webhook 触发云端自动化，不适用于本任务；继续使用会违反 Pi 执行约束。
 2. 本轮 Pi 启动与 callback 都由操作员人工触发；尚非本地调度器自动派发，未实现远端自动领取、生产认证、幂等回调和恢复。
 3. 本轮三个测试各自通过，但覆盖面不能代表 Issue #247 所要求的游戏全方位测试；需要先盘点项目测试结构和实测耗时，再划分功能批次。
-4. 下一步实现固定 manifest 的持久化队列、Pi worker 领取/执行、幂等回传和有限重试；随后连续跑至少十个范围明确的批次。
+5. 本轮仍未完成整套 Issue #247。grok-bot 于 2026-12-21 06:21 UTC 后离线，SSH 网络层超时；当前 SVC webhook 会启动云端自动化，不符合 Pi-only 约束。等待云机通过不触发 Grok Agent 的方式上线后，才能部署 broker/worker、跑 manifest 的十项候选并核实最终覆盖数。

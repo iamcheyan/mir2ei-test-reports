@@ -1,0 +1,19 @@
+[Unit]
+Description=Issue 247 local batch broker for the Tailscale-only Pi worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.local/state/zircon-batch-runner/broker.env
+ExecStart=/usr/bin/python3 %h/development/mir2ei-test-reports/scripts/zircon_batch_runner.py --db %h/.local/state/zircon-batch-runner/state.sqlite3 serve --listen ${PVE_TAILSCALE_IP} --peer ${GROK_BOT_TAILSCALE_IP} --port 18948 --token-file %h/.local/state/zircon-batch-runner/worker.token
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/state/zircon-batch-runner
+
+[Install]
+WantedBy=default.target

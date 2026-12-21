@@ -34,6 +34,8 @@
 3. **范围扩充**：先研究测试结构和时长，再按功能分成 5–10 分钟批次。需要真实服务、游戏客户端或测试账号的批次单独制定隔离计划，并符合 Zircon 的 `AGENTS.md`。
 4. **无人值守验收**：连续成功至少 10 个有明确覆盖范围的批次；每批存档报告和可复核证据。相同命令重复十次不算十个覆盖批次。
 
+在 `scripts/zircon_batch_runner.py` 已实现最小 broker/worker 代码：SQLite 队列、固定任务 allowlist、最多两次尝试、超时租约、bearer token 校验、来源 Tailnet 地址限制、重复回调幂等及 Pi-only worker。`scripts/test_zircon_batch_runner.py` 的 8 项状态机/输入/API 单元检查均通过。manifest 有十个候选槽位：现有三项隔离测试，加七个不同组件的 Release build gate；构建不应冒充游戏行为测试。目前 **源码与本地模拟已验证，生产服务未部署**，也没有测量各构建时长。
+
 ## 当前已知限制
 
-Pi 已在干净隔离 worktree 通过三项现有自动检查，并在一次临时 Tailnet-only HTTP 试验中把固定批次结果 POST 回 PVE，收到 202。**本地调度、远端自动领取、生产认证、幂等状态库和 callback 服务尚未实现**；这不是已完成的无人值守闭环。
+Pi 已在干净隔离 worktree 通过三项现有自动检查，并在一次临时 Tailnet-only HTTP 试验中把固定批次结果 POST 回 PVE，收到 202。broker/worker 源码和模板已准备，但需要 grok-bot 在线后做端到端测试；持久服务尚未安装启用。

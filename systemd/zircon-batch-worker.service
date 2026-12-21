@@ -1,0 +1,15 @@
+[Unit]
+Description=Issue 247 Pi-only Zircon batch worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/workspace/zircon-qa-worktrees/issue247-pilot-20261221
+ExecStart=/usr/bin/python3 %h/zircon-batch-runner/scripts/zircon_batch_runner.py --db %h/.local/state/zircon-batch-runner/state.sqlite3 worker --url http://${PVE_TAILSCALE_IP}:18948 --token-file %h/.local/state/zircon-batch-runner/worker.token --source-sha ${SOURCE_SHA} --worktree /workspace/zircon-qa-worktrees/issue247-pilot-20261221 --worker grok-bot --poll 15 --pi-timeout 900
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,24 @@
+# Issue #247 Pi batch runner
+
+`zircon_batch_runner.py` provides a fixed allowlist, SQLite queue, single-worker lease, two-attempt retry, bearer-protected claim/callback endpoints, idempotent callback receipt, and a worker that invokes Grok Bot's **local Pi** using the Tuzi model. It never invokes the SVC Grok wake webhook.
+
+## Pilot verification
+
+```sh
+python3 scripts/test_zircon_batch_runner.py
+```
+
+The ten manifest entries are three existing isolated test executables and seven Release build checks. Builds are useful compile gates; they are not game-behavior tests. Do not report ten feature-test batches unless the project is further partitioned into ten distinct behavior suites. At present the repository has five `*Checks.csproj` projects; only three live under `Tests/`, and the other two are under `Tools/`.
+
+## Runtime security model
+
+- Broker binds only an explicit Tailscale IPv4 address and checks the exact worker peer IP plus a 48-byte random bearer token.
+- The tailnet encrypts the HTTP link; public interfaces are never used.
+- Token files must be mode 0600. SQLite parent directory must be mode 0700; database is mode 0600.
+- Worker accepts only compiled-in batch IDs and exact project paths; caller-controlled shell commands are rejected.
+- Worker requires a clean worktree at the requested source SHA before starting Pi.
+- Pi is pinned to Tuzi `gpt-6.1-terra`, with Bash tool only. Grok cloud Agent is not called.
+- Results are capped at 2,000 characters; endpoint bodies at 8 KiB. No request bodies or secrets are logged.
+- Deploy systemd unit templates only after the target Tailscale addresses, SSH reachability, source SHA, and token handoff are verified. Keep environment and token files private.
+
+The templates under `systemd/` are not yet installed. The worker requires a live Grok Bot VM; if that VM is offline, do not wake it with the existing SVC webhook because that trigger starts a cloud automation. Bring the VM online through an approved Pi-compatible route first.
