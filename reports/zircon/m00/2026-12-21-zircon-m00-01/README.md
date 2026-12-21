@@ -1,35 +1,46 @@
 # zircon-accept-m00-01：只读核对四处 System.db 哈希与来源
 
-- 日期：2026-12-21（时区未由环境提供）
-- 状态：**BLOCKED**
+- 日期：2026-12-21，JST（UTC+09:00）
+- 状态：**PASS**
 - 范围：仅验证 M00 的“只读核对四处 System.db 哈希与来源”原子点。
-- 源码版本：未进入哈希核对或构建阶段；readiness 仅确认隔离源码基线目录可读。
-- 平台/UI：HX90/Linux；未启动客户端，未进入 UI。
-- 数据类型：只读环境核验；未打开、复制或修改数据库。
+- 源码版本：隔离源码 worktree `88c95f58872c4064e630c41fc12b2051925fe6f3`；worktree 状态干净。
+- 平台/UI：HX90/Linux；本原子点为只读审计，未启动客户端或服务端。
+- 数据类型：只读 `System.db` 文件元数据与 SHA-256；未复制、修改或打开数据库内容。
 
 ## 前置与 readiness
 
-按要求先读取仓库约定、`00-总则.md` 和 M00 模块卡，并调用固化入口 `scripts/zircon-readiness.sh`。
+已先读取仓库 `AGENTS.md`、`/workspace/zircon/goal-list/00-总则.md` 和 M00 模块卡，并调用固化入口 `scripts/zircon-readiness.sh`。
 
-入口结果为 `verdict=blocked`，具体阻塞项：
+readiness 结果：`verdict=ready`。
 
-- HOLD：`/workspace/zircon-qa-artifacts/goal-longrun/recovery-20261221-1406/HOLD` 存在。
-- AUTH：入口未发现当前工作机授权文件。
-- System.db：入口检查的四处配置中有两处路径不可读或不存在；本地快速核对显示 `/workspace/zircon/Database/System.db` 和 `/workspace/zircon/Data/System.db` 不存在。
-- LOOPBACK：未提供有效的 loopback 端口配置。
+- HOLD：未发现暂停标记。
+- AUTH：当前工作机授权文件存在且可读，内容未输出。
+- SOURCE：隔离源码基线目录可读。
+- DB：四处 `System.db` 均存在且可读。
+- LOOPBACK：已配置隔离 loopback 端口 `127.0.0.1:17000`；本原子点未启动服务。
 
 ## 操作、预期与实际
 
 | 用例 | 操作 | 预期 | 实际 | 状态 |
 |---|---|---|---|---|
-| M00-T01 | 读取三份约定文件；调用 `scripts/zircon-readiness.sh`；检查 HOLD 和配置路径 | 前置通过后才能只读计算四处 `System.db` 哈希并记录来源 | readiness 判定 blocked。未计算哈希、未复制数据库、未构建源码 | BLOCKED |
+| M00-T01 | 对四处 `System.db` 执行只读 SHA-256 核对，并记录来源与文件元数据 | 四处源文件内容完全一致 | 四处 SHA-256 均为 `511595c3f5709d21f6d771641ce3b5730a556da2e0b1cccfe05ca07b26dda865`，大小均为 3,404,603 字节；内容一致 | **PASS** |
 
-## 证据
+## 哈希与来源证据
 
-- readiness 原始摘要保留在本轮执行记录中：`HOLD BLOCKED`、`AUTH BLOCKED`、两项 `DB BLOCKED`、`LOOPBACK BLOCKED`，最终 `verdict=blocked`。
-- 未产生截图、客户端日志或服务端日志，因为前置阻塞要求立即停止。
-- 未启动服务、客户端或其他测试进程；未访问正式 Users.db/System.db，也未移除 HOLD。
+| 来源 | SHA-256 | 大小 |
+|---|---|---:|
+| 隔离源码基线的 `System.db` | `511595c3f5709d21f6d771641ce3b5730a556da2e0b1cccfe05ca07b26dda865` | 3,404,603 |
+| Zircon 仓库根的 `System.db` | `511595c3f5709d21f6d771641ce3b5730a556da2e0b1cccfe05ca07b26dda865` | 3,404,603 |
+| mir2ei Database 的 `System.db` | `511595c3f5709d21f6d771641ce3b5730a556da2e0b1cccfe05ca07b26dda865` | 3,404,603 |
+| mir2ei Data 的 `System.db` | `511595c3f5709d21f6d771641ce3b5730a556da2e0b1cccfe05ca07b26dda865` | 3,404,603 |
+
+## 真实动作与证据
+
+- 操作前状态：readiness 通过；四处文件均可读；隔离源码 worktree 为干净状态。
+- 真实动作：使用 `sha256sum` 和只读 `stat` 核对四处文件；未写入数据库，未启动测试进程。
+- 操作后真值：四处文件 SHA-256 和大小一致；未产生客户端/服务端日志或截图，因为本原子点不包含 UI 或运行态操作。
+- 脱敏证据：本报告仅保留来源类别、SHA-256 和文件大小；未记录凭据、Token、内部连接信息、原始日志或数据库内容。
 
 ## 结论
 
-无法证明本轮具备无 HOLD、可核验授权、四处源文件可读且 loopback 已配置的执行前提，因此不能安全完成哈希与来源核对，判定 BLOCKED。待授权方清除或正式替换适用 HOLD、补齐当前工作机授权和四处可读路径，并提供有效隔离 loopback 配置后，应另开运行目录重新执行本原子点。
+四处 `System.db` 的只读哈希与来源核对通过，满足本原子点的验收标准。按任务范围到此停止，不执行 M00 其他用例。
