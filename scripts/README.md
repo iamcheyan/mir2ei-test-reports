@@ -1,6 +1,6 @@
 # Issue #247 Pi batch runner
 
-`zircon_batch_runner.py` provides a fixed allowlist, SQLite queue, single-worker lease, two-attempt retry, bearer-protected claim/callback endpoints, idempotent callback receipt, and a worker that invokes Grok Bot's **local Pi** using the Tuzi model. It never invokes the SVC Grok wake webhook.
+`zircon_batch_runner.py` provides a fixed allowlist, SQLite queue, single-worker lease, two-attempt retry, bearer-protected claim/callback endpoints, idempotent callback receipt, and a worker that invokes Grok Bot's **local Pi** using the Tuzi model. It never invokes the SVC Grok wake webhook. A failed batch can be explicitly requeued after correcting its environment with `retry <batch_id>`; the retry is recorded as a new attempt budget and does not rewrite the old result.
 
 ## Pilot verification
 

@@ -39,6 +39,12 @@ class BrokerStateTests(unittest.TestCase):
   j2=zbr.claim(self.db,'bot'); self.assertNotEqual(j['attempt_id'],j2['attempt_id'])
   d['attempt_id']=j2['attempt_id']; zbr.finish(self.db,d)
   self.assertEqual(self.db.execute('SELECT status FROM jobs').fetchone()[0],'failed')
+ def test_explicit_retry_requeues_failed_job(self):
+  j=zbr.claim(self.db,'bot'); zbr.finish(self.db,{'id':j['id'],'attempt_id':j['attempt_id'],'exit_code':1,'pi_exit_code':0,'summary':'fail'})
+  j=zbr.claim(self.db,'bot'); zbr.finish(self.db,{'id':j['id'],'attempt_id':j['attempt_id'],'exit_code':1,'pi_exit_code':0,'summary':'fail'})
+  self.assertEqual(self.db.execute("SELECT status FROM jobs WHERE id=?",(j['id'],)).fetchone()[0],'failed')
+  self.assertEqual(zbr.retry_failed(self.db,j['id']),3)
+  self.assertEqual(self.db.execute("SELECT status FROM jobs WHERE id=?",(j['id'],)).fetchone()[0],'pending')
  def test_command_builder_uses_sdk_shapes(self):
   self.assertEqual(zbr.command_for({'id':'singleplayer-dev-checks','kind':'test','project':zbr.BATCHES['singleplayer-dev-checks'][1]})[1:3],['run','--project'])
   command=zbr.command_for({'id':'client-build','kind':'build','project':zbr.BATCHES['client-build'][1]})

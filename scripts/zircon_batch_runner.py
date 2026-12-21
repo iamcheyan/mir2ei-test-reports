@@ -74,6 +74,12 @@ def finish(db,d):
  if r['status']!='running' or r['attempt_id']!=d['attempt_id']: raise ValueError('stale attempt')
  ok=d['exit_code']==0 and d['pi_exit_code']==0; state='done' if ok else ('pending' if r['attempts']<r['max_attempts'] else 'failed')
  db.execute('UPDATE jobs SET status=?,updated_at=?,exit_code=?,pi_exit_code=?,summary=?,result_hash=? WHERE id=?',(state,now(),d['exit_code'],d['pi_exit_code'],d['summary'],h,d['id'])); return True
+def retry_failed(db,batch_id):
+ if batch_id not in BATCHES: raise ValueError('unknown batch')
+ r=db.execute('SELECT status,attempts,max_attempts FROM jobs WHERE id=?',(batch_id,)).fetchone()
+ if r is None or r['status']!='failed': raise ValueError('only failed jobs can be explicitly retried')
+ db.execute("UPDATE jobs SET status='pending',max_attempts=attempts+1,updated_at=? WHERE id=?",(now(),batch_id))
+ return r['attempts']+1
 def command_for(j):
  if j['id'] not in BATCHES or BATCHES[j['id']]!=(j['kind'],j['project']): raise ValueError('not allow-listed')
  command=[DOTNET,'run','--project',j['project'],'-c','Release'] if j['kind']=='test' else [DOTNET,'build',j['project'],'-c','Release','-p:EnableWindowsTargeting=true']
@@ -150,6 +156,7 @@ def worker(a):
 def main():
  p=argparse.ArgumentParser(); p.add_argument('--db',default=str(DEFAULT_DB)); q=p.add_subparsers(dest='action',required=True); q.add_parser('enqueue'); q.add_parser('status')
  t=q.add_parser('init-token'); t.add_argument('--token-file',required=True)
+ rr=q.add_parser('retry'); rr.add_argument('batch_id')
  s=q.add_parser('serve'); s.add_argument('--listen',required=True); s.add_argument('--port',type=int,default=18948); s.add_argument('--token-file',required=True); s.add_argument('--peer',required=True)
  w=q.add_parser('worker'); w.add_argument('--url',required=True); w.add_argument('--token-file',required=True); w.add_argument('--worker',default='grok-bot'); w.add_argument('--poll',type=int,default=15); w.add_argument('--pi-timeout',type=int,default=900); w.add_argument('--source-sha',required=True); w.add_argument('--worktree',default=str(WORKTREE)); w.add_argument('--once',action='store_true')
  a=p.parse_args()
@@ -159,6 +166,7 @@ def main():
   print('token created; value not displayed'); return 0
  db=db_open(a.db)
  if a.action=='enqueue': print('enqueued',enqueue(db))
+ elif a.action=='retry': print('retry attempt',retry_failed(db,a.batch_id))
  elif a.action=='status':
   for r in db.execute('SELECT id,status,attempts,exit_code,summary FROM jobs ORDER BY id'):print(json.dumps(dict(r),ensure_ascii=False))
  elif a.action=='serve':serve(a)
