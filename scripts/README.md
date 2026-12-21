@@ -8,7 +8,7 @@
 python3 scripts/test_zircon_batch_runner.py
 ```
 
-The ten manifest entries are three existing isolated test executables and seven Release build checks. Builds are useful compile gates; they are not game-behavior tests. Do not report ten feature-test batches unless the project is further partitioned into ten distinct behavior suites. At present the repository has five `*Checks.csproj` projects; only three live under `Tests/`, and the other two are under `Tools/`.
+The ten manifest entries are three existing isolated test executables, five distinct component Release build gates, and two additional Windows-targeted rendering-check build gates. The last two prove compilation only; they require Windows/DX11 to execute. Build gates are not game-behavior tests. Do not report ten feature-test batches unless the project is further partitioned into ten distinct behavior suites. The repository has five `*Checks.csproj` projects: three cross-platform executables under `Tests/`, one Windows renderer under `Tools/`, and one Windows label-renderer under `Tools/`.
 
 ## Runtime security model
 
@@ -20,5 +20,6 @@ The ten manifest entries are three existing isolated test executables and seven 
 - Pi is pinned to Tuzi `gpt-6.1-terra`, with Bash tool only. Grok cloud Agent is not called.
 - Results are capped at 2,000 characters; endpoint bodies at 8 KiB. No request bodies or secrets are logged.
 - Deploy systemd unit templates only after the target Tailscale addresses, SSH reachability, source SHA, and token handoff are verified. Keep environment and token files private.
+- Broker startup loads the manifest into a fresh/compatible DB and refuses to mix source SHAs. Worker loops through pending allowlisted jobs; after a callback it immediately polls for the next one.
 
 The templates under `systemd/` are not yet installed. The worker requires a live Grok Bot VM; if that VM is offline, do not wake it with the existing SVC webhook because that trigger starts a cloud automation. Bring the VM online through an approved Pi-compatible route first.

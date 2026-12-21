@@ -5,12 +5,12 @@
     {"id":"singleplayer-dev-checks","kind":"test","project":"Tests/SinglePlayerDevChecks/SinglePlayerDevChecks.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"ground-loot-checks","kind":"test","project":"Tests/GroundLootChecks/GroundLootChecks.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"handheld-actions-checks","kind":"test","project":"Tests/HandheldActionsChecks/HandheldActionsChecks.csproj","lease_seconds":900,"max_attempts":2},
-    {"id":"library-core-build","kind":"build","project":"LibraryCore/LibraryCore.csproj","lease_seconds":900,"max_attempts":2},
-    {"id":"library-editor-build","kind":"build","project":"LibraryEditor/LibraryEditor.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"server-library-build","kind":"build","project":"ServerLibrary/ServerLibrary.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"server-core-build","kind":"build","project":"ServerCore/ServerCore.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"client-build","kind":"build","project":"Client/Client.csproj","lease_seconds":900,"max_attempts":2},
     {"id":"godot-client-build","kind":"build","project":"GodotClient/ZirconClient.csproj","lease_seconds":1200,"max_attempts":2},
-    {"id":"rendering-core-build","kind":"build","project":"RenderingCore/RenderingCore.csproj","lease_seconds":900,"max_attempts":2}
+    {"id":"rendering-core-build","kind":"build","project":"RenderingCore/RenderingCore.csproj","lease_seconds":900,"max_attempts":2},
+    {"id":"rendering-cache-check-build","kind":"build","project":"Tools/RenderingCacheChecks/RenderingCacheChecks.csproj","lease_seconds":1200,"max_attempts":2},
+    {"id":"label-rendering-check-build","kind":"build","project":"Tools/LabelRenderingChecks/LabelRenderingChecks.csproj","lease_seconds":1200,"max_attempts":2}
   ]
 }

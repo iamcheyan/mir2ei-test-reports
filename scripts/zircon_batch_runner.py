@@ -13,13 +13,15 @@ BATCHES = {
  "singleplayer-dev-checks":("test","Tests/SinglePlayerDevChecks/SinglePlayerDevChecks.csproj"),
  "ground-loot-checks":("test","Tests/GroundLootChecks/GroundLootChecks.csproj"),
  "handheld-actions-checks":("test","Tests/HandheldActionsChecks/HandheldActionsChecks.csproj"),
- "library-core-build":("build","LibraryCore/LibraryCore.csproj"),
- "library-editor-build":("build","LibraryEditor/LibraryEditor.csproj"),
  "server-library-build":("build","ServerLibrary/ServerLibrary.csproj"),
  "server-core-build":("build","ServerCore/ServerCore.csproj"),
  "client-build":("build","Client/Client.csproj"),
  "godot-client-build":("build","GodotClient/ZirconClient.csproj"),
  "rendering-core-build":("build","RenderingCore/RenderingCore.csproj"),
+ "rendering-cache-check-build":("build","Tools/RenderingCacheChecks/RenderingCacheChecks.csproj"),
+ "label-rendering-check-build":("build","Tools/LabelRenderingChecks/LabelRenderingChecks.csproj"),
+ "rendering-cache-check-build":("build","Tools/RenderingCacheChecks/RenderingCacheChecks.csproj"),
+ "label-rendering-check-build":("build","Tools/LabelRenderingChecks/LabelRenderingChecks.csproj"),
 }
 SCHEMA="""CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,kind TEXT NOT NULL,project TEXT NOT NULL,source_sha TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','running','done','failed','stalled')),attempts INTEGER NOT NULL DEFAULT 0,attempt_id TEXT,started_at TEXT,updated_at TEXT NOT NULL,exit_code INTEGER,pi_exit_code INTEGER,summary TEXT NOT NULL DEFAULT '',lease_seconds INTEGER NOT NULL,max_attempts INTEGER NOT NULL,result_hash TEXT); CREATE INDEX IF NOT EXISTS jobs_order ON jobs(status,id);"""
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -44,8 +46,10 @@ def load_manifest(path=MANIFEST_PATH):
  if len({x[0] for x in out})!=len(out): raise ValueError('duplicate id')
  return out
 def enqueue(db):
+ rows=load_manifest(); existing=db.execute('SELECT DISTINCT source_sha FROM jobs').fetchall()
+ if existing and any(r['source_sha']!=rows[0][3] for r in existing): raise ValueError('database belongs to another source SHA; use a new run database')
  stamp=now(); n=0
- for r in load_manifest(): n+=db.execute("INSERT OR IGNORE INTO jobs(id,kind,project,source_sha,status,updated_at,lease_seconds,max_attempts) VALUES(?,?,?,?,'pending',?,?,?)",(*r[:4],stamp,*r[4:])).rowcount
+ for r in rows: n+=db.execute("INSERT OR IGNORE INTO jobs(id,kind,project,source_sha,status,updated_at,lease_seconds,max_attempts) VALUES(?,?,?,?,'pending',?,?,?)",(*r[:4],stamp,*r[4:])).rowcount
  return n
 def expire(db):
  for r in db.execute("SELECT * FROM jobs WHERE status='running'").fetchall():
@@ -72,7 +76,9 @@ def finish(db,d):
  db.execute('UPDATE jobs SET status=?,updated_at=?,exit_code=?,pi_exit_code=?,summary=?,result_hash=? WHERE id=?',(state,now(),d['exit_code'],d['pi_exit_code'],d['summary'],h,d['id'])); return True
 def command_for(j):
  if j['id'] not in BATCHES or BATCHES[j['id']]!=(j['kind'],j['project']): raise ValueError('not allow-listed')
- return [DOTNET,'run' if j['kind']=='test' else 'build','--project',j['project'],'-c','Release']
+ command=[DOTNET,'run' if j['kind']=='test' else 'build','--project',j['project'],'-c','Release']
+ if j['id'] in {'rendering-cache-check-build','label-rendering-check-build'}: command.append('-p:EnableWindowsTargeting=true')
+ return command
 def run_pi(j,timeout,worktree):
  head=subprocess.run(['git','rev-parse','--short=12','HEAD'],cwd=worktree,capture_output=True,text=True,check=True).stdout.strip()
  dirty=subprocess.run(['git','status','--porcelain=v1'],cwd=worktree,capture_output=True,text=True,check=True).stdout
@@ -113,6 +119,9 @@ def serve(a):
  if ip not in ipaddress.ip_network('100.64.0.0/10'): raise SystemExit('broker must bind a Tailscale IPv4 address')
  if ipaddress.ip_address(a.peer) not in ipaddress.ip_network('100.64.0.0/10'): raise SystemExit('peer must be on Tailscale IPv4')
  H.dbpath=a.db; H.token=read_token(a.token_file); H.peer=a.peer
+ db=db_open(a.db)
+ try: enqueue(db)
+ finally: db.close()
  http.server.ThreadingHTTPServer((a.listen,a.port),H).serve_forever()
 def worker(a):
  token=read_token(a.token_file); base=a.url.rstrip('/')
@@ -146,7 +155,7 @@ def main():
  w=q.add_parser('worker'); w.add_argument('--url',required=True); w.add_argument('--token-file',required=True); w.add_argument('--worker',default='grok-bot'); w.add_argument('--poll',type=int,default=15); w.add_argument('--pi-timeout',type=int,default=900); w.add_argument('--source-sha',required=True); w.add_argument('--worktree',default=str(WORKTREE)); w.add_argument('--once',action='store_true')
  a=p.parse_args()
  if a.action=='init-token':
-  f=pathlib.Path(a.token_file); f.parent.mkdir(mode=0o700,parents=True,exist_ok=True); fd=os.open(f,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+  f=pathlib.Path(a.token_file); f.parent.mkdir(mode=0o700,parents=True,exist_ok=True); os.chmod(f.parent,0o700); fd=os.open(f,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
   with os.fdopen(fd,'w') as x:x.write(secrets.token_urlsafe(48)+'\n')
   print('token created; value not displayed'); return 0
  db=db_open(a.db)

@@ -46,6 +46,11 @@ class BrokerStateTests(unittest.TestCase):
  def test_manifest_is_allowlisted_and_ten_batches(self):
   rows=zbr.load_manifest(); self.assertEqual(len(rows),10)
   for r in rows: self.assertEqual((r[1],r[2]),zbr.BATCHES[r[0]])
+ def test_enqueue_is_idempotent_and_refuses_mixed_source_sha(self):
+  self.assertEqual(zbr.enqueue(self.db),9); self.assertEqual(zbr.enqueue(self.db),0)
+  count=self.db.execute('SELECT count(*) FROM jobs').fetchone()[0]; self.assertEqual(count,10)
+  self.db.execute("UPDATE jobs SET source_sha='deadbeef1234' WHERE id='singleplayer-dev-checks'")
+  with self.assertRaises(ValueError): zbr.enqueue(self.db)
  def test_manifest_rejects_command_override(self):
   import json
   path=pathlib.Path(self.tmp.name)/'bad.json'; data=json.loads(zbr.MANIFEST_PATH.read_text()); data['batches'][0]['project']='../../etc/passwd'; path.write_text(json.dumps(data))
