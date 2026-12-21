@@ -12,8 +12,10 @@
 | B02 GroundLootChecks | 自动化 | 同一 worktree 运行 Release 检查 | 检查通过 | exit 0；分组、标签、选择、特效和分配检查通过 | PASS | Pi 执行返回摘要；全部通过 |
 | B03 HandheldActionsChecks | 自动化 | 同一 worktree 运行 Release 检查 | 检查通过 | exit 0；16 项检查通过 | PASS | Pi 执行返回摘要 |
 | B04 Tailnet callback | 自动化 | grok-bot Pi 重跑 B01 后把固定结果 POST 到 PVE 仅绑定 Tailscale 地址的临时接收器 | PVE 接收并校验 batch ID、状态和退出码 | HTTP 202；PVE 临时结果内容核验通过，监听器随后关闭 | PASS（一次性回调验证） | 未保留 token 或访问日志 |
-| B05 Broker 状态机/API 单测 | 自动化 | 在 PVE 临时 SQLite DB 上运行 `python3 scripts/test_zircon_batch_runner.py` | 检查 allowlist、领取、重试、租约、重复回调、错误授权和私有 token 权限 | 8 项通过，耗时约 0.5 秒 | PASS（本地模拟） | 不包含真实云机执行 |
-| B06 broker/worker 部署及自动领取 | 端到端 | grok-bot 离线时停止部署 | 生产 worker 自动领取并派发下批 | 尚未部署；等待 worker 在线 | BLOCKED | 见当前阻塞 |
+| B05 Broker 状态机/API 单测 | 自动化 | 在 PVE 临时 SQLite DB 上运行 `python3 scripts/test_zircon_batch_runner.py` | 检查 allowlist、领取、重试、租约、重复回调、错误授权和私有 token 权限 | 9 项通过，耗时约 0.5 秒 | PASS（本地模拟） | 不包含真实云机执行 |
+| B06 broker/worker 部署及自动领取 | 端到端 | grok-bot 离线时停止部署 | 生产 worker 自动领取并派发下批 | 已部署 PVE broker；Pi worker 第一次领取了 `client-build`，因原型的 `dotnet build --project` 参数形状错误而失败并进入 1 次重试。修复后重跑待核验 | IN_PROGRESS | 故障被状态机持久化，待 worker 重连后验证重试 |
+
+当前 manifest 有 10 个**候选验证项**：3 个现有自动测试可执行程序、5 个组件编译门禁、2 个 Windows 渲染检查的编译门禁。编译门禁只证明能编译，不等同于运行测试；两个渲染检查还需要 Windows/DX11 才能执行。候选清单不是十个已成功的行为测试批次。
 
 
 ## 隔离与执行说明
