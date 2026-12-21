@@ -143,6 +143,17 @@ class BrokerStateTests(unittest.TestCase):
         self.assertEqual(path.stat().st_mode & 0o777, 0o600)
         self.assertEqual(outbox.stat().st_mode & 0o777, 0o700)
 
+    def test_worker_once_returns_75_and_keeps_outbox_when_push_fails(self):
+        outbox = pathlib.Path(self.tmp.name) / "outbox"
+        token = pathlib.Path(self.tmp.name) / "token"
+        token.write_text("t" * 48)
+        token.chmod(0o600)
+        job = {"id": "singleplayer-dev-checks", "attempt_id": "c" * 32, "source_sha": "aee415ae3379", "kind": "test", "project": zbr.BATCHES["singleplayer-dev-checks"][1]}
+        args = argparse.Namespace(url="http://broker", token_file=token, outbox_dir=outbox, worker="grok-bot", poll=1, pi_timeout=5, source_sha="aee415ae3379", worktree=pathlib.Path(self.tmp.name), once=True)
+        with mock.patch.object(zbr, "_claim", return_value=job), mock.patch.object(zbr, "run_pi", return_value={"exit_code": 0, "pi_exit_code": 0, "summary": "ok"}), mock.patch.object(zbr, "post_result", return_value="retry"):
+            self.assertEqual(zbr.worker(args), 75)
+        self.assertTrue(list(outbox.glob("*.json")))
+
     def test_outbox_survives_push_failure_and_is_removed_after_retry(self):
         outbox = pathlib.Path(self.tmp.name) / "outbox"
         payload = {"id": "singleplayer-dev-checks", "attempt_id": "b" * 32, "exit_code": 0, "pi_exit_code": 0, "summary": "ok"}
@@ -175,6 +186,35 @@ class BrokerStateTests(unittest.TestCase):
         path.write_text(json.dumps(data))
         with self.assertRaises(ValueError):
             zbr.load_manifest(path)
+
+    def test_worker_timeout_posts_result_and_requeues_with_finite_budget(self):
+        db_path = pathlib.Path(self.tmp.name) / "timeout.sqlite3"
+        db = zbr.db_open(db_path)
+        db.execute(
+            "INSERT INTO jobs(id,kind,project,source_sha,status,updated_at,lease_seconds,max_attempts) VALUES(?,?,?,?,?,?,?,?)",
+            ("singleplayer-dev-checks", "test", "Tests/SinglePlayerDevChecks/SinglePlayerDevChecks.csproj", "aee415ae3379", "pending", zbr.now(), 900, 2),
+        )
+        db.close()
+        token = pathlib.Path(self.tmp.name) / "timeout-token"
+        token.write_text("u" * 48)
+        token.chmod(0o600)
+        outbox = pathlib.Path(self.tmp.name) / "timeout-outbox"
+        zbr.H.dbpath = db_path
+        zbr.H.token = "u" * 48
+        zbr.H.peer = None
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), zbr.H)
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        args = argparse.Namespace(url=f"http://127.0.0.1:{server.server_port}", token_file=token, outbox_dir=outbox, worker="grok-bot", poll=1, pi_timeout=1, source_sha="aee415ae3379", worktree=pathlib.Path(self.tmp.name), once=True)
+        with mock.patch.object(zbr, "run_pi", side_effect=subprocess.TimeoutExpired("pi", 1)):
+            self.assertEqual(zbr.worker(args), 0)
+        db = zbr.db_open(db_path)
+        row = db.execute("SELECT status,attempts,exit_code,pi_exit_code FROM jobs").fetchone()
+        self.assertEqual((row["status"], row["attempts"], row["exit_code"], row["pi_exit_code"]), ("pending", 1, 124, 124))
+        db.close()
 
     def test_worker_broker_end_to_end_with_machine_evidence(self):
         repo = pathlib.Path(self.tmp.name) / "repo"
