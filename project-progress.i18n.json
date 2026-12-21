@@ -1,0 +1,3682 @@
+{
+  "version": 1,
+  "instructions": {
+    "en": "Scope: {title}. Test only this point. Allow 10–15 minutes; stop at 25 minutes and record the reason.\n\nPrerequisites: Read the reporting rules in AGENTS.md, the general rules in goal-list and the {card} module card. Confirm prior passes, explicit authorization and no HOLD. Run the M00 readiness check for isolated source, loopback service, disposable database, writable client directories and evidence storage. If prerequisites fail, HOLD is present, isolation cannot be proved or readiness cannot be restored within 3 minutes, return blocked immediately. Never remove HOLD, use live databases or remote servers, pose as an ordinary player with a GM account, inject packets or edit data directly.\n\nAcceptance: Follow the relevant card steps in the actual UI or perform the specified read-only audit. Record the initial state, action and resulting client/server state. Relog to verify persistence of assets and relationships. Require all three pieces of evidence and the expected outcome. Record correct rejections as expected_reject and known limits as known_limit. Return failed for confirmed failures and blocked for missing prerequisites. For a bug, save screenshots and logs, register it in BUGS.md, apply a minimal fix, rebuild and retest the same path without weakening the rules.\n\nReport: {report}. Include date and time zone, revision, platform/UI, data type, steps, expected and actual results, status and sanitized evidence references. Keep screenshots local in shots/Mxx. Never publish credentials, internal connection details, raw logs or databases. The broker updates project-progress.json via progress_item; do not edit it manually.\n\nReceipt: Write verdict.json at the MANDATORY RECEIPT path with verdict (passed/blocked/failed), a short Chinese summary and an artifacts list of report paths, evidence summaries, commit IDs or blockers. Shut down this run’s processes and verify that ports are released.",
+    "ja": "対象：{title}。この項目だけを検証します。目安は10～15分です。25分に達したら中止し、理由を記録してください。\n\n事前確認：報告用の AGENTS.md、goal-list の総則、{card} のテストカードを読みます。前のタスクの合格、明示的な実行許可、HOLD がないことを確認します。M00 の準備チェックで、隔離したソース、ループバック接続、使い捨てDB、クライアントの書き込み先、証跡の保存先を確認します。前提未達、HOLD あり、隔離を証明できない場合、または3分以内に復旧できない場合は直ちに blocked を返します。HOLD の解除、本番DBや外部サーバーの利用、GM による一般プレイヤーの代行、パケット注入、DB の直接編集は禁止です。\n\n合格条件：カードの該当手順に沿って実際の UI 操作または読み取り専用の監査を行い、操作前の状態、操作内容、操作後のクライアントとサーバーの状態を記録します。資産や関係の保存は再ログインして確認します。3点の証跡がそろい、期待どおりの場合のみ合格です。仕様どおりの拒否は expected_reject、既知の制限は known_limit、明確な不具合は failed、環境不足は blocked とします。不具合は画像とログを保存して BUGS.md に登録し、最小限の修正とビルド後に同じ手順で再検証します。判定基準は緩めません。\n\n報告先：{report}。日時とタイムゾーン、リビジョン、環境・UI、データ種別、手順、期待値、実測結果、判定、機密情報を除いた証跡の参照先を記載します。画像は shots/Mxx にローカル保存し、認証情報、内部接続情報、生ログ、DB は公開しません。project-progress.json はブローカーが progress_item に基づいて更新するので手動編集しません。\n\n結果報告：MANDATORY RECEIPT の指定先に verdict.json を作成し、verdict（passed/blocked/failed）、中国語の短い summary、報告先・証跡の要約・コミットID・阻害要因などの artifacts 一覧を記録します。今回のプロセスを終了し、ポートの解放を確認します。"
+  },
+  "queuedTitles": {
+    "zircon-m00-01": {
+      "zh": "M00-01 核对测试授权、隔离要求与环境基线",
+      "en": "Check test authorization, isolation requirements and environment baseline",
+      "ja": "実行許可・隔離条件・環境の基準を確認"
+    },
+    "zircon-m00-02": {
+      "zh": "M00-02 启动 loopback 服务并验证数据库隔离",
+      "en": "Start the loopback service and verify database isolation",
+      "ja": "ループバック専用サービスを起動し、DB の隔離を確認"
+    },
+    "zircon-m00-03": {
+      "zh": "M00-03 建立三套独立显示并注册三职业普通账号",
+      "en": "Set up three independent displays and register ordinary accounts for all three classes",
+      "ja": "独立した画面を3つ用意し、3職の一般アカウントを登録"
+    },
+    "zircon-m00-04": {
+      "zh": "M00-04 验证三端同屏移动同步并归档基线",
+      "en": "Verify three-client movement sync and archive the baseline",
+      "ja": "3クライアントで同一画面の移動同期を確認し、基準を記録"
+    },
+    "zircon-m01-01": {
+      "zh": "M01-01 核对已有 M01 证据并冻结剩余验收范围",
+      "en": "Review existing M01 evidence and define the remaining acceptance scope",
+      "ja": "M01 の既存証跡を確認し、残りの検証範囲を確定"
+    },
+    "zircon-m01-02": {
+      "zh": "M01-02 验证第二枚神石收费、扣款与地图切换",
+      "en": "Verify the second teleport stone’s fee, deduction and map change",
+      "ja": "2つ目の転送石で料金・所持金の減少・マップ切り替えを確認"
+    },
+    "zircon-m01-03": {
+      "zh": "M01-03 验证第二处地图连接去程回程与新地图首帧",
+      "en": "Verify the second map link in both directions and the destination’s first frame",
+      "ja": "2つ目のマップ接続を往復し、移動先の初期描画を確認"
+    },
+    "zircon-m01-04": {
+      "zh": "M01-04 补核地图焦点与重登边界并收口报告",
+      "en": "Check map focus and relog edge cases, then finalize the report",
+      "ja": "マップのフォーカスと再ログインの境界条件を確認し、報告をまとめる"
+    },
+    "zircon-m02-01": {
+      "zh": "M02-01 核对物品数据、装备测试样本和隔离环境",
+      "en": "Check item data, equipment samples and the isolated environment",
+      "ja": "アイテムデータ・装備サンプル・隔離環境を確認"
+    },
+    "zircon-m02-02": {
+      "zh": "M02-02 验证装备穿脱、属性重算、职业等级限制与外观同步",
+      "en": "Verify equipping, stat recalculation, class/level restrictions and appearance sync",
+      "ja": "装備着脱・能力値再計算・職業とレベルの制限・外見同期を確認"
+    },
+    "zircon-m02-03": {
+      "zh": "M02-03 验证背包、掉落拾取、归属保护与商店修理",
+      "en": "Verify inventory, drop pickup, ownership protection and shop repairs",
+      "ja": "持ち物・ドロップの回収・所有権保護・店での修理を確認"
+    },
+    "zircon-m02-04": {
+      "zh": "M02-04 验证仓库持久化、腰带、自动喝药和掉落过滤",
+      "en": "Verify storage persistence, belt shortcuts, auto-potions and drop filters",
+      "ja": "倉庫の永続化・ベルト・自動ポーション・ドロップフィルターを確認"
+    },
+    "zircon-m03-01": {
+      "zh": "M03-01 核对技能白名单、职业样本与战斗环境",
+      "en": "Check the skill allowlist, class samples and combat environment",
+      "ja": "対象スキル一覧・職業別サンプル・戦闘環境を確認"
+    },
+    "zircon-m03-02": {
+      "zh": "M03-02 验证普攻、经验升级和三职业技能学习门槛",
+      "en": "Verify normal attacks, leveling and learning requirements for all three classes",
+      "ja": "通常攻撃・レベルアップ・3職のスキル習得条件を確認"
+    },
+    "zircon-m03-03": {
+      "zh": "M03-03 验证技能施放、熟练度、蓝耗与道士召唤辅助",
+      "en": "Verify skill casting, proficiency, MP use and Taoist summons/support",
+      "ja": "スキル発動・熟練度・MP消費・道士の召喚と支援を確認"
+    },
+    "zircon-m03-04": {
+      "zh": "M03-04 验证怪物 AI、Buff、死亡和两种复活并归档",
+      "en": "Verify monster AI, buffs, death and both revival methods, then archive the results",
+      "ja": "モンスターAI・バフ・死亡・2種類の復活を確認し、記録する"
+    },
+    "zircon-m04-01": {
+      "zh": "M04-01 核对三端社交环境和消息证据方案",
+      "en": "Check the three-client social setup and messaging evidence plan",
+      "ja": "3クライアントの交流環境とメッセージの証跡方法を確認"
+    },
+    "zircon-m04-02": {
+      "zh": "M04-02 验证频道聊天、私聊、历史召回与过滤",
+      "en": "Verify chat channels, whispers, history recall and filtering",
+      "ja": "チャットチャンネル・ささやき・履歴の呼び出し・フィルターを確認"
+    },
+    "zircon-m04-03": {
+      "zh": "M04-03 验证好友在线状态、黑名单和私聊屏蔽",
+      "en": "Verify friend presence, the blocklist and whisper blocking",
+      "ja": "フレンドのオンライン表示・ブロックリスト・ささやき拒否を確認"
+    },
+    "zircon-m04-04": {
+      "zh": "M04-04 验证邮件文本、附件、金币、离线收件和持久化",
+      "en": "Verify mail text, attachments, gold, offline delivery and persistence",
+      "ja": "メール本文・添付・ゴールド・オフライン受信・永続化を確認"
+    },
+    "zircon-m05-01": {
+      "zh": "M05-01 核对组队角色、技能和多人隔离环境",
+      "en": "Check party roles, skills and multiplayer isolation",
+      "ja": "パーティー用キャラクター・スキル・マルチプレイの隔離環境を確認"
+    },
+    "zircon-m05-02": {
+      "zh": "M05-02 验证组队开关、邀请拒绝接受和队伍面板",
+      "en": "Verify party permissions, invitation accept/decline and the party panel",
+      "ja": "パーティーの許可設定・招待の承諾と拒否・パネルを確認"
+    },
+    "zircon-m05-03": {
+      "zh": "M05-03 验证组队聊天、LFG、踢人退队和召回规则",
+      "en": "Verify party chat, LFG, member removal, leaving and recall rules",
+      "ja": "パーティーチャット・メンバー募集・除名・脱退・呼び戻しを確認"
+    },
+    "zircon-m05-04": {
+      "zh": "M05-04 验证协作打怪、治疗、Buff、血条和经验共享",
+      "en": "Verify cooperative combat, healing, buffs, health bars and shared XP",
+      "ja": "協力戦闘・回復・バフ・HPバー・経験値の共有を確認"
+    },
+    "zircon-m06-01": {
+      "zh": "M06-01 核对交易资产样本、隔离数据库和守恒基线",
+      "en": "Check trade assets, the isolated database and the starting balances",
+      "ja": "取引用の資産・隔離DB・取引前残高を確認"
+    },
+    "zircon-m06-02": {
+      "zh": "M06-02 验证交易开关、距离限制、拒绝取消和物品退回",
+      "en": "Verify the trade toggle, range limit, decline, cancellation and item returns",
+      "ja": "取引の許可設定・距離制限・拒否・キャンセル・アイテムの返却を確認"
+    },
+    "zircon-m06-03": {
+      "zh": "M06-03 验证锁定后改物自动解锁及完整双向资产守恒",
+      "en": "Verify editing an offer unlocks it and assets balance in a completed trade",
+      "ja": "提示内容の変更で確定が解除され、成立後も双方の資産が一致することを確認"
+    },
+    "zircon-m06-04": {
+      "zh": "M06-04 验证满包、金币不足、绑定物、移动断线和重登",
+      "en": "Verify full inventories, insufficient gold, bound items, movement, disconnects and relogging",
+      "ja": "持ち物満杯・資金不足・付与制限品・移動・切断・再ログイン時の取引を確認"
+    },
+    "zircon-m07-01": {
+      "zh": "M07-01 核对攻击模式、角色关系和安全区环境",
+      "en": "Check attack modes, character relationships and safe-zone setup",
+      "ja": "攻撃モード・キャラクター同士の関係・安全地帯の条件を確認"
+    },
+    "zircon-m07-02": {
+      "zh": "M07-02 验证安全区保护与五种 AttackMode 行为矩阵",
+      "en": "Verify safe-zone protection and all five attack modes",
+      "ja": "安全地帯による保護と5種類の攻撃モードを確認"
+    },
+    "zircon-m07-03": {
+      "zh": "M07-03 验证灰名正当防卫、PK 值累积和红名持久化",
+      "en": "Verify gray-name self-defense, PK point accumulation and red-name persistence",
+      "ja": "灰色ネームへの正当防衛・PK値の累積・赤ネームの永続化を確認"
+    },
+    "zircon-m07-04": {
+      "zh": "M07-04 验证守卫追杀、红名死亡掉落与 PK 值衰减",
+      "en": "Verify guard pursuit, red-name death drops and PK point decay",
+      "ja": "衛兵の追跡・赤ネーム死亡時のドロップ・PK値の減衰を確認"
+    },
+    "zircon-m08-01": {
+      "zh": "M08-01 核对寄售商品、税费配置和商城存量数据",
+      "en": "Check consignment items, marketplace tax and available store data",
+      "ja": "委託販売用アイテム・税率・ショップの商品データを確認"
+    },
+    "zircon-m08-02": {
+      "zh": "M08-02 验证上架、搜索筛选、翻页、撤单和物品回收",
+      "en": "Verify listing, search and filters, pagination, cancellation and item return",
+      "ja": "出品・検索と絞り込み・ページ切り替え・取り消し・アイテム返却を確認"
+    },
+    "zircon-m08-03": {
+      "zh": "M08-03 验证跨玩家购买、7% 税费、收款回流和成交历史",
+      "en": "Verify cross-player purchases, 7% tax, seller proceeds and trade history",
+      "ja": "プレイヤー間の購入・7％の税・売上の受け取り・取引履歴を確認"
+    },
+    "zircon-m08-04": {
+      "zh": "M08-04 验证商城收藏购买赠礼及价格、防重入和绑定物拦截",
+      "en": "Verify store favorites, purchases, gifts and restrictions on price, duplicate purchases and bound items",
+      "ja": "お気に入り・購入・ギフトと、価格・二重購入・取引制限品の扱いを確認"
+    },
+    "zircon-m09-01": {
+      "zh": "M09-01 核对行会、城堡和攻城搭台条件",
+      "en": "Check guild, castle and siege prerequisites",
+      "ja": "ギルド・城・攻城戦の準備条件を確認"
+    },
+    "zircon-m09-02": {
+      "zh": "M09-02 验证建会、重名/资金不足拒绝、邀请和职衔权限",
+      "en": "Verify guild creation, duplicate-name and funding rejections, invitations and role permissions",
+      "ja": "ギルド設立・重複名と資金不足の拒否・招待・役職権限を確認"
+    },
+    "zircon-m09-03": {
+      "zh": "M09-03 验证行会公告、聊天、捐款、仓库存取和重登持久化",
+      "en": "Verify guild notices, chat, donations, storage and persistence after relog",
+      "ja": "ギルド告知・チャット・寄付・倉庫・再ログイン後の保持を確認"
+    },
+    "zircon-m09-04": {
+      "zh": "M09-04 验证行会战免 PK、沙巴克攻城广播、城门管理和退会",
+      "en": "Verify PK exemptions in guild wars, Sabuk siege broadcasts, gate management and leaving",
+      "ja": "ギルド戦のPK免除・サブク攻城戦の通知・城門管理・脱退を確認"
+    },
+    "zircon-m10-01": {
+      "zh": "M10-01 核对婚姻 NPC、角色样本和可用外观数据",
+      "en": "Check marriage NPCs, character samples and available appearance data",
+      "ja": "結婚NPC・テスト用キャラクター・外見データを確認"
+    },
+    "zircon-m10-02": {
+      "zh": "M10-02 验证求婚拒绝接受、婚戒制作和婚姻绑定限制",
+      "en": "Verify proposal accept/decline, wedding-ring creation and marriage binding restrictions",
+      "ja": "求婚の承諾と拒否・結婚指輪の作成・結婚装備の制限を確認"
+    },
+    "zircon-m10-03": {
+      "zh": "M10-03 验证外观编辑、排行榜和 Inspect 装备同步",
+      "en": "Verify appearance editing, rankings and equipment inspection sync",
+      "ja": "外見変更・ランキング・装備閲覧の同期を確認"
+    },
+    "zircon-m10-04": {
+      "zh": "M10-04 验证夫妻传送、观战许可、观战同步和师徒现状",
+      "en": "Verify spouse teleport, spectating permission and sync, and mentoring availability",
+      "ja": "配偶者への転送・観戦の許可と同期・師弟機能の有無を確認"
+    },
+    "zircon-m11-01": {
+      "zh": "M11-01 核对任务、NPC 服务和奖励数据可用性",
+      "en": "Check quest, NPC service and reward availability",
+      "ja": "クエスト・NPCサービス・報酬データの有無を確認"
+    },
+    "zircon-m11-02": {
+      "zh": "M11-02 验证任务接取、追踪、推进、提交领奖和放弃重接",
+      "en": "Verify quest acceptance, tracking, progress, rewards, abandonment and reacceptance",
+      "ja": "クエスト受注・追跡・進行・報酬受け取り・放棄と再受注を確認"
+    },
+    "zircon-m11-03": {
+      "zh": "M11-03 验证成就里程碑、精炼铸造和宝石镶嵌边界",
+      "en": "Verify achievements and edge cases in refining, forging and gem socketing",
+      "ja": "実績と、精錬・鋳造・宝石の装着における境界条件を確認"
+    },
+    "zircon-m11-04": {
+      "zh": "M11-04 验证运势、宝箱礼包、材料扣除和重登持久化",
+      "en": "Verify fortune, loot boxes and bundles, material deductions and relog persistence",
+      "ja": "占い・宝箱とギフトパック・素材の消費・再ログイン後の保持を確認"
+    },
+    "zircon-m12-01": {
+      "zh": "M12-01 核对挖矿钓鱼、伴侣坐骑和副本配置",
+      "en": "Check mining, fishing, companions, mounts and instance configuration",
+      "ja": "採掘・釣り・コンパニオン・乗騎・インスタンスの設定を確認"
+    },
+    "zircon-m12-02": {
+      "zh": "M12-02 验证挖矿钓鱼、伴侣领养召唤包裹和拾取过滤",
+      "en": "Verify mining, fishing, companion adoption and summons, bags and loot filters",
+      "ja": "採掘・釣り・コンパニオンの引き取りと召喚・荷物・拾得フィルターを確認"
+    },
+    "zircon-m12-03": {
+      "zh": "M12-03 验证坐骑上下马、禁骑规则、副本匹配和制造现状",
+      "en": "Verify mounting, mount restrictions, instance matching and crafting availability",
+      "ja": "乗り降り・騎乗制限・インスタンスのマッチング・製作機能の有無を確認"
+    },
+    "zircon-m12-04": {
+      "zh": "M12-04 执行 8 机器人加双客户端 15 分钟长稳并归档",
+      "en": "Run and document a 15-minute stability test with eight bots and two clients",
+      "ja": "ボット8体とクライアント2台で15分の安定性テストを行い、記録する"
+    },
+    "zircon-m13-01": {
+      "zh": "M13-01 执行 HUD 控件审计并复核异常命中区域",
+      "en": "Audit HUD controls and verify abnormal hit areas",
+      "ja": "HUDの操作部品を監査し、異常なクリック判定範囲を再確認"
+    },
+    "zircon-m13-02": {
+      "zh": "M13-02 验证设置、音量、键位绑定和重启持久化",
+      "en": "Verify settings, volume, key bindings and persistence after restart",
+      "ja": "設定・音量・キー割り当て・再起動後の保持を確認"
+    },
+    "zircon-m13-03": {
+      "zh": "M13-03 验证核心窗口、页签、Tooltip、滚动和焦点互斥",
+      "en": "Verify main windows, tabs, tooltips, scrolling and focus isolation",
+      "ja": "主要ウィンドウ・タブ・ツールチップ・スクロール・フォーカスの分離を確認"
+    },
+    "zircon-m13-04": {
+      "zh": "M13-04 验证 720p/1080p/高分缩放及音画天气表现",
+      "en": "Verify 720p, 1080p and high-resolution scaling, audio, visuals and weather",
+      "ja": "720p・1080p・高解像度の拡大表示と、音声・映像・天候を確認"
+    },
+    "zircon-m14-01": {
+      "zh": "M14-01 运行 NPC 摆放健康检查并建立 230 NPC 清单",
+      "en": "Run NPC placement checks and list all 230 NPCs",
+      "ja": "NPCの配置を点検し、230体の一覧を作成"
+    },
+    "zircon-m14-02": {
+      "zh": "M14-02 扫描全量 NPC 对话文本、子链接和关闭按钮",
+      "en": "Scan all NPC dialogue text, sub-links and close buttons",
+      "ja": "全NPCの会話文・下位リンク・閉じるボタンを点検"
+    },
+    "zircon-m14-03": {
+      "zh": "M14-03 实测核心服务 NPC 的买卖修理仓库传送任务功能",
+      "en": "Test core NPC shops, repairs, storage, teleports and quests",
+      "ja": "主要NPCで売買・修理・倉庫・転送・クエストを実地確認"
+    },
+    "zircon-m14-04": {
+      "zh": "M14-04 执行距离、取消穿透和价格对账并归档",
+      "en": "Check interaction range, click-through on cancel and price reconciliation",
+      "ja": "操作距離・キャンセル時のクリック貫通・価格の照合を確認し、記録する"
+    },
+    "zircon-m15-01": {
+      "zh": "M15-01 核对三职业 BaseStat、ExperienceList 和倍率配置",
+      "en": "Check BaseStat for all three classes, ExperienceList and rate settings",
+      "ja": "3職のBaseStat・ExperienceList・倍率設定を確認"
+    },
+    "zircon-m15-02": {
+      "zh": "M15-02 验证装备套装、Buff、修炼声望隐士属性叠加",
+      "en": "Verify stat stacking from sets, buffs, discipline, fame and hermit bonuses",
+      "ja": "セット装備・バフ・修練・名声・隠士の能力値加算を確認"
+    },
+    "zircon-m15-03": {
+      "zh": "M15-03 采样物理魔法道术与七元素伤害、药水和耐久",
+      "en": "Sample physical, magical, Taoist and seven-element damage, potions and durability",
+      "ja": "物理・魔法・道術・7属性のダメージと、薬の効果・耐久度をサンプル検証"
+    },
+    "zircon-m15-04": {
+      "zh": "M15-04 统计四档怪物爆率、经验分配和事件系统并归档",
+      "en": "Measure drops across four tiers and check XP allocation and events",
+      "ja": "4段階のドロップ率・経験値配分・イベント機能を確認し、記録する"
+    },
+    "zircon-m16-01": {
+      "zh": "M16-01 读取资料站白名单并完成 System.db 三方静态对账",
+      "en": "Read the reference allowlist and reconcile three data sources against System.db",
+      "ja": "資料サイトの対象一覧を読み、System.dbを含む3つのデータソースを静的に照合"
+    },
+    "zircon-m16-02": {
+      "zh": "M16-02 审计 366 物品和 61 技能书的可获取链路",
+      "en": "Audit acquisition paths for 366 items and 61 skill books",
+      "ja": "アイテム366件・スキル書61件の入手経路を監査"
+    },
+    "zircon-m16-03": {
+      "zh": "M16-03 抽查怪物属性、刷怪密度、卡墙和经典练级地图",
+      "en": "Sample monster stats, spawn density, stuck monsters and classic leveling maps",
+      "ja": "モンスター能力値・出現密度・壁へのめり込み・定番の育成マップを抽査"
+    },
+    "zircon-m16-04": {
+      "zh": "M16-04 分析全图连通、单向陷阱和高风险传送门并收口",
+      "en": "Analyze world connectivity, one-way traps and high-risk portals",
+      "ja": "全マップのつながり・戻れない経路・高リスクの転送門を分析し、報告をまとめる"
+    }
+  },
+  "entries": {
+    "zircon-game-acceptance": {
+      "title": {
+        "zh": "Zircon 全系统游戏验收",
+        "en": "Zircon · Full game acceptance testing",
+        "ja": "Zircon 全システム受け入れテスト"
+      },
+      "summary": {
+        "zh": "按 goal-list M00–M16 推进 17 个游戏验收模块。正式进度看板尚未同步 M01 恢复报告；M01 有部分测试记录但仍未收口，后续模块尚无可核对的完成记录。",
+        "en": "17 acceptance modules (M00–M16). The main board does not yet reflect the M01 recovery report. M01 is incomplete; later modules have no verified completion records.",
+        "ja": "M00～M16 の全17モジュール。M01 の復旧報告は進捗表に未反映で、検証は一部のみ完了しています。後続モジュールの完了記録は未確認です。"
+      }
+    },
+    "zircon-full-game-acceptance": {
+      "title": {
+        "zh": "Zircon 全系统游戏验收",
+        "en": "Zircon · Full game acceptance testing",
+        "ja": "Zircon 全システム受け入れテスト"
+      },
+      "summary": {
+        "zh": "覆盖隔离测试环境、账号移动、物品战斗、多人交互、社会经济系统、UI/NPC 专项及资料站和世界生态核验。",
+        "en": "Test isolation, characters and movement, inventory, combat, multiplayer, the economy, UI, NPCs and world data.",
+        "ja": "隔離環境、キャラクターと移動、アイテム、戦闘、マルチプレイ、経済、UI、NPC、ワールドデータを検証します。"
+      }
+    },
+    "zircon-wave-0-1": {
+      "title": {
+        "zh": "Wave 0–1：环境与基础玩法",
+        "en": "Wave 0–1 · Setup and core gameplay",
+        "ja": "Wave 0–1：環境構築と基本操作"
+      },
+      "summary": {
+        "zh": "先建立隔离测试基线，再验收账号移动、物品装备和三职业战斗。",
+        "en": "Establish an isolated baseline, then check login, movement, equipment and combat for all three classes.",
+        "ja": "隔離環境を整え、ログイン、移動、装備、3職の戦闘を検証します。"
+      }
+    },
+    "zircon-wave-2": {
+      "title": {
+        "zh": "Wave 2：多人核心交互",
+        "en": "Wave 2 · Multiplayer",
+        "ja": "Wave 2：マルチプレイ"
+      },
+      "summary": {
+        "zh": "在隔离普通账号之间验证社交、组队、交易安全和 PK 规则。",
+        "en": "Test communication, parties, trade safeguards and PvP rules with ordinary accounts.",
+        "ja": "一般アカウントで交流、パーティー、取引の安全性、対人戦のルールを検証します。"
+      }
+    },
+    "zircon-wave-3": {
+      "title": {
+        "zh": "Wave 3：社会经济与长稳玩法",
+        "en": "Wave 3 · Social systems, economy and stability",
+        "ja": "Wave 3：交流・経済・安定性"
+      },
+      "summary": {
+        "zh": "覆盖异步经济、行会关系、进阶任务系统、生活玩法和并发稳定性。",
+        "en": "Check the marketplace, guilds, quests, life skills and stability under concurrent load.",
+        "ja": "市場、ギルド、クエスト、生活スキル、同時接続時の安定性を確認します。"
+      }
+    },
+    "zircon-wave-4": {
+      "title": {
+        "zh": "Wave 4：全量专项与生态终审",
+        "en": "Wave 4 · System audits and world data",
+        "ja": "Wave 4：システムとワールドの総点検"
+      },
+      "summary": {
+        "zh": "对控件可用性、NPC 服务、核心数值和资料站白名单进行深度核验。",
+        "en": "Audit UI controls, NPC services, game balance and the reference catalog.",
+        "ja": "UI の操作性、NPC サービス、ゲームバランス、資料サイトの対象データを詳しく検証します。"
+      }
+    },
+    "zircon-m00": {
+      "title": {
+        "zh": "建立隔离测试服、可丢弃数据库副本和三职业普通账号联机基线",
+        "en": "Set up an isolated server, disposable database and three ordinary player accounts",
+        "ja": "隔離サーバーと使い捨てのデータベースを用意し、3職の一般アカウントで接続を確認"
+      }
+    },
+    "zircon-m01": {
+      "title": {
+        "zh": "完成账号选角、移动与负重、地图门、地图界面、卷轴神石和重登验收",
+        "en": "Check character selection, movement, encumbrance, portals, maps, scrolls, teleport stones and relogging",
+        "ja": "キャラクター選択、移動と重量制限、マップ移動、地図、巻物、転送石、再ログインを確認"
+      }
+    },
+    "zircon-m02": {
+      "title": {
+        "zh": "验收装备属性与外观、背包操作、地面掉落、商店修理、仓库和腰带",
+        "en": "Check equipment stats and appearance, inventory, loot, repairs, storage and belt slots",
+        "ja": "装備の能力値と外見、持ち物、ドロップ、修理、倉庫、ベルトを確認"
+      }
+    },
+    "zircon-m03": {
+      "title": {
+        "zh": "验收三职业战斗与技能、道士召唤辅助、怪物 AI、死亡和复活",
+        "en": "Test combat and skills for all three classes, Taoist summons and support, monster AI, death and revival",
+        "ja": "3職の戦闘とスキル、道士の召喚と支援、モンスターAI、死亡と復活を検証"
+      }
+    },
+    "zircon-m04": {
+      "title": {
+        "zh": "验收聊天频道、好友在线状态、黑名单和邮件附件持久化",
+        "en": "Check chat channels, friend presence, blocking and mail attachments after relogging",
+        "ja": "チャット、フレンドの接続状況、ブロック、添付アイテムの保存を確認"
+      }
+    },
+    "zircon-m05": {
+      "title": {
+        "zh": "验收组队邀请与权限、LFG、协作打怪、治疗和经验共享",
+        "en": "Test party invites and permissions, recruitment, joint combat, healing and XP sharing",
+        "ja": "パーティー招待と権限、メンバー募集、共闘、回復、経験値分配を検証"
+      }
+    },
+    "zircon-m06": {
+      "title": {
+        "zh": "验收面对面交易防骗解锁、资产守恒和异常条件拦截",
+        "en": "Check trade confirmations, asset balances and rejection of invalid trades",
+        "ja": "直接取引の再確認、資産の収支、不正な取引の拒否を確認"
+      }
+    },
+    "zircon-m07": {
+      "title": {
+        "zh": "验收五种攻击模式、安全区保护、灰红名和守卫惩罚",
+        "en": "Test five attack modes, safe zones, gray and red names, and guard responses",
+        "ja": "5種類の攻撃モード、安全地帯、灰ネーム・赤ネーム、衛兵の反応を検証"
+      }
+    },
+    "zircon-m08": {
+      "title": {
+        "zh": "验收寄售上架撤单、购买税费结算、商城购买和赠礼",
+        "en": "Check listings, cancellations, taxes, store purchases and gifts",
+        "ja": "委託販売の出品・取消・税額、ショップでの購入と贈り物を確認"
+      }
+    },
+    "zircon-m09": {
+      "title": {
+        "zh": "验收行会创建权限、行会仓库、行会战和沙巴克攻城",
+        "en": "Test guild creation and permissions, guild storage, wars and the siege of Sabuk",
+        "ja": "ギルドの設立と権限、共同倉庫、ギルド戦、沙巴克攻城戦を検証"
+      }
+    },
+    "zircon-m10": {
+      "title": {
+        "zh": "验收婚姻绑定规则、外观、排行榜装备检视和观战",
+        "en": "Check marriage restrictions, appearance, rankings, gear inspection and spectating",
+        "ja": "婚姻アイテムの制限、外見、ランキング、装備の閲覧、観戦を確認"
+      }
+    },
+    "zircon-m11": {
+      "title": {
+        "zh": "验收任务追踪领奖、成就里程碑、精炼镶嵌和宝箱礼包",
+        "en": "Check quest tracking and rewards, milestones, refining, gem sockets, chests and bundles",
+        "ja": "クエスト追跡と報酬、実績、精錬、宝石の装着、宝箱とギフトパックを確認"
+      }
+    },
+    "zircon-m12": {
+      "title": {
+        "zh": "验收挖矿钓鱼、伴侣坐骑、副本与机器人并发长稳",
+        "en": "Test mining, fishing, companions, mounts, dungeons and sustained bot load",
+        "ja": "採掘、釣り、ペット、騎乗、ダンジョン、ボットによる長時間負荷を検証"
+      }
+    },
+    "zircon-m13": {
+      "title": {
+        "zh": "完成 HUD 与窗口交互、多分辨率缩放、设置持久化和音画检查",
+        "en": "Check HUD and window controls, display scaling, saved preferences, sound and visuals",
+        "ja": "HUD とウィンドウ操作、解像度別の表示倍率、設定の保存、音声と映像を確認"
+      }
+    },
+    "zircon-m14": {
+      "title": {
+        "zh": "扫描在用 NPC 对话脚本并实测主城核心服务与交易价格",
+        "en": "Audit NPC dialogues and verify town services and prices in game",
+        "ja": "NPC の会話スクリプトを調べ、主要都市のサービスと取引価格を実機で確認"
+      }
+    },
+    "zircon-m15": {
+      "title": {
+        "zh": "对账三职业成长属性、战斗元素公式、经验曲线和怪物爆率",
+        "en": "Verify stat growth, damage and elemental formulas, XP curves and drop rates",
+        "ja": "3職の成長、ダメージと属性の計算式、経験値曲線、ドロップ率を検証"
+      }
+    },
+    "zircon-m16": {
+      "title": {
+        "zh": "完成资料站与游戏数据对账、物品可获取性、刷怪和地图连通审计",
+        "en": "Compare game and reference data; verify item sources, monster spawns and map connectivity",
+        "ja": "資料サイトとゲームデータを照合し、アイテムの入手経路、モンスターの出現、マップの接続を確認"
+      }
+    },
+    "zircon-accept-m00-01": {
+      "title": {
+        "zh": "M00-01 只读核对四处 System.db 哈希与来源",
+        "en": "M00-01 Check the hashes and sources of all four System.db copies without modifying them",
+        "ja": "M00-01 4か所の System.db のハッシュと入手元を読み取り専用で確認"
+      },
+      "promptSha256": "e2fd1477a238790ea86f4f7de7e2665d7272214cb9dce1205c5c045b97b7d59c",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-01/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-02": {
+      "title": {
+        "zh": "M00-02 核对专用源码 worktree 和构建版本",
+        "en": "M00-02 Verify the dedicated source worktree and build version",
+        "ja": "M00-02 専用のソース worktree とビルドバージョンを確認"
+      },
+      "promptSha256": "2929153dc5bd95dab967d4d6f7b418b4c7e6fe3accc579ba6682794c6dcd1811",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-02/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-03": {
+      "title": {
+        "zh": "M00-03 构建 ServerCore 隔离版本",
+        "en": "M00-03 Build ServerCore for the isolated environment",
+        "ja": "M00-03 隔離環境用に ServerCore をビルド"
+      },
+      "promptSha256": "39c72f360214c8557e6c3a4c23d1ca57e434a36373808594875add679d8da3b3",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-03/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-04": {
+      "title": {
+        "zh": "M00-04 构建 GodotClient 隔离版本",
+        "en": "M00-04 Build GodotClient for the isolated environment",
+        "ja": "M00-04 隔離環境用に GodotClient をビルド"
+      },
+      "promptSha256": "e6f719f5c44c2f8aa6a102d3c2df86c139668ec13252e6f2550d2a9193885585",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-04/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-05": {
+      "title": {
+        "zh": "M00-05 准备 loopback 服务副本与非敏感配置",
+        "en": "M00-05 Prepare a loopback-only server copy and configuration free of sensitive data",
+        "ja": "M00-05 ループバック専用のサーバーコピーと機密情報を含まない設定を準備"
+      },
+      "promptSha256": "6c126fd3b97e0eeac63f2ba4686d0e2ba5cdf6889984552d056834b7340241c2",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-05/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-06": {
+      "title": {
+        "zh": "M00-06 启动 ServerCore 并证明 CWD/数据库隔离",
+        "en": "M00-06 Start ServerCore and demonstrate working directory and database isolation",
+        "ja": "M00-06 ServerCore を起動し、作業ディレクトリとデータベースの隔離を実証"
+      },
+      "promptSha256": "a1cad523c71e4d6fc6cba37916454f8d9a5c09407faaa3c18e9660f2026e9116",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-06/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-07": {
+      "title": {
+        "zh": "M00-07 停止服务并确认原始库未变",
+        "en": "M00-07 Stop the server and confirm the original databases are unchanged",
+        "ja": "M00-07 サーバーを停止し、元のデータベースに変更がないことを確認"
+      },
+      "promptSha256": "fb9bd84a93efa3637e6c05e2be89a489e9efcb31391d4ab309d45924836d1916",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-07/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-08": {
+      "title": {
+        "zh": "M00-08 建立三个独立 Xvfb/openbox 显示",
+        "en": "M00-08 Set up three independent Xvfb/openbox displays",
+        "ja": "M00-08 独立した Xvfb/openbox ディスプレイを3つ用意"
+      },
+      "promptSha256": "b8d0951f77d1141c1f76d61addf47086663d3e80329c15b546fa13224f139632",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-08/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-09": {
+      "title": {
+        "zh": "M00-09 验证三套显示输入和截图互不串扰",
+        "en": "M00-09 Verify that input and screenshots stay on their respective displays",
+        "ja": "M00-09 3つのディスプレイ間で入力やスクリーンショットが混在しないことを確認"
+      },
+      "promptSha256": "669d30087c1014dd159e39af50d9afdab05ed83b3de705a8b18bb303fe8b8bcd",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-09/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-10": {
+      "title": {
+        "zh": "M00-10 用真实 UI 注册 PlayerA 并创建 QaAlpha",
+        "en": "M00-10 Register PlayerA and create QaAlpha through the in-game UI",
+        "ja": "M00-10 ゲーム内UIで PlayerA を登録し、QaAlpha を作成"
+      },
+      "promptSha256": "4851671169cb5819f70ecf3dc971ab9b7578faff59acf4b1f333433042712d9d",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-10/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-11": {
+      "title": {
+        "zh": "M00-11 用真实 UI 注册 PlayerB 并创建 QaBeta",
+        "en": "M00-11 Register PlayerB and create QaBeta through the in-game UI",
+        "ja": "M00-11 ゲーム内UIで PlayerB を登録し、QaBeta を作成"
+      },
+      "promptSha256": "5d376c4bf25fd362ce8a7bce52e73f139cb13ae398f056c5a6b52d3b875bab26",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-11/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-12": {
+      "title": {
+        "zh": "M00-12 用真实 UI 注册 PlayerC 并创建 QaGamma",
+        "en": "M00-12 Register PlayerC and create QaGamma through the in-game UI",
+        "ja": "M00-12 ゲーム内UIで PlayerC を登録し、QaGamma を作成"
+      },
+      "promptSha256": "ed0576aa5958a6a57f7f7d81be967358efefd63420a46e70e577772508adc0d0",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-12/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-13": {
+      "title": {
+        "zh": "M00-13 核对三账号普通权限与新手状态",
+        "en": "M00-13 Check standard player privileges and starting state on all three accounts",
+        "ja": "M00-13 3アカウントすべての一般プレイヤー権限と初期状態を確認"
+      },
+      "promptSha256": "896a08ab0cc181cacc10cc3e760e1298e97e596195628ccb06d78ebe8de443f6",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-13/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-14": {
+      "title": {
+        "zh": "M00-14 三端同时在线并验证同屏可见",
+        "en": "M00-14 Connect all three clients at once and verify mutual visibility on screen",
+        "ja": "M00-14 3クライアントで同時にログインし、画面上で互いの姿が見えることを確認"
+      },
+      "promptSha256": "9571600dd9e25710331725579fdad0c152f3ddb009e6be9eb476658f326e2a31",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-14/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-15": {
+      "title": {
+        "zh": "M00-15 验证 QaAlpha 移动同步到 B/C",
+        "en": "M00-15 Verify that QaAlpha’s movement syncs to clients B and C",
+        "ja": "M00-15 QaAlpha の移動がクライアント B・C に同期されることを確認"
+      },
+      "promptSha256": "3f6d853cb70f8c847809d97ed5f6a15da8c39a4ddd484d1ab0265fac7e3d7c48",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-15/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-16": {
+      "title": {
+        "zh": "M00-16 核对 GM 搭台通道并清理 M00 环境",
+        "en": "M00-16 Check GM access for test setup and clean up the M00 environment",
+        "ja": "M00-16 テスト準備用のGM操作経路を確認し、M00 環境を片付ける"
+      },
+      "promptSha256": "26fcec9f6ed64e84967248490c6a0295d72237995ef5da34d07afcc1f5060f09",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-16/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m00-17": {
+      "title": {
+        "zh": "M00-17 归档 M00 报告和基线证据",
+        "en": "M00-17 Archive the M00 report and baseline evidence",
+        "ja": "M00-17 M00 の報告書と基準状態の検証記録を保存"
+      },
+      "promptSha256": "1b50d3436278cba188586d37b82181e398a49dc82b78cae650452bd1d71aa40c",
+      "report": "reports/zircon/m00/2026-12-21-zircon-m00-17/README.md",
+      "card": "M00"
+    },
+    "zircon-accept-m01-01": {
+      "title": {
+        "zh": "M01-01 只读核对已有 M01 报告与交接证据",
+        "en": "M01-01 Review existing M01 reports and handoff evidence in read-only mode",
+        "ja": "M01-01 既存の M01 報告書と引き継ぎ資料を読み取り専用で確認"
+      },
+      "promptSha256": "50e4086806d6b6fbf424fa25756b213fa81b9fc376705dc734418acc4bf60632",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-01/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-02": {
+      "title": {
+        "zh": "M01-02 冻结 M01 已通过项和未完成项矩阵",
+        "en": "M01-02 Freeze the M01 matrix of passed and outstanding checks",
+        "ja": "M01-02 M01 の合格済み・未完了項目の一覧表を確定"
+      },
+      "promptSha256": "d74d7d45107f05ac52ab639476c9a6c9be7212ce229493eb2fa0bc0101bb34d2",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-02/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-03": {
+      "title": {
+        "zh": "M01-03 验证错误密码停留登录页",
+        "en": "M01-03 Verify that an incorrect password leaves the login screen open",
+        "ja": "M01-03 パスワードを間違えてもログイン画面に留まることを確認"
+      },
+      "promptSha256": "97ad824e77c654d138b332440a4522bb864668925da73b2cf1ded986ce981822",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-03/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-04": {
+      "title": {
+        "zh": "M01-04 验证重复角色名创建拒绝",
+        "en": "M01-04 Verify that duplicate character names are rejected at creation",
+        "ja": "M01-04 使用済みの名前ではキャラクターを作成できないことを確認"
+      },
+      "promptSha256": "e0702b1d8e4b181b62f73904982aefedcff49ae8e8302986ec266ae549d28509",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-04/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-05": {
+      "title": {
+        "zh": "M01-05 验证临时角色创建删除与重登消失",
+        "en": "M01-05 Create and delete a temporary character, then verify it stays deleted after logging back in",
+        "ja": "M01-05 一時キャラクターを作成・削除し、再ログイン後も表示されないことを確認"
+      },
+      "promptSha256": "b7b55223f1e4ad35d889255a8b82dcba4f3c0754bbcd7d251cea6e35a63740fa",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-05/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-06": {
+      "title": {
+        "zh": "M01-06 验证普通方向键单步移动",
+        "en": "M01-06 Verify single-step movement with the arrow keys",
+        "ja": "M01-06 方向キーで1歩ずつ移動できることを確認"
+      },
+      "promptSha256": "42d6ee5e655d25435d2782f965430d1bed310f9c334c106061b15388aa0dd289",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-06/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-07": {
+      "title": {
+        "zh": "M01-07 验证默认 EI 右键跑步",
+        "en": "M01-07 Verify right-click running with default EI controls",
+        "ja": "M01-07 EI の初期設定で右クリックによるダッシュを確認"
+      },
+      "promptSha256": "1a245627281dbd2a93709bdc627caccc5b25ef55209e28d889c7f7723cc8cd3c",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-07/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-08": {
+      "title": {
+        "zh": "M01-08 验证默认 EI D 自动跑",
+        "en": "M01-08 Verify autorun with D under default EI controls",
+        "ja": "M01-08 EI の初期設定で D キーによるオートランを確認"
+      },
+      "promptSha256": "3b95b243aeae924cd2feb8214535517cb27da2b68d77f22969c985ae2ecfd4d5",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-08/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-09": {
+      "title": {
+        "zh": "M01-09 验证超重拒绝跑步",
+        "en": "M01-09 Verify that encumbrance prevents running",
+        "ja": "M01-09 重量超過時に走れないことを確認"
+      },
+      "promptSha256": "70f78940c5dad9faf47e164c3b3aa2f63cdb932c5fe5758c8ae607aeec131843",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-09/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-10": {
+      "title": {
+        "zh": "M01-10 验证减重后恢复跑步",
+        "en": "M01-10 Verify that reducing carried weight restores running",
+        "ja": "M01-10 所持重量を減らすと再び走れることを確認"
+      },
+      "promptSha256": "a64fadcd27f2ab76f7719f7ac86ad3ebe7943f17f0801ad267128c51db40de70",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-10/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-11": {
+      "title": {
+        "zh": "M01-11 验证安全区进出状态变化",
+        "en": "M01-11 Verify status changes on entering and leaving a safe zone",
+        "ja": "M01-11 安全地帯に出入りした際の状態変化を確認"
+      },
+      "promptSha256": "fc5c3d5336f3b45f2574ee4ef4e0f31ffdacc3f4d4d9ff75bd3f8830c402ec21",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-11/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-12": {
+      "title": {
+        "zh": "M01-12 验证已通过的第一处地图连接回程证据复核",
+        "en": "M01-12 Recheck evidence from the successful return trip through the first map link",
+        "ja": "M01-12 1か所目のマップ接続地点で合格済みの復路の検証記録を再確認"
+      },
+      "promptSha256": "76ea03d6447ff5dc154e56a7c4362c77038c0fad6a89dc440d26c1912cf36b23",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-12/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-13": {
+      "title": {
+        "zh": "M01-13 寻找并实测第二处地图连接去程",
+        "en": "M01-13 Find a second map link and test the outbound trip",
+        "ja": "M01-13 2か所目のマップ接続地点を探し、往路を実際に移動して確認"
+      },
+      "promptSha256": "05e43c90b857b4ef3a74ccd3a3138d62d989fe0ef392fdb5355c14b04b6198bd",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-13/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-14": {
+      "title": {
+        "zh": "M01-14 实测第二处地图连接回程与落点",
+        "en": "M01-14 Test the return trip and arrival point at the second map link",
+        "ja": "M01-14 2か所目のマップ接続地点で復路と到着位置を実地確認"
+      },
+      "promptSha256": "eaa649f2994acbb72baea79b851aa54dc13fee17d510cdb5c1abb4e5d5b52467",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-14/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-15": {
+      "title": {
+        "zh": "M01-15 验证 V 小地图开关",
+        "en": "M01-15 Verify that V toggles the minimap",
+        "ja": "M01-15 V キーでミニマップの表示・非表示を切り替えられることを確認"
+      },
+      "promptSha256": "9dd308fc6deabd17de58bf15fb7997b28f1d5a4184b3d51d5b28bdd5c0df427f",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-15/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-16": {
+      "title": {
+        "zh": "M01-16 验证 T 小地图尺寸切换",
+        "en": "M01-16 Verify that T changes the minimap size",
+        "ja": "M01-16 T キーでミニマップのサイズを切り替えられることを確認"
+      },
+      "promptSha256": "a101656e4b841292d79cd3eabd4fc789ab8c88b7810d74d090f55a250410615b",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-16/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-17": {
+      "title": {
+        "zh": "M01-17 验证 B/Tab 大地图真实键位与焦点边界",
+        "en": "M01-17 Check actual B/Tab bindings for the full map and when focus allows them",
+        "ja": "M01-17 大マップの実際のキー割り当て（B／Tab）とフォーカスによる有効範囲を確認"
+      },
+      "promptSha256": "dc36c24e5bf139cd5a0335758b0fc90f51ecf88c5fa8b96516e7e3f1ca2e536a",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-17/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-18": {
+      "title": {
+        "zh": "M01-18 验证聊天焦点不误触地图快捷键",
+        "en": "M01-18 Verify that map shortcuts do not fire while chat has focus",
+        "ja": "M01-18 チャット入力中にマップのショートカットが誤作動しないことを確認"
+      },
+      "promptSha256": "3ac1c795c2ea65aa709910edcffa398fcc7805732eaedba9a1e684aed1edca20",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-18/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-19": {
+      "title": {
+        "zh": "M01-19 验证随机传送卷消耗与落点",
+        "en": "M01-19 Verify Random Teleport Scroll consumption and destination",
+        "ja": "M01-19 ランダムテレポートの巻物の消費と転送先を確認"
+      },
+      "promptSha256": "0720e231b8283cbb4a78e8ff1f623542a3de2cd919bd29649101d74cd6150d29",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-19/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-20": {
+      "title": {
+        "zh": "M01-20 验证回城卷配置并记录已知限制",
+        "en": "M01-20 Check Town Teleport Scroll settings and document known limitations",
+        "ja": "M01-20 帰還の巻物の設定を確認し、既知の制限を記録"
+      },
+      "promptSha256": "6ed393ec1f8425ac71663d626fd52d0e45b8b15d0c434ee309356096bdff91b9",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-20/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-21": {
+      "title": {
+        "zh": "M01-21 验证第一枚神石取消与收费既有证据",
+        "en": "M01-21 Review existing evidence for cancellation and payment at the first teleport stone",
+        "ja": "M01-21 1つ目の転送石でのキャンセルと料金支払いに関する既存の検証記録を確認"
+      },
+      "promptSha256": "2a2a5c51447cd1f1717d78520dd4486cc214e851e2d212d6b81f54f581dbd3a2",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-21/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-22": {
+      "title": {
+        "zh": "M01-22 验证第二枚神石取消分支",
+        "en": "M01-22 Test cancellation at the second teleport stone",
+        "ja": "M01-22 2つ目の転送石でキャンセル時の動作を確認"
+      },
+      "promptSha256": "09d55cfa7e08a129a61a02899be44e6e34e1fd556a90ba7a5a4427bf398bbe22",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-22/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-23": {
+      "title": {
+        "zh": "M01-23 验证第二枚神石收费扣款与切图",
+        "en": "M01-23 Verify fee deduction and map transfer at the second teleport stone",
+        "ja": "M01-23 2つ目の転送石で料金の差し引きとマップ移動を確認"
+      },
+      "promptSha256": "c1e334cb361ab8e6db6aa31758896b38089dbcdee2993d32aa3f6d6ef25b3bbf",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-23/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-24": {
+      "title": {
+        "zh": "M01-24 验证小退回选角重登",
+        "en": "M01-24 Return to character selection and verify re-entry",
+        "ja": "M01-24 キャラクター選択画面に戻り、ゲームに再入場できることを確認"
+      },
+      "promptSha256": "61694718515ff47f7fdf538de2952add4890aafc8b699ffa7464c57c0eeb5904",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-24/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-25": {
+      "title": {
+        "zh": "M01-25 验证完整退出新进程重登位置持久化",
+        "en": "M01-25 Verify that position persists after a full exit and login from a new process",
+        "ja": "M01-25 完全終了後に新しいプロセスで再ログインし、位置が保持されることを確認"
+      },
+      "promptSha256": "73c344924f3f61b81fe8e7a42e84f8f015b70a59872a0ff13ff1fbfee65e7468",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-25/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m01-26": {
+      "title": {
+        "zh": "M01-26 检查未覆盖边界并汇总脱敏报告",
+        "en": "M01-26 Check for untested edge cases and compile a redacted report",
+        "ja": "M01-26 未検証の境界ケースを点検し、機密情報を除いた報告書を作成"
+      },
+      "promptSha256": "c47bf6e2c5e75c919efedc7562c558dbfa04061979a64baaad1209e27357977e",
+      "report": "reports/zircon/m01/2026-12-21-zircon-m01-26/README.md",
+      "card": "M01"
+    },
+    "zircon-accept-m02-01": {
+      "title": {
+        "zh": "M02-01 核对物品白名单与隔离样本",
+        "en": "M02-01 Check the item allowlist and isolated test samples",
+        "ja": "M02-01 許可アイテム一覧と隔離環境のテスト用サンプルを確認"
+      },
+      "promptSha256": "80be005b804a4b13a54f8a0ab5b01208cf3c2537b0f8ce6338aadd3bfa0c6635",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-01/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-02": {
+      "title": {
+        "zh": "M02-02 验证穿戴武器和盔甲属性刷新",
+        "en": "M02-02 Verify stat updates when equipping weapons and armor",
+        "ja": "M02-02 武器と防具の装備時にステータスが更新されることを確認"
+      },
+      "promptSha256": "945320391e02d166c23c423d94f4c7a4bc95f2d5f3d34a565409feaa505dbca4",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-02/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-03": {
+      "title": {
+        "zh": "M02-03 验证卸下装备属性回退",
+        "en": "M02-03 Verify that stats revert when gear is removed",
+        "ja": "M02-03 装備を外すとステータスが元に戻ることを確認"
+      },
+      "promptSha256": "f4f3badeaff498573fbae3dfc40411afaf6d64f6c1ad9117b5819b29cce10cc1",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-03/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-04": {
+      "title": {
+        "zh": "M02-04 验证另一客户端看到外观同步",
+        "en": "M02-04 Verify that appearance changes sync to another client",
+        "ja": "M02-04 外見の変化が別のクライアントにも反映されることを確認"
+      },
+      "promptSha256": "a5e9ef4711a6e80b9dcbc9e451c58d613c2c68b8e544611235080be910951ddb",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-04/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-05": {
+      "title": {
+        "zh": "M02-05 验证高等级装备拒绝",
+        "en": "M02-05 Verify that gear above the character’s level cannot be equipped",
+        "ja": "M02-05 必要レベルに達していない装備を装着できないことを確認"
+      },
+      "promptSha256": "a37e9b4c6a26f803915bc0e2be223d57d5c3d55a6736d5e38edaf3521d4565b1",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-05/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-06": {
+      "title": {
+        "zh": "M02-06 验证跨职业装备拒绝",
+        "en": "M02-06 Verify that gear restricted to another class cannot be equipped",
+        "ja": "M02-06 他職専用の装備を装着できないことを確認"
+      },
+      "promptSha256": "9e1ea88096c9889330c7bafed107aa4e6b5b110fdc90e08c24738bc5b1069352",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-06/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-07": {
+      "title": {
+        "zh": "M02-07 验证性别不符装备拒绝",
+        "en": "M02-07 Verify that gear restricted to the other gender cannot be equipped",
+        "ja": "M02-07 性別条件を満たさない装備を装着できないことを確認"
+      },
+      "promptSha256": "d3abf1281d4e2cefed895b328a4903d5c503e50ef24d59e1f46feee2cd01349e",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-07/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-08": {
+      "title": {
+        "zh": "M02-08 验证背包堆叠拆分与合并",
+        "en": "M02-08 Verify splitting and merging item stacks in the inventory",
+        "ja": "M02-08 インベントリ内のアイテムのスタック分割と統合を確認"
+      },
+      "promptSha256": "155990bd05fd0c4af44e7f5d7101db4c395978e46ff12c54543787686fab0b3d",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-08/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-09": {
+      "title": {
+        "zh": "M02-09 验证背包整理数量守恒",
+        "en": "M02-09 Verify that sorting the inventory preserves item counts",
+        "ja": "M02-09 インベントリを整理してもアイテム数が変わらないことを確認"
+      },
+      "promptSha256": "c752a78b1387561c3c9c4cd04b8e642ca353fa886b045c1a30133300da689459",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-09/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-10": {
+      "title": {
+        "zh": "M02-10 验证物品加锁拦截丢弃出售",
+        "en": "M02-10 Verify that locked items cannot be dropped or sold",
+        "ja": "M02-10 ロックしたアイテムを捨てたり売却したりできないことを確認"
+      },
+      "promptSha256": "c4b6b74baecf8571c9b2bc0a95fcffd0e2ec265f572db47311aabc9cd4cf2937",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-10/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-11": {
+      "title": {
+        "zh": "M02-11 验证解锁后恢复操作",
+        "en": "M02-11 Verify that unlocking items restores dropping and selling",
+        "ja": "M02-11 ロック解除後に再びアイテムの廃棄と売却ができることを確認"
+      },
+      "promptSha256": "1b1c8cbbe2502e1cbd6cc77bed7222c69e43d85a469ff2d60a6dc752741b4c26",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-11/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-12": {
+      "title": {
+        "zh": "M02-12 验证玩家丢弃物品双端显示",
+        "en": "M02-12 Verify that both clients see items dropped by a player",
+        "ja": "M02-12 プレイヤーが落としたアイテムが両クライアントに表示されることを確認"
+      },
+      "promptSha256": "f0f8d458b0b4141ba3a8ccc0556e51a93438e2c8c4f1657b2d0b3a9dbf0960a2",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-12/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-13": {
+      "title": {
+        "zh": "M02-13 验证普通玩家拾取与地面消失",
+        "en": "M02-13 Verify that a regular player can pick up an item and it disappears from the ground",
+        "ja": "M02-13 一般プレイヤーがアイテムを拾うと地面から消えることを確認"
+      },
+      "promptSha256": "872d70f1d4f43024bbc6828af409d402d606ad10f171d74b7e5c44800a59e61b",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-13/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-14": {
+      "title": {
+        "zh": "M02-14 验证怪物掉落归属保护",
+        "en": "M02-14 Verify loot protection for monster drops",
+        "ja": "M02-14 モンスターのドロップ品の取得権保護を確認"
+      },
+      "promptSha256": "6810e35b7468139483b1f22eb5a9b1a4fdd717c70f61acbb640795d844d6f8b8",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-14/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-15": {
+      "title": {
+        "zh": "M02-15 验证归属解除后队友拾取",
+        "en": "M02-15 Verify that a party member can pick up loot once protection expires",
+        "ja": "M02-15 取得権の保護終了後にパーティーメンバーがドロップ品を拾えることを確認"
+      },
+      "promptSha256": "aee4c58e042a9a97e07a94da6b1757483d0147c4ce2a687278f4584e14194701",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-15/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-16": {
+      "title": {
+        "zh": "M02-16 验证 NPC 购买和出售金币守恒",
+        "en": "M02-16 Reconcile gold balances after buying from and selling to NPCs",
+        "ja": "M02-16 NPCとの売買前後の所持金と取引額が一致することを確認"
+      },
+      "promptSha256": "d053399c53a4673d519e44e79b5c6324fecb8dbf8591384be75ff1157d2aee9b",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-16/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-17": {
+      "title": {
+        "zh": "M02-17 验证普通修理面板与耐久回满",
+        "en": "M02-17 Check the standard repair panel and full durability restoration",
+        "ja": "M02-17 通常修理の画面と耐久度の全回復を確認"
+      },
+      "promptSha256": "785f9d4e4f391b1b89db00ca0d51551cfac6c41abae00c5e6db6c550859f64db",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-17/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-18": {
+      "title": {
+        "zh": "M02-18 验证特殊修理面板与费用",
+        "en": "M02-18 Check the special repair panel and fees",
+        "ja": "M02-18 特殊修理の画面と料金を確認"
+      },
+      "promptSha256": "00997ece007a260cbb01ef57aba5cdc98a8cd4b28d022ec9a78b7fe4cd902d09",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-18/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-19": {
+      "title": {
+        "zh": "M02-19 验证仓库存取物品和金币",
+        "en": "M02-19 Verify item and gold deposits and withdrawals at storage",
+        "ja": "M02-19 倉庫でアイテムとゴールドの出し入れを確認"
+      },
+      "promptSha256": "ab2f80bb7442e783d42e8042bbed5acbc7459740e61b389324f407856a63e1d3",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-19/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-20": {
+      "title": {
+        "zh": "M02-20 验证仓库/背包满时拒绝且不吞物",
+        "en": "M02-20 Verify that full storage or inventory blocks transfers without item loss",
+        "ja": "M02-20 倉庫またはインベントリが満杯のとき、アイテムが消失せず移動が拒否されることを確認"
+      },
+      "promptSha256": "ac9a0068c53f8317bb670bb7c1875cf07ce597fc227a69c3b55090d210906dc6",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-20/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-21": {
+      "title": {
+        "zh": "M02-21 验证仓库小退重登持久化",
+        "en": "M02-21 Verify that storage contents persist after returning to character selection and logging back in",
+        "ja": "M02-21 キャラクター選択画面に戻って再ログインしても倉庫の中身が保持されることを確認"
+      },
+      "promptSha256": "679a17dcb8c8a7dd68dbe4f14346be2cd9aa3c937dd775a41ea975104f954aaa",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-21/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-22": {
+      "title": {
+        "zh": "M02-22 验证腰带绑定和快捷键喝药",
+        "en": "M02-22 Verify belt slot assignment and potion use via hotkeys",
+        "ja": "M02-22 ベルトへの登録とホットキーによるポーション使用を確認"
+      },
+      "promptSha256": "92525355598f26f7b6c58a7c1ee148a93cd3cd42f861da8a22ceff173acc1035",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-22/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-23": {
+      "title": {
+        "zh": "M02-23 验证自动喝药阈值实战触发",
+        "en": "M02-23 Verify that auto-potions trigger at the configured threshold in combat",
+        "ja": "M02-23 戦闘中に設定したしきい値でポーションが自動使用されることを確認"
+      },
+      "promptSha256": "724b429460a6f75a002bee19da08332149c422ccd840e1faa10e8e22f806986d",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-23/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-24": {
+      "title": {
+        "zh": "M02-24 验证掉落过滤与货币窗口保存",
+        "en": "M02-24 Verify that loot filter and currency window settings are saved",
+        "ja": "M02-24 ドロップフィルターと通貨ウィンドウの設定が保存されることを確認"
+      },
+      "promptSha256": "36df772b163cad7888a35f2f35e0f43d19ecd0d56aac223c693d1d7ced84c423",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-24/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m02-25": {
+      "title": {
+        "zh": "M02-25 归档 M02 报告和资产对账",
+        "en": "M02-25 Archive the M02 report and asset reconciliation records",
+        "ja": "M02-25 M02 の報告書と所持品・所持金の照合記録を保存"
+      },
+      "promptSha256": "b3dbe75997be9c27a636a38e23b7a9d61b0e342f028b99df3ac81e9412e992ae",
+      "report": "reports/zircon/m02/2026-12-21-zircon-m02-25/README.md",
+      "card": "M02"
+    },
+    "zircon-accept-m03-01": {
+      "title": {
+        "zh": "M03-01 核对 61 项技能白名单和职业样本",
+        "en": "M03-01 Check the 61-skill allowlist and test characters for each class",
+        "ja": "M03-01 許可された61種のスキルと各職のテストキャラクターを確認"
+      },
+      "promptSha256": "d1101bd2ec00104f0152f28ff5a61968c3cdfa24b1a68d76cb9da10ae6db3f7c",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-01/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-02": {
+      "title": {
+        "zh": "M03-02 验证普通攻击伤害与怪物死亡经验",
+        "en": "M03-02 Verify basic attack damage and XP from monster kills",
+        "ja": "M03-02 通常攻撃のダメージとモンスター討伐時の獲得経験値を確認"
+      },
+      "promptSha256": "32fe6a2c14e91d62665ce6ff2109ebdf004a214f6a03c30d5817faff2e5713c0",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-02/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-03": {
+      "title": {
+        "zh": "M03-03 验证升级后 HP/MP 和属性同步",
+        "en": "M03-03 Verify HP, MP and stat synchronization after leveling up",
+        "ja": "M03-03 レベルアップ後のHP・MPとステータスの同期を確認"
+      },
+      "promptSha256": "fd06deff914a520b9a641073011a361edb24d7dc93db6ae5d0dbecf7e1572fab",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-03/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-04": {
+      "title": {
+        "zh": "M03-04 验证低等级学习高阶技能拒绝",
+        "en": "M03-04 Verify that underleveled characters cannot learn advanced skills",
+        "ja": "M03-04 必要レベル未満では上位スキルを習得できないことを確認"
+      },
+      "promptSha256": "6dc170b296e77d6dc4f7f43e2f3fcd2b9d9942fd592d27b822e2e89356e634c0",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-04/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-05": {
+      "title": {
+        "zh": "M03-05 验证战士基本剑术学习",
+        "en": "M03-05 Check that Warriors can learn the introductory sword skill",
+        "ja": "M03-05 戦士が基本剣術を習得できることを確認"
+      },
+      "promptSha256": "461544f57ec3d7a14bc3b91470c15d762ff50e0634bea38e174a7b83d7700538",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-05/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-06": {
+      "title": {
+        "zh": "M03-06 验证法师火球术学习",
+        "en": "M03-06 Verify that a Wizard can learn Fireball",
+        "ja": "M03-06 魔法使いが火球術を習得できることを確認"
+      },
+      "promptSha256": "5be4becdaa3555327bba1294aff0102853a050b8a43f49c0a0ce0f720580e366",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-06/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-07": {
+      "title": {
+        "zh": "M03-07 验证道士治愈术学习",
+        "en": "M03-07 Verify that a Taoist can learn Healing",
+        "ja": "M03-07 道士が治癒術を習得できることを確認"
+      },
+      "promptSha256": "01afe300207236bde9faeae72840caf1d056e34726af7f6a861ede63fa0ef56b",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-07/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-08": {
+      "title": {
+        "zh": "M03-08 验证技能窗三类页签可点击",
+        "en": "M03-08 Verify that all three skill window tabs are clickable",
+        "ja": "M03-08 スキル画面の3種類のタブをすべてクリックできることを確認"
+      },
+      "promptSha256": "20f62a663157694805bcfebe45792765ce6ff09fa662f1c9d430a39ef3def6b0",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-08/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-09": {
+      "title": {
+        "zh": "M03-09 验证技能绑定和技能组切换",
+        "en": "M03-09 Verify skill hotkey assignment and switching between skill sets",
+        "ja": "M03-09 スキルのキー割り当てとスキルセットの切り替えを確認"
+      },
+      "promptSha256": "be58077eb9e899e15aade7faad696c85e3ab3854adfe0bdad734719d357ffc90",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-09/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-10": {
+      "title": {
+        "zh": "M03-10 验证法师技能伤害、蓝耗和熟练度",
+        "en": "M03-10 Check Wizard skill damage, MP cost and proficiency gains",
+        "ja": "M03-10 魔法使いのスキルダメージ、消費MP、熟練度の上昇を確認"
+      },
+      "promptSha256": "77a5b71cc5b8fa3e97f857f679ecfc752163f74052c92c3a34c192ef7f06e00c",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-10/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-11": {
+      "title": {
+        "zh": "M03-11 验证 MP 不足施法拒绝",
+        "en": "M03-11 Verify that insufficient MP prevents casting",
+        "ja": "M03-11 MP不足時に魔法を発動できないことを確認"
+      },
+      "promptSha256": "7e28809f74fb67e3655177ef8066b864c2b9251f67e54b04ee6cb379286e476a",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-11/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-12": {
+      "title": {
+        "zh": "M03-12 验证战士开关/触发技能",
+        "en": "M03-12 Test Warrior toggle and triggered skills",
+        "ja": "M03-12 戦士の切り替え型スキルと条件発動型スキルを確認"
+      },
+      "promptSha256": "5ef1bc5e803ae3149117aca2a95be5c1cfb5620e2a7d69f86b147506723f139d",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-12/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-13": {
+      "title": {
+        "zh": "M03-13 验证无护身符召唤拒绝",
+        "en": "M03-13 Verify that summoning without an amulet is blocked",
+        "ja": "M03-13 護符なしでは召喚できないことを確認"
+      },
+      "promptSha256": "7d0198f315a778f7a3890d82bbc47c5c84b4510210735d8ea69cd6cc4702fc16",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-13/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-14": {
+      "title": {
+        "zh": "M03-14 验证道士购买护身符和毒药",
+        "en": "M03-14 Verify that a Taoist can buy amulets and poison",
+        "ja": "M03-14 道士が護符と毒薬を購入できることを確認"
+      },
+      "promptSha256": "6b0342102fa5d8ab1c23284de8d819c3ccc0f9d607a7fa256558b8d9729c5989",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-14/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-15": {
+      "title": {
+        "zh": "M03-15 验证护身符槽装备与骷髅召唤",
+        "en": "M03-15 Equip an amulet in its slot and verify skeleton summoning",
+        "ja": "M03-15 護符を専用スロットに装備し、骸骨を召喚できることを確認"
+      },
+      "promptSha256": "971e952db1a4e9f48c196d8c2cb2de4128bf2ed80f928b6bb9d0789853917642",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-15/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-16": {
+      "title": {
+        "zh": "M03-16 验证宠物攻击/休息模式和双端可见",
+        "en": "M03-16 Verify pet attack and rest modes and visibility on both clients",
+        "ja": "M03-16 ペットの攻撃・待機モードと両クライアントでの表示を確認"
+      },
+      "promptSha256": "2b01779d9be9cf0af536d88f8e3fccb3fcdba70ce2574fa22637759c042016b0",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-16/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-17": {
+      "title": {
+        "zh": "M03-17 验证施毒与治愈 Buff",
+        "en": "M03-17 Verify poison application and the Healing buff",
+        "ja": "M03-17 毒の付与と治癒術のバフを確認"
+      },
+      "promptSha256": "7dd9a56736cf0327b058dd1022b00f8c3e50405f7feebfa3319e8e2301c99a6e",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-17/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-18": {
+      "title": {
+        "zh": "M03-18 验证多怪仇恨和受击反馈",
+        "en": "M03-18 Verify aggro from multiple monsters and feedback on taking hits",
+        "ja": "M03-18 複数のモンスターのヘイトと被弾時の反応を確認"
+      },
+      "promptSha256": "7d95908c899c8c61edc7539b8eb8e30b7e7d40e01073f74bc9725ecd4f0e39fb",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-18/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-19": {
+      "title": {
+        "zh": "M03-19 验证范围技能、魔法盾和 Buff 到期",
+        "en": "M03-19 Test area-of-effect skills, Magic Shield and buff expiration",
+        "ja": "M03-19 範囲スキル、魔法盾、バフの効果切れを確認"
+      },
+      "promptSha256": "171381ce609e82e8bbb992029d36ca851d7c9606ad6962fa5ecb1830492eb927",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-19/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-20": {
+      "title": {
+        "zh": "M03-20 验证死亡状态禁止移动施法",
+        "en": "M03-20 Verify that dead characters cannot move or cast spells",
+        "ja": "M03-20 死亡中は移動や魔法の使用ができないことを確認"
+      },
+      "promptSha256": "210044eff517a3116f3475b4608414ec3895e94fe033dd576b88312b388ff13b",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-20/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-21": {
+      "title": {
+        "zh": "M03-21 验证回城复活",
+        "en": "M03-21 Verify respawning in town",
+        "ja": "M03-21 町に戻って復活できることを確認"
+      },
+      "promptSha256": "1119964f8569725a735a356f8fc3fe7055dabd492c4721e333ef41449d391d4e",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-21/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-22": {
+      "title": {
+        "zh": "M03-22 验证重生丹原地复活",
+        "en": "M03-22 Verify revival on the spot with a Rebirth Pill",
+        "ja": "M03-22 蘇生丹でその場で復活できることを確認"
+      },
+      "promptSha256": "ef899434dca1899ae5cb20ab6d47a011a192e36ce032915eff634ff85ee2d2d4",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-22/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m03-23": {
+      "title": {
+        "zh": "M03-23 归档 M03 报告与战斗证据",
+        "en": "M03-23 Archive the M03 report and combat evidence",
+        "ja": "M03-23 M03 の報告書と戦闘の検証記録を保存"
+      },
+      "promptSha256": "b99d072331b3b4cb3c2c1d546116a5af4b523fc3a41008fa2b1c2df27794f27d",
+      "report": "reports/zircon/m03/2026-12-21-zircon-m03-23/README.md",
+      "card": "M03"
+    },
+    "zircon-accept-m04-01": {
+      "title": {
+        "zh": "M04-01 核对三端社交环境和匿名消息方案",
+        "en": "M04-01 Check the three-client social test setup and anonymous messaging plan",
+        "ja": "M04-01 3クライアントでの交流機能のテスト環境と匿名メッセージの運用方針を確認"
+      },
+      "promptSha256": "143aa8d76014507f878cc05f59a2c279ce48794c36d668be9807abda4d8e8263",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-01/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-02": {
+      "title": {
+        "zh": "M04-02 验证附近聊天可见范围",
+        "en": "M04-02 Check the visibility range of local chat",
+        "ja": "M04-02 近距離チャットの表示範囲を確認"
+      },
+      "promptSha256": "170e55999bc1ce23c5d4dbe80a917ea5b269802b86ff64ae28eca4c29b524017",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-02/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-03": {
+      "title": {
+        "zh": "M04-03 验证区域/世界喊话范围",
+        "en": "M04-03 Check the reach of regional and world shouts",
+        "ja": "M04-03 エリアシャウトとワールドシャウトの到達範囲を確認"
+      },
+      "promptSha256": "53e6f5105afebce2a5b0ae53225a8e6591efc4287ac53cf38db4958d284004c2",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-03/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-04": {
+      "title": {
+        "zh": "M04-04 验证私聊双向收发与第三人不可见",
+        "en": "M04-04 Verify two-way whispers and confirm a third player cannot see them",
+        "ja": "M04-04 ささやきの双方向の送受信と第三者には表示されないことを確認"
+      },
+      "promptSha256": "5457fa88b9b00d919b2092396019194e3f230348228273cc8ba93ef1a1e9c38c",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-04/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-05": {
+      "title": {
+        "zh": "M04-05 验证频道按钮、历史召回和过滤",
+        "en": "M04-05 Test channel buttons, chat history recall and filters",
+        "ja": "M04-05 チャンネルボタン、チャット履歴の呼び出し、フィルターを確認"
+      },
+      "promptSha256": "92131cc9ef85bc416952a6dafdef157934c12656a6e1a5c8b0b4f87d44689968",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-05/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-06": {
+      "title": {
+        "zh": "M04-06 验证添加好友与在线状态",
+        "en": "M04-06 Verify adding friends and displaying online status",
+        "ja": "M04-06 フレンド追加とオンライン状態の表示を確認"
+      },
+      "promptSha256": "0bbcd8b625816f6b5c761e2df2a257d0d6b0b49e305ec676fd4703f1df849e80",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-06/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-07": {
+      "title": {
+        "zh": "M04-07 验证好友下线/上线实时同步",
+        "en": "M04-07 Verify real-time updates when friends go offline or come online",
+        "ja": "M04-07 フレンドのログアウト・ログインがリアルタイムで反映されることを確認"
+      },
+      "promptSha256": "f0512a7d6acc5fd5b8299fba9ceb23b4bfb574938d7629451edf4c3d5133c3ff",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-07/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-08": {
+      "title": {
+        "zh": "M04-08 验证好友关系删除和重登持久化",
+        "en": "M04-08 Remove a friend and verify the removal persists after logging back in",
+        "ja": "M04-08 フレンドを削除し、再ログイン後も削除状態が維持されることを確認"
+      },
+      "promptSha256": "46b2f81eaf8ddd9d7b6d2b75506751e3e54ed67ab7e3039b0f0560a771c5e3c5",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-08/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-09": {
+      "title": {
+        "zh": "M04-09 验证黑名单屏蔽私聊",
+        "en": "M04-09 Verify that the blocklist stops whispers",
+        "ja": "M04-09 ブロックリストでささやきを遮断できることを確認"
+      },
+      "promptSha256": "3f72f06ae7b2adb341a65877a18d343784836830356b963aa60c09799c34b06f",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-09/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-10": {
+      "title": {
+        "zh": "M04-10 验证 blockwhisper 开关和恢复通信",
+        "en": "M04-10 Toggle blockwhisper and verify whispers resume when unblocked",
+        "ja": "M04-10 blockwhisper のオン・オフと解除後のささやきの再開を確認"
+      },
+      "promptSha256": "2cf11fd37889e6c9291d1a19348ead2270385f7e35a0df21337c8dbfa320cbf1",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-10/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-11": {
+      "title": {
+        "zh": "M04-11 验证非安全区发送附件被拒",
+        "en": "M04-11 Verify that sending attachments outside a safe zone is blocked",
+        "ja": "M04-11 安全地帯の外では添付ファイル付きメールを送信できないことを確認"
+      },
+      "promptSha256": "381f886764bf733d129eb245fe3fa1ec6d214f4f29bd41581c7dcc0c8c708c2d",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-11/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-12": {
+      "title": {
+        "zh": "M04-12 验证安全区纯文本邮件已读",
+        "en": "M04-12 Verify that plain-text mail is marked as read in a safe zone",
+        "ja": "M04-12 安全地帯で本文のみのメールを開くと既読になることを確認"
+      },
+      "promptSha256": "53404e4874ebd49678f1408c4feb407e4c2dd6bc73994025a965951b9b271f85",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-12/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-13": {
+      "title": {
+        "zh": "M04-13 验证邮件物品和金币附件资产守恒",
+        "en": "M04-13 Reconcile item counts and gold balances for mail attachments",
+        "ja": "M04-13 メールに添付したアイテム数とゴールドの送受信前後の収支を照合"
+      },
+      "promptSha256": "0fc6fceb7257d1fd6293fd30f058cf427c79c9e16119414c271d1d11959448a3",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-13/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-14": {
+      "title": {
+        "zh": "M04-14 验证满包提取附件拒绝",
+        "en": "M04-14 Verify that a full inventory prevents claiming attachments",
+        "ja": "M04-14 インベントリが満杯のときに添付品を受け取れないことを確認"
+      },
+      "promptSha256": "a7bb14295485ef81573dc772cc98d10115b218643bb499392982fbad3d01aa93",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-14/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-15": {
+      "title": {
+        "zh": "M04-15 验证离线邮件上线收取",
+        "en": "M04-15 Verify delivery on login of mail sent while offline",
+        "ja": "M04-15 オフライン中に届いたメールをログイン時に受け取れることを確認"
+      },
+      "promptSha256": "0115071b4bfda0f82725fdac79119a7022f879b1b1ff2e3ae8a16650407a7758",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-15/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-16": {
+      "title": {
+        "zh": "M04-16 验证邮件删除与未提附件保护",
+        "en": "M04-16 Test mail deletion and protection of unclaimed attachments",
+        "ja": "M04-16 メールの削除と未受取の添付品の保護を確認"
+      },
+      "promptSha256": "f82750fd055b1fb5a6db30993714b623e7b8ca6e449889208b9c8386a067eec6",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-16/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m04-17": {
+      "title": {
+        "zh": "M04-17 归档 M04 报告与双端截图",
+        "en": "M04-17 Archive the M04 report and screenshots from both clients",
+        "ja": "M04-17 M04 の報告書と両クライアントのスクリーンショットを保存"
+      },
+      "promptSha256": "7452e793841a4f218102ba9eaca63afdb2d034ebd48e0c684702b031f2bcd6de",
+      "report": "reports/zircon/m04/2026-12-21-zircon-m04-17/README.md",
+      "card": "M04"
+    },
+    "zircon-accept-m05-01": {
+      "title": {
+        "zh": "M05-01 核对组队角色、技能和队伍隔离环境",
+        "en": "M05-01 Check party characters, skills, and test isolation",
+        "ja": "M05-01 パーティー用キャラクター、スキル、テスト環境の隔離を確認"
+      },
+      "promptSha256": "250f04437775f35f5918d672298f8671d481b364852f337050543a11b36448b8",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-01/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-02": {
+      "title": {
+        "zh": "M05-02 验证关闭允许组队时邀请拒绝",
+        "en": "M05-02 Verify invites are rejected when party invites are disabled",
+        "ja": "M05-02 パーティー招待を無効にすると招待が拒否されることを確認"
+      },
+      "promptSha256": "7315548666f3722a95700d616412400d95133184b7ed87996ff17627ae75914f",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-02/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-03": {
+      "title": {
+        "zh": "M05-03 验证邀请拒绝与接受成功组队",
+        "en": "M05-03 Test declining an invite and forming a party by accepting one",
+        "ja": "M05-03 招待の辞退と承諾によるパーティー結成を確認"
+      },
+      "promptSha256": "f5e09ce716240c65676289aedcedbd990f35459a477d6bdc9e784f492bbd04fa",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-03/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-04": {
+      "title": {
+        "zh": "M05-04 验证队伍面板和血条面板",
+        "en": "M05-04 Check the party and HP bar panels",
+        "ja": "M05-04 パーティーパネルとHPバーパネルを確認"
+      },
+      "promptSha256": "c9a54563dd99880ffe86e53f51e79e112d16599f6e8584ec03e3969c5a979772",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-04/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-05": {
+      "title": {
+        "zh": "M05-05 验证组队频道隔离",
+        "en": "M05-05 Verify party chat is private to the party",
+        "ja": "M05-05 パーティーチャットがメンバーにのみ届くことを確認"
+      },
+      "promptSha256": "7c3a0312929a216ce49dfc38cb221929405583baa4e863072e4b60a57048a653",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-05/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-06": {
+      "title": {
+        "zh": "M05-06 验证 grouproll 指令",
+        "en": "M05-06 Test the grouproll command",
+        "ja": "M05-06 grouprollコマンドを確認"
+      },
+      "promptSha256": "c86c2058a3fb60ba666058e833c7eb3e84d2dbc30c55caab3092974935c99798",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-06/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-07": {
+      "title": {
+        "zh": "M05-07 验证 grouprecall 开关和条件反馈",
+        "en": "M05-07 Test the grouprecall toggle and requirement messages",
+        "ja": "M05-07 grouprecallの切り替えと条件に応じたメッセージを確認"
+      },
+      "promptSha256": "3594c8df5dfc096e1106263e35697122af83d737c2e6072195602b9d1194dac2",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-07/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-08": {
+      "title": {
+        "zh": "M05-08 验证同图受击血条同步",
+        "en": "M05-08 Verify HP bars sync when party members take damage on the same map",
+        "ja": "M05-08 同一マップでの被ダメージ時にHPバーが同期することを確認"
+      },
+      "promptSha256": "06c5395967b001b0b0f47be3e28f30a97a9323940d79504ad3bd461a524985b9",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-08/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-09": {
+      "title": {
+        "zh": "M05-09 验证道士治疗和辅助 Buff",
+        "en": "M05-09 Test Taoist healing and support buffs",
+        "ja": "M05-09 道士の回復と支援バフを確認"
+      },
+      "promptSha256": "a792c2edeed98897f3606627f88bb61501f6cf6eb60fbb5730bcaaf6abaeefed",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-09/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-10": {
+      "title": {
+        "zh": "M05-10 验证组队经验共享和掉落规则",
+        "en": "M05-10 Check party XP sharing and loot rules",
+        "ja": "M05-10 パーティーの経験値分配とドロップのルールを確認"
+      },
+      "promptSha256": "a4fa1a6ff4492f32a80daf6b6c335fee33620f1ae2f23bf290b8d546142e3aa9",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-10/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-11": {
+      "title": {
+        "zh": "M05-11 验证 LFG 发布和列表浏览",
+        "en": "M05-11 Test posting and browsing LFG listings",
+        "ja": "M05-11 LFGでのパーティー募集の掲載と一覧表示を確認"
+      },
+      "promptSha256": "23a57f929b7db8c042ddbbc374e3d90b1765a60576699e72676132dca0c0aed0",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-11/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-12": {
+      "title": {
+        "zh": "M05-12 验证 LFG 申请批准三人入队",
+        "en": "M05-12 Verify approving an LFG application forms a party of three",
+        "ja": "M05-12 LFGの参加申請を承認して3人パーティーになることを確認"
+      },
+      "promptSha256": "7f653d11c4917d642f2c1d55ffb913e98c2e2f7ab8d4cd6e717f08b350594d24",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-12/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-13": {
+      "title": {
+        "zh": "M05-13 验证踢人和队伍列表清理",
+        "en": "M05-13 Verify kicking a member removes them from the party list",
+        "ja": "M05-13 追放したメンバーがパーティー一覧から消えることを確認"
+      },
+      "promptSha256": "581da9017fce1041106dfc87c8911b25583f7ff68f6076a448af2ceabdcaf015",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-13/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-14": {
+      "title": {
+        "zh": "M05-14 验证队长转移/主动退队后经验解除",
+        "en": "M05-14 Test leadership transfer and verify XP sharing ends on leaving the party",
+        "ja": "M05-14 リーダー交代と自主脱退後の経験値分配の停止を確認"
+      },
+      "promptSha256": "e35b99d81f1403566332e9345b838c8fa1864c6f1bf4f7d4b1bf248792c59a12",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-14/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m05-15": {
+      "title": {
+        "zh": "M05-15 归档 M05 报告",
+        "en": "M05-15 Archive the M05 report",
+        "ja": "M05-15 M05レポートを保管"
+      },
+      "promptSha256": "cedcecda2d5b8e7cc0e5e5016f707efb6578edf3cede77598ed84443bb45a34e",
+      "report": "reports/zircon/m05/2026-12-21-zircon-m05-15/README.md",
+      "card": "M05"
+    },
+    "zircon-accept-m06-01": {
+      "title": {
+        "zh": "M06-01 核对交易资产快照与隔离环境",
+        "en": "M06-01 Check pre-trade asset snapshots and test isolation",
+        "ja": "M06-01 取引前の所持品・所持金の記録とテスト環境の隔離を確認"
+      },
+      "promptSha256": "d019fccdd1a7a9f2162a595024ebecbc1e19e0a939d6ea95ffd1cf8fb0d7293e",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-01/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-02": {
+      "title": {
+        "zh": "M06-02 验证关闭交易开关拒绝",
+        "en": "M06-02 Verify trades are rejected when trading is disabled",
+        "ja": "M06-02 取引を無効にすると取引が拒否されることを確認"
+      },
+      "promptSha256": "b22e26433f39d2bc489e909bfe273dae352659977f9ab6618f1a3462eabc7cea",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-02/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-03": {
+      "title": {
+        "zh": "M06-03 验证距离过远拒绝",
+        "en": "M06-03 Verify trades are rejected beyond trading range",
+        "ja": "M06-03 取引可能距離を超えると取引が拒否されることを確認"
+      },
+      "promptSha256": "47a9993e699da5dee2e73e9bd29114fae768d9f622a7afce5186457e8e25567f",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-03/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-04": {
+      "title": {
+        "zh": "M06-04 验证交易拒绝和取消物品退回",
+        "en": "M06-04 Test declining a trade and returning items on cancellation",
+        "ja": "M06-04 取引の拒否とキャンセル時のアイテム返却を確認"
+      },
+      "promptSha256": "63ca056a2b007d76f6eadd0d1a12954653756dd74186535e5c77710e1f6d38fb",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-04/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-05": {
+      "title": {
+        "zh": "M06-05 验证双端物品金币互见",
+        "en": "M06-05 Verify both players can see each other's items and gold",
+        "ja": "M06-05 双方の提示アイテムとゴールドが互いに見えることを確認"
+      },
+      "promptSha256": "94ca72f7775452225ed629d35f8c0606cea5e67c41e51b11b84068dd0dd60fbd",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-05/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-06": {
+      "title": {
+        "zh": "M06-06 验证锁定后对方改金币自动解锁",
+        "en": "M06-06 Verify the trade unlocks automatically when the other player changes the gold amount",
+        "ja": "M06-06 相手がゴールド額を変更すると取引ロックが自動解除されることを確認"
+      },
+      "promptSha256": "741a50df88047d43894aee154970d96ea13a63689d8fc02ce47b8a8f2d70c514",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-06/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-07": {
+      "title": {
+        "zh": "M06-07 验证锁定后对方改物品自动解锁",
+        "en": "M06-07 Verify the trade unlocks automatically when the other player changes items",
+        "ja": "M06-07 相手が提示アイテムを変更すると取引ロックが自動解除されることを確認"
+      },
+      "promptSha256": "7249b8c2503090af06a06d996fabff37fd2baa4c55118ebe6f772e41b3df1f7f",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-07/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-08": {
+      "title": {
+        "zh": "M06-08 验证完整双向物品金币交易",
+        "en": "M06-08 Complete a two-way trade of items and gold",
+        "ja": "M06-08 双方がアイテムとゴールドを出す取引の成立を確認"
+      },
+      "promptSha256": "aca6dc61eefcd023fd1c8658d3de1cdc2e4c8320340b1d22e392dce0a9a7e7b9",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-08/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-09": {
+      "title": {
+        "zh": "M06-09 验证交易后金币总和守恒",
+        "en": "M06-09 Verify total gold is unchanged after trading",
+        "ja": "M06-09 取引前後でゴールド総額が変わらないことを確認"
+      },
+      "promptSha256": "61fce92d78ddc5a4287b1d43fbf17e33fe272876421f079ca620883b9a1c8921",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-09/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-10": {
+      "title": {
+        "zh": "M06-10 验证双方小退重登资产持久化",
+        "en": "M06-10 Verify both players retain items and gold after returning to character select and logging back in",
+        "ja": "M06-10 双方がキャラクター選択に戻って再ログインしても所持品と所持金が保持されることを確認"
+      },
+      "promptSha256": "93dfdae6aa8de87ff1253dd0a4930b208b4d0cfa77bda33057919c7dd8d34452",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-10/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-11": {
+      "title": {
+        "zh": "M06-11 验证满包交易拒绝且原物退回",
+        "en": "M06-11 Verify a full inventory blocks the trade and returns the original items",
+        "ja": "M06-11 バッグ満杯時に取引が拒否され、元のアイテムが返却されることを確認"
+      },
+      "promptSha256": "51d4277d6381a2535502c92b20176108a230a85374b78ea1bc329b304047e193",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-11/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-12": {
+      "title": {
+        "zh": "M06-12 验证金币不足拦截",
+        "en": "M06-12 Verify insufficient gold blocks the trade",
+        "ja": "M06-12 ゴールド不足で取引できないことを確認"
+      },
+      "promptSha256": "58724b2d503207cc5e88f4d4bc242128cfab9e6788c28b784781fd59a8c271e2",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-12/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-13": {
+      "title": {
+        "zh": "M06-13 验证锁定/绑定物品不可交易",
+        "en": "M06-13 Verify locked or bound items cannot be traded",
+        "ja": "M06-13 ロック済み・帰属済みアイテムが取引できないことを確認"
+      },
+      "promptSha256": "f8d285bc4a1355b2b670a54fb7e3bdcb158bccf5f4d2998e61d54ce81aafdb87",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-13/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-14": {
+      "title": {
+        "zh": "M06-14 验证移动或断线安全终止交易",
+        "en": "M06-14 Verify movement or disconnection safely cancels the trade",
+        "ja": "M06-14 移動や切断で取引が安全に中止されることを確認"
+      },
+      "promptSha256": "fdae0dd11d2cf509cfc42edc621ec4aa6c0522ef327f5a9230f8b0c9c9abc772",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-14/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m06-15": {
+      "title": {
+        "zh": "M06-15 归档 M06 守恒报告",
+        "en": "M06-15 Archive the M06 asset reconciliation report",
+        "ja": "M06-15 M06の取引前後の資産照合レポートを保管"
+      },
+      "promptSha256": "0d65c96e6482a92b9a30abb4aedc20704cb5b3724cf4b1235e09556cfa358b67",
+      "report": "reports/zircon/m06/2026-12-21-zircon-m06-15/README.md",
+      "card": "M06"
+    },
+    "zircon-accept-m07-01": {
+      "title": {
+        "zh": "M07-01 核对攻击模式和三角色关系",
+        "en": "M07-01 Check attack modes and relationships among the three characters",
+        "ja": "M07-01 攻撃モードと3キャラクター間の関係を確認"
+      },
+      "promptSha256": "3acfc18d6efc3debc7929922cfd7735df01af63a5676bcfcc0af83bde6c8de23",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-01/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-02": {
+      "title": {
+        "zh": "M07-02 验证安全区 All 模式无法伤害和不涨 PK",
+        "en": "M07-02 Verify All mode causes no damage or PK point gain in safe zones",
+        "ja": "M07-02 安全地帯ではAllモードでもダメージを与えられずPK値も増えないことを確認"
+      },
+      "promptSha256": "4ed7bd6717fb5e4b7463b6d2858ff589c02cc1e61c2c5aacbd88c0467aa40d18",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-02/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-03": {
+      "title": {
+        "zh": "M07-03 验证 Peace 模式野外玩家拦截",
+        "en": "M07-03 Verify Peace mode blocks attacks on players in the field",
+        "ja": "M07-03 Peaceモードではフィールドで他プレイヤーを攻撃できないことを確認"
+      },
+      "promptSha256": "710c134f0637cf85bdcffef6c227daf65afa7a5d1a32972df9826f634164ce14",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-03/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-04": {
+      "title": {
+        "zh": "M07-04 验证 Group 模式队友免伤/非队友可伤",
+        "en": "M07-04 Verify Group mode protects party members but allows damage to others",
+        "ja": "M07-04 Groupモードでは仲間にダメージを与えず、パーティー外の相手には与えられることを確認"
+      },
+      "promptSha256": "8fc71d2445be8b8d548ea670166c2fccd6cef28e3f2b04a0a1d235dea2769a60",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-04/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-05": {
+      "title": {
+        "zh": "M07-05 验证 Guild 模式基础行为",
+        "en": "M07-05 Test basic Guild mode behavior",
+        "ja": "M07-05 Guildモードの基本動作を確認"
+      },
+      "promptSha256": "85482786c7713f753b54f4b706a6bf517b0d1ad0e6e89b27f843bd6f6085a31b",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-05/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-06": {
+      "title": {
+        "zh": "M07-06 验证 WarRedBrown 白名拦截与灰红名可攻击",
+        "en": "M07-06 Verify WarRedBrown blocks attacks on white names but allows attacks on gray and red names",
+        "ja": "M07-06 WarRedBrownでは白ネームを攻撃できず、灰色・赤ネームは攻撃できることを確認"
+      },
+      "promptSha256": "f79a59ca287c65c7b75379c1a96f070afcefd3e487b00cf021254e04f9a6c818",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-06/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-07": {
+      "title": {
+        "zh": "M07-07 验证 All 模式可攻击队友",
+        "en": "M07-07 Verify All mode allows attacks on party members",
+        "ja": "M07-07 Allモードでパーティーメンバーを攻撃できることを確認"
+      },
+      "promptSha256": "5d319e6ca6497fd4f9843cac77635a5c06b9e866a537f2c2bb0f001a90decb64",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-07/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-08": {
+      "title": {
+        "zh": "M07-08 验证先手灰名颜色同步",
+        "en": "M07-08 Verify the first attacker's name turns gray across clients",
+        "ja": "M07-08 先に攻撃した側の名前が各クライアントで灰色になることを確認"
+      },
+      "promptSha256": "eb56ec1d1e9e063dd0abd625216aa6296d54f9f9f8b4ba4f0f9e4139b49e4d84",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-08/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-09": {
+      "title": {
+        "zh": "M07-09 验证正当防卫不涨 PK",
+        "en": "M07-09 Verify self-defense does not raise PK points",
+        "ja": "M07-09 正当防衛でPK値が増えないことを確認"
+      },
+      "promptSha256": "b254160e4487fd6cc5bbdd414a60168f7c69b7e779682097a38f9ed20d2c1ecd",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-09/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-10": {
+      "title": {
+        "zh": "M07-10 验证击杀累积红名和重登持久化",
+        "en": "M07-10 Verify repeated kills turn the player's name red and it stays red after relogging",
+        "ja": "M07-10 撃破の累積で赤ネームになり、再ログイン後も維持されることを確認"
+      },
+      "promptSha256": "fa89827dd2cbff49d0d7148d04f00e94d51b300a989234d48af0b65d8619c91f",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-10/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-11": {
+      "title": {
+        "zh": "M07-11 验证红名进入城镇触发守卫",
+        "en": "M07-11 Verify guards react when a red-named player enters town",
+        "ja": "M07-11 赤ネームのプレイヤーが町に入ると衛兵が反応することを確認"
+      },
+      "promptSha256": "7de143cafcb62bf285e925f244245d8f4c487d2ab530cfbba934c4108a334c21",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-11/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-12": {
+      "title": {
+        "zh": "M07-12 验证红名死亡掉落和复活落点",
+        "en": "M07-12 Check death drops and respawn location for red-named players",
+        "ja": "M07-12 赤ネームの死亡時ドロップと復活地点を確認"
+      },
+      "promptSha256": "7014634bf9b6b3076a0ba4595ebb639699af1b337f7b33922142e317ed278e06",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-12/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-13": {
+      "title": {
+        "zh": "M07-13 验证 PK 值自然衰减与 GM 收尾",
+        "en": "M07-13 Verify natural PK point decay and perform GM cleanup",
+        "ja": "M07-13 PK値の自然減少を確認し、GM操作で後処理"
+      },
+      "promptSha256": "6d930e37eb2587de09b22eedee26dc0c780bf1c0ebb35a743b7071a597cfcf52",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-13/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m07-14": {
+      "title": {
+        "zh": "M07-14 归档 M07 攻击矩阵",
+        "en": "M07-14 Archive the M07 attack mode matrix",
+        "ja": "M07-14 M07の攻撃モード別判定表を保管"
+      },
+      "promptSha256": "f46845591a60face136ccde117668bb6c38843ebbcafc52aa732f43d817cd5a5",
+      "report": "reports/zircon/m07/2026-12-21-zircon-m07-14/README.md",
+      "card": "M07"
+    },
+    "zircon-accept-m08-01": {
+      "title": {
+        "zh": "M08-01 核对寄售、税率和商城存量数据",
+        "en": "M08-01 Check existing consignment listings, tax rate, and shop data",
+        "ja": "M08-01 既存の委託販売データ、税率、ショップデータを確認"
+      },
+      "promptSha256": "03ebad14145db15baa1b2e38e091cfb67198eae126cb9cfbceb5715f49d45efb",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-01/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-02": {
+      "title": {
+        "zh": "M08-02 验证寄售上架两类物品",
+        "en": "M08-02 List two types of items for consignment",
+        "ja": "M08-02 2種類のアイテムを委託出品できることを確認"
+      },
+      "promptSha256": "d4dc140e9f4f4e27d0d14c3f0f83d65f505202ffbd95f862d44b0ac4efaa7332",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-02/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-03": {
+      "title": {
+        "zh": "M08-03 验证搜索分类排序和翻页",
+        "en": "M08-03 Test search, category filters, sorting, and pagination",
+        "ja": "M08-03 検索、カテゴリ絞り込み、並べ替え、ページ切り替えを確認"
+      },
+      "promptSha256": "aca8792b7c12725c831cecc0770e84dcb4aaa98cfc23dbc0c066ababc12a6944",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-03/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-04": {
+      "title": {
+        "zh": "M08-04 验证主动撤单物品回收",
+        "en": "M08-04 Verify withdrawing a listing returns the item",
+        "ja": "M08-04 出品を取り下げるとアイテムが戻ることを確認"
+      },
+      "promptSha256": "e04f1374913c340601e1eb571bcc3d3b249df41e2338c1ce2bdb1c7819be754b",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-04/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-05": {
+      "title": {
+        "zh": "M08-05 验证挂单重登持久化",
+        "en": "M08-05 Verify active listings persist after relogging",
+        "ja": "M08-05 再ログイン後も出品が継続することを確認"
+      },
+      "promptSha256": "c38161714f97978101d199cc5977dfa53b131a6bc361a9ee3168ab948573aa17",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-05/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-06": {
+      "title": {
+        "zh": "M08-06 验证金币不足购买拒绝",
+        "en": "M08-06 Verify purchases are rejected when gold is insufficient",
+        "ja": "M08-06 ゴールド不足で購入できないことを確認"
+      },
+      "promptSha256": "b9cced84ea95e0c4b760e2a5d70d89c8bff96b22254df8ebd96a026d436392ba",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-06/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-07": {
+      "title": {
+        "zh": "M08-07 验证购买物品和 7% 税费精确核算",
+        "en": "M08-07 Verify item purchase and exact 7% tax calculation",
+        "ja": "M08-07 アイテム購入と税率7%での正確な税額計算を確認"
+      },
+      "promptSha256": "431a4c3f2e6c55fcb0a48ba784b8b2697e3cac4c6f38b528c8145881896ed913",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-07/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-08": {
+      "title": {
+        "zh": "M08-08 验证收款回流与成交历史",
+        "en": "M08-08 Verify sale proceeds are credited and sales appear in transaction history",
+        "ja": "M08-08 売上金の受け取りと取引履歴への反映を確認"
+      },
+      "promptSha256": "9aa109503b54c844a7cc35e58028581ee9a9ea183ccf03a07221b1a9fa38256f",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-08/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-09": {
+      "title": {
+        "zh": "M08-09 验证买卖双方重登持久化",
+        "en": "M08-09 Verify trade results persist for buyer and seller after relogging",
+        "ja": "M08-09 売買双方で再ログイン後も取引結果が保持されることを確認"
+      },
+      "promptSha256": "0bf78e8f663bc7f7deaf1b85679159931a7354ca486abc2941aa7eba6f1706c4",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-09/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-10": {
+      "title": {
+        "zh": "M08-10 验证绑定/锁定物品不可上架",
+        "en": "M08-10 Verify bound or locked items cannot be listed",
+        "ja": "M08-10 帰属済み・ロック済みアイテムを出品できないことを確認"
+      },
+      "promptSha256": "40f561d0a4af335b7c7bc774a76178815cafcce203d5257c024365a5fbd10756",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-10/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-11": {
+      "title": {
+        "zh": "M08-11 验证零负价格、自买和重复购买拦截",
+        "en": "M08-11 Verify zero or negative prices, self-purchases, and duplicate purchases are blocked",
+        "ja": "M08-11 ゼロ・マイナス価格の設定、自己購入、重複購入が禁止されることを確認"
+      },
+      "promptSha256": "dccc6e5737522158baf3ec1d963b1675d0ccf2fb2f17095b7facd07f088e7268",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-11/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-12": {
+      "title": {
+        "zh": "M08-12 验证商城浏览收藏持久化",
+        "en": "M08-12 Test shop browsing and verify favorites are saved",
+        "ja": "M08-12 ショップの閲覧とお気に入りの保存を確認"
+      },
+      "promptSha256": "6c1cf622d71ca0cbfb80cfec2c2a2ccc8977dca1907fd4a1ae04d05b6b153f5f",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-12/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-13": {
+      "title": {
+        "zh": "M08-13 验证 GameGold 不足拒绝",
+        "en": "M08-13 Verify insufficient GameGold blocks purchases",
+        "ja": "M08-13 GameGold不足で購入できないことを確認"
+      },
+      "promptSha256": "42243eaf42f72b5b763c1088c9843021dcc32bf1293359ef540257b42e5d295f",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-13/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-14": {
+      "title": {
+        "zh": "M08-14 验证商城购买与赠礼",
+        "en": "M08-14 Test shop purchases and gifting",
+        "ja": "M08-14 ショップでの購入とプレゼント送付を確認"
+      },
+      "promptSha256": "71b83f5ff01b99f26fbf7bf59fd0fedf47ba08426b9eedef8bcb63a734121441",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-14/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m08-15": {
+      "title": {
+        "zh": "M08-15 归档 M08 交易对账",
+        "en": "M08-15 Archive the M08 transaction reconciliation",
+        "ja": "M08-15 M08の取引照合結果を保管"
+      },
+      "promptSha256": "cad6e1b98afdf490b1aa0131f80f2be58d102427fd8af30aa1e1bc2b6368055f",
+      "report": "reports/zircon/m08/2026-12-21-zircon-m08-15/README.md",
+      "card": "M08"
+    },
+    "zircon-accept-m09-01": {
+      "title": {
+        "zh": "M09-01 核对行会 NPC、城堡和搭台条件",
+        "en": "M09-01 Check guild NPCs, castles, and test prerequisites",
+        "ja": "M09-01 ギルドNPC、城、テストの準備条件を確認"
+      },
+      "promptSha256": "3b647ffe33e59e4c19665ca0b9ad93886e30dd3bb0c78bcc747b3eb6ec675f09",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-01/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-02": {
+      "title": {
+        "zh": "M09-02 验证资金不足建会拒绝",
+        "en": "M09-02 Verify insufficient funds block guild creation",
+        "ja": "M09-02 資金不足でギルドを設立できないことを確認"
+      },
+      "promptSha256": "4128dce4c9f6a713d341f28a119fd19e15d7221ae67a89e8a9695be45e999fc4",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-02/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-03": {
+      "title": {
+        "zh": "M09-03 验证建会费用和会长身份",
+        "en": "M09-03 Verify the guild creation fee and guild leader status",
+        "ja": "M09-03 ギルド設立費用とギルドマスターの地位を確認"
+      },
+      "promptSha256": "396d879430bcdf6b4a3cd0f9f0be97ad22fd7101135d416ce316971b2b8da265",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-03/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-04": {
+      "title": {
+        "zh": "M09-04 验证重名建会拒绝并创建第二行会",
+        "en": "M09-04 Verify duplicate guild names are rejected and create a second guild",
+        "ja": "M09-04 同名での設立が拒否されることを確認し、2つ目のギルドを設立"
+      },
+      "promptSha256": "4e2f278cec505d36d1859c2a72d3f9318e2c2ecd79e7c983a59ddf15ca9dc82e",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-04/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-05": {
+      "title": {
+        "zh": "M09-05 验证关闭入会邀请拒绝",
+        "en": "M09-05 Verify guild invites are rejected when disabled",
+        "ja": "M09-05 ギルド招待を無効にすると招待が拒否されることを確認"
+      },
+      "promptSha256": "00aba493a37f863bbda8e5512dbb8c45c2244ff5177ebfd18eb781f7463b844d",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-05/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-06": {
+      "title": {
+        "zh": "M09-06 验证邀请入会、公告和行会聊天",
+        "en": "M09-06 Test joining by invitation, guild notices, and guild chat",
+        "ja": "M09-06 招待による加入、ギルド告知、ギルドチャットを確認"
+      },
+      "promptSha256": "c2d5e993ee388ee95a473b6a51b9eb30a6945890ab21184a64b0576452e8d2ba",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-06/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-07": {
+      "title": {
+        "zh": "M09-07 验证普通职衔权限拒绝",
+        "en": "M09-07 Verify restricted actions are denied to regular ranks",
+        "ja": "M09-07 一般ランクでは権限外の操作が拒否されることを確認"
+      },
+      "promptSha256": "ab91d2d32988924280dd03a7868676619a847fc9047c634dae91637b11685b88",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-07/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-08": {
+      "title": {
+        "zh": "M09-08 验证授予权限后操作成功",
+        "en": "M09-08 Verify actions succeed once permissions are granted",
+        "ja": "M09-08 権限付与後に操作が成功することを確認"
+      },
+      "promptSha256": "ee676251c75b06d20b0c3690135d259cdf014f6097427bbf1bb85cb89f6f1457",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-08/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-09": {
+      "title": {
+        "zh": "M09-09 验证行会捐款和资金面板",
+        "en": "M09-09 Test guild donations and the guild funds panel",
+        "ja": "M09-09 ギルドへの寄付と資金パネルを確認"
+      },
+      "promptSha256": "00003585791e141a846a2fcfa1e79b3edea42ca21c1bd1c3e0e962fb712181af",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-09/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-10": {
+      "title": {
+        "zh": "M09-10 验证行会仓库存取和双端同步",
+        "en": "M09-10 Test guild storage deposits, withdrawals, and sync between clients",
+        "ja": "M09-10 ギルド倉庫への出し入れと両クライアント間の同期を確認"
+      },
+      "promptSha256": "342da0e9edd1e5ba9cc71c108606ae48a33ce8ed16f010128db67efe7abfc5de",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-10/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-11": {
+      "title": {
+        "zh": "M09-11 验证仓库与成员重登持久化",
+        "en": "M09-11 Verify guild storage contents and membership persist after relogging",
+        "ja": "M09-11 再ログイン後もギルド倉庫の中身とメンバー情報が保持されることを確認"
+      },
+      "promptSha256": "6e8f4264f263a9d9f0e6e25ec3e2ce817d87229443691f282e2cdd07c0a01b42",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-11/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-12": {
+      "title": {
+        "zh": "M09-12 验证同行会免伤和异会可攻击",
+        "en": "M09-12 Verify guildmates are protected and players from other guilds can be attacked",
+        "ja": "M09-12 同じギルドの仲間にはダメージを与えず、他ギルドのメンバーは攻撃できることを確認"
+      },
+      "promptSha256": "db3e8dba8c9d2512eabc6aad639dd258c9387513bfac15e6ccebf29feb9bb692",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-12/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-13": {
+      "title": {
+        "zh": "M09-13 验证宣战广播和敌对标识",
+        "en": "M09-13 Check war declaration broadcasts and enemy markers",
+        "ja": "M09-13 宣戦布告の全体告知と敵対マークを確認"
+      },
+      "promptSha256": "678daf88f4d31f370cabbae6625a0c9bb92d0a37b3f04cd795133d513a7fd203",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-13/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-14": {
+      "title": {
+        "zh": "M09-14 验证行会战击杀不涨 PK",
+        "en": "M09-14 Verify guild war kills do not raise PK points",
+        "ja": "M09-14 ギルド戦で敵を倒してもPK値が増えないことを確認"
+      },
+      "promptSha256": "9ab7882525f0d3f5753ce3f6455bc20a39340613d01a4547eb12c84f3d2bdf52",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-14/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-15": {
+      "title": {
+        "zh": "M09-15 验证攻城申请和开始广播",
+        "en": "M09-15 Test siege registration and the siege start announcement",
+        "ja": "M09-15 攻城戦の参加申請と開始告知を確認"
+      },
+      "promptSha256": "05a70e9f6e2664ec9bbad4aed316888cd84bf617a2c53f4fdd2d3041f009e192",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-15/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-16": {
+      "title": {
+        "zh": "M09-16 验证城门守卫显示与会长管理",
+        "en": "M09-16 Check gate guard visibility and guild leader controls",
+        "ja": "M09-16 城門の衛兵の表示とギルドマスターによる管理機能を確認"
+      },
+      "promptSha256": "f994ed4edc6c2dadeeb839dd3c5da05f5ec89cce3ae1de2f980bf461ddde66f3",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-16/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-17": {
+      "title": {
+        "zh": "M09-17 验证攻城结束稳定性和退会",
+        "en": "M09-17 Check stability at siege end and test leaving the guild",
+        "ja": "M09-17 攻城戦終了時の安定性とギルド脱退を確認"
+      },
+      "promptSha256": "17767c3fcb68c29b1b17456fdf92bc439ada55cd73d1325a947972252bae3c94",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-17/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m09-18": {
+      "title": {
+        "zh": "M09-18 归档 M09 报告",
+        "en": "M09-18 Archive the M09 report",
+        "ja": "M09-18 M09レポートを保管"
+      },
+      "promptSha256": "321f854395205cb1573da2bc94f82191fa92e6589df98635eb5b709296aa7763",
+      "report": "reports/zircon/m09/2026-12-21-zircon-m09-18/README.md",
+      "card": "M09"
+    },
+    "zircon-accept-m10-01": {
+      "title": {
+        "zh": "M10-01 核对婚姻 NPC、婚戒和角色条件",
+        "en": "M10-01 Check the marriage NPC, wedding rings, and character requirements",
+        "ja": "M10-01 結婚NPC、結婚指輪、キャラクターの結婚条件を確認"
+      },
+      "promptSha256": "3b066a7a1fbbb1b8c75e24cad4874f2e9c286cf18e1e830d6899030e59f22ba1",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-01/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-02": {
+      "title": {
+        "zh": "M10-02 验证求婚拒绝与接受结婚",
+        "en": "M10-02 Test declining a proposal and getting married by accepting one",
+        "ja": "M10-02 プロポーズの拒否と承諾による結婚を確認"
+      },
+      "promptSha256": "8559828893d88e0b77481fd502e61ce913802b5047f4dddcf0dcd4220f67164f",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-02/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-03": {
+      "title": {
+        "zh": "M10-03 验证婚戒制作佩戴和绑定物不可交易/存仓",
+        "en": "M10-03 Test crafting and equipping wedding rings and verify bound items cannot be traded or stored",
+        "ja": "M10-03 結婚指輪の製作・装備と帰属済みアイテムの取引・倉庫保管の禁止を確認"
+      },
+      "promptSha256": "2336035bd7a4f2aae1c4abb4c490815fd65d210d9566bbb98e7c7c22db5f94f2",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-03/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-04": {
+      "title": {
+        "zh": "M10-04 验证夫妻上下线通知",
+        "en": "M10-04 Check spouse login and logout notifications",
+        "ja": "M10-04 配偶者のログイン・ログアウト通知を確認"
+      },
+      "promptSha256": "fd7e01a99d0987852488b4bd7b4f23350e289d39576990c220d9af5ee2d2b12f",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-04/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-05": {
+      "title": {
+        "zh": "M10-05 验证夫妻传送与禁传提示",
+        "en": "M10-05 Test spouse teleportation and teleport restriction messages",
+        "ja": "M10-05 夫婦間のテレポートと転移禁止時のメッセージを確認"
+      },
+      "promptSha256": "03f46368b4119a3e5a121a8402bc5067795f09dd820a6b25291f21c9d2478dba",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-05/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-06": {
+      "title": {
+        "zh": "M10-06 验证角色外观/称号编辑同步",
+        "en": "M10-06 Verify character appearance and title edits sync across clients",
+        "ja": "M10-06 キャラクターの外見・称号の変更が同期されることを確認"
+      },
+      "promptSha256": "c1983b7dc71def2b813c4e733cd92d615eb3078dec4b56f28fe7fb05bab5d672",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-06/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-07": {
+      "title": {
+        "zh": "M10-07 验证外观重登持久化或已知限制",
+        "en": "M10-07 Check whether appearance persists after relogging or a known limitation applies",
+        "ja": "M10-07 再ログイン後の外見の保持または既知の制限を確認"
+      },
+      "promptSha256": "e0dab69e2751b46c107cb5c1f52ed460574ececa213305bd44f24382def05d94",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-07/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-08": {
+      "title": {
+        "zh": "M10-08 验证排行榜职业页签筛选和搜索",
+        "en": "M10-08 Test class tab filters and leaderboard search",
+        "ja": "M10-08 ランキングの職業タブによる絞り込みと検索を確認"
+      },
+      "promptSha256": "e661b66e233f931b47c18f8b4d292db8f4d440a77a2d0cd68b3ee414bde26573",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-08/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-09": {
+      "title": {
+        "zh": "M10-09 验证 Inspect 装备与换装刷新",
+        "en": "M10-09 Verify Inspect shows equipment and refreshes after gear changes",
+        "ja": "M10-09 Inspectでの装備表示と装備変更後の更新を確認"
+      },
+      "promptSha256": "dcdff7832de3e708cee74acbcd1f1f23e763b4e27dc78180fa4c67ca16175e6c",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-09/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-10": {
+      "title": {
+        "zh": "M10-10 验证观战许可关闭时拒绝",
+        "en": "M10-10 Verify spectating is blocked when permission is disabled",
+        "ja": "M10-10 観戦許可をオフにすると観戦が拒否されることを確認"
+      },
+      "promptSha256": "3b15225caf5c38eab0d57a23c911f7f7b91dbc6161610c42ef9c514f6c6b3cbd",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-10/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-11": {
+      "title": {
+        "zh": "M10-11 验证观战进入、位移、战斗和聊天同步",
+        "en": "M10-11 Test entering spectator mode and syncing movement, combat, and chat",
+        "ja": "M10-11 観戦開始と移動・戦闘・チャットの同期を確認"
+      },
+      "promptSha256": "3cf67e5167929daee84ef324f62db4611edddc7aea454713d60e23b37aa5170a",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-11/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-12": {
+      "title": {
+        "zh": "M10-12 验证退出观战后控制权恢复",
+        "en": "M10-12 Verify control returns after leaving spectator mode",
+        "ja": "M10-12 観戦終了後に自キャラクターを再び操作できることを確認"
+      },
+      "promptSha256": "243f73d45994c1cf56a02a5fe6a7fda21aacce74b31747cdbfee7da9ce13debc",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-12/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-13": {
+      "title": {
+        "zh": "M10-13 核查师徒入口与已知限制",
+        "en": "M10-13 Check access to the mentor system and known limitations",
+        "ja": "M10-13 師弟システムの利用方法と既知の制限を確認"
+      },
+      "promptSha256": "075d9369995565df267386ccd42e9f339116f4ebea73d55671ee4b730f4b47c0",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-13/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m10-14": {
+      "title": {
+        "zh": "M10-14 归档 M10 报告",
+        "en": "M10-14 Archive the M10 report",
+        "ja": "M10-14 M10レポートを保管"
+      },
+      "promptSha256": "a9240ac64fe260da449726fa58114533bbc9fe1585cda52440fe9f96d16ca1d0",
+      "report": "reports/zircon/m10/2026-12-21-zircon-m10-14/README.md",
+      "card": "M10"
+    },
+    "zircon-accept-m11-01": {
+      "title": {
+        "zh": "M11-01 核对 24 个任务、奖励和 NPC 数据",
+        "en": "M11-01 Check data for all 24 quests, their rewards and NPCs",
+        "ja": "M11-01 全24件のクエストと報酬・NPCのデータを確認"
+      },
+      "promptSha256": "513ce0b58f079ccd504960bf8c4a9dabea7e926154c198678a314a15e5bda7ec",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-01/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-02": {
+      "title": {
+        "zh": "M11-02 验证任务 NPC 接取和 J/L 追踪",
+        "en": "M11-02 Verify quest acceptance from NPCs and tracking with J/L",
+        "ja": "M11-02 NPCからのクエスト受注とJ/Lキーでの追跡を検証"
+      },
+      "promptSha256": "ce795498661de03d27e54b234cda2a3a7114a74877c08b3655f8f0f8cccfc3c8",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-02/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-03": {
+      "title": {
+        "zh": "M11-03 验证击杀/收集进度推进和重登保留",
+        "en": "M11-03 Verify kill and collection progress updates and persists after relogging",
+        "ja": "M11-03 討伐・収集の進捗更新と再ログイン後の保持を検証"
+      },
+      "promptSha256": "d302a218a6158bb88f466c1516723fd128af15aa1d299d1dbcd50b927b63e174",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-03/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-04": {
+      "title": {
+        "zh": "M11-04 验证任务提交多选奖励",
+        "en": "M11-04 Verify reward selection at quest turn-in",
+        "ja": "M11-04 クエスト報告時の選択式報酬を検証"
+      },
+      "promptSha256": "f0d5bd43f4bbba3bcc5bcd7a1934eacb45ae96428932e9273a10ce0b68d4222b",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-04/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-05": {
+      "title": {
+        "zh": "M11-05 验证放弃与重接",
+        "en": "M11-05 Verify quest abandonment and reacceptance",
+        "ja": "M11-05 クエストの放棄と再受注を検証"
+      },
+      "promptSha256": "310e49b59f1a3578029159bbddfa0edabd012a172c4f4db526330635eab25215",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-05/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-06": {
+      "title": {
+        "zh": "M11-06 验证里程碑进度和领取奖励",
+        "en": "M11-06 Verify milestone progress and reward claims",
+        "ja": "M11-06 マイルストーンの進捗と報酬の受け取りを検証"
+      },
+      "promptSha256": "abc3082a7802326a08734038fbb2654616f1e34cb1e31909eaabab04f0f5b111",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-06/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-07": {
+      "title": {
+        "zh": "M11-07 验证重复领取拒绝或无数据已知限制",
+        "en": "M11-07 Verify duplicate claims are rejected or confirm the known lack of data",
+        "ja": "M11-07 報酬の重複受け取りが拒否されること、またはデータ未登録の既知の制約を確認"
+      },
+      "promptSha256": "032f4e0fcb2b14aa5c1b9276e4de9359a898a5639e7003b118ffb29015517f81",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-07/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-08": {
+      "title": {
+        "zh": "M11-08 验证精炼/铸造/镶嵌窗口和关闭按钮",
+        "en": "M11-08 Verify refining, forging and socketing windows and their close buttons",
+        "ja": "M11-08 精錬・鋳造・宝石装着ウィンドウと各閉じるボタンを検証"
+      },
+      "promptSha256": "3ea78986066a82baf06f9ad63284fb09419f6beb17485c4f5f19048bec5ebd32",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-08/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-09": {
+      "title": {
+        "zh": "M11-09 验证材料不足拒绝且装备不消失",
+        "en": "M11-09 Verify insufficient materials block the action without losing gear",
+        "ja": "M11-09 素材不足で操作が拒否され、装備が消失しないことを検証"
+      },
+      "promptSha256": "cd44b72f8b7cbe39c10621a60bccae03b74ace72df2c0763cea4d986c06d679c",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-09/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-10": {
+      "title": {
+        "zh": "M11-10 验证材料齐全操作和属性持久化",
+        "en": "M11-10 Verify the action succeeds with all materials and stat changes persist",
+        "ja": "M11-10 素材が揃うと操作が成功し、変更後の能力値が保持されることを検証"
+      },
+      "promptSha256": "56008ba619ea39634f0eb7c9520e89379e44629147454877549e97fa0ddb563e",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-10/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-11": {
+      "title": {
+        "zh": "M11-11 验证运势查询窗口和消耗",
+        "en": "M11-11 Verify the fortune reading window and cost",
+        "ja": "M11-11 運勢占いのウィンドウと消費コストを検証"
+      },
+      "promptSha256": "926f50e2a4e7ab8d4a0cf5e60a66b44ccdda043261d3e824147762e7346c8de9",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-11/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-12": {
+      "title": {
+        "zh": "M11-12 核查 LootBox/Bundle 配置并测试可用项",
+        "en": "M11-12 Check LootBox/Bundle settings and test available entries",
+        "ja": "M11-12 LootBox/Bundleの設定を確認し、利用可能な項目をテスト"
+      },
+      "promptSha256": "22bc87d0a75304e9ec358305e8cdcd8cb28ed4ccba69d6311f4b59b87d23af0d",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-12/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m11-13": {
+      "title": {
+        "zh": "M11-13 归档 M11 报告",
+        "en": "M11-13 Archive the M11 report",
+        "ja": "M11-13 M11レポートを保管"
+      },
+      "promptSha256": "c04e525ff31bea80bdf18f5da609a37bc8104f0a0a308555951dbff42fce83a5",
+      "report": "reports/zircon/m11/2026-12-21-zircon-m11-13/README.md",
+      "card": "M11"
+    },
+    "zircon-accept-m12-01": {
+      "title": {
+        "zh": "M12-01 核对挖矿钓鱼、伴侣坐骑、副本配置",
+        "en": "M12-01 Check mining, fishing, companion, mount and instance settings",
+        "ja": "M12-01 採掘・釣り・ペット・騎乗動物・インスタンスの設定を確認"
+      },
+      "promptSha256": "61fc7603f9d58848dc1079f7d779cc91520d36929976a56104905dfa11241a4d",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-01/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-02": {
+      "title": {
+        "zh": "M12-02 验证装备矿锄挖矿产出和未装备拒绝",
+        "en": "M12-02 Verify mining yields with a pickaxe equipped and rejection without one",
+        "ja": "M12-02 つるはし装備時の採掘成果と未装備時の採掘拒否を検証"
+      },
+      "promptSha256": "d21ee61b39c07efef97f062283b11a21f0d3a02152a1fd6490a8357e87ed47ea",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-02/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-03": {
+      "title": {
+        "zh": "M12-03 核查鱼竿鱼饵与钓鱼可用性/已知限制",
+        "en": "M12-03 Check rods, bait, fishing availability and known limitations",
+        "ja": "M12-03 釣り竿・餌・釣りの可否と既知の制約を確認"
+      },
+      "promptSha256": "c420ed884bfef925c2f016a46e2e8f2f0ed874cd34722b74b87df9191bb89280",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-03/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-04": {
+      "title": {
+        "zh": "M12-04 验证伴侣领养和召唤双端可见",
+        "en": "M12-04 Verify companion adoption and summoning are visible on both clients",
+        "ja": "M12-04 ペットの迎え入れと召喚が両クライアントに反映されることを検証"
+      },
+      "promptSha256": "9e8733a460b0bde38bde031168958b64959a3a49dc82fe86c94a76cdb485358d",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-04/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-05": {
+      "title": {
+        "zh": "M12-05 验证伴侣包裹存取和重登持久化",
+        "en": "M12-05 Verify companion inventory deposits, withdrawals and persistence after relogging",
+        "ja": "M12-05 ペットのバッグへの出し入れと再ログイン後の内容保持を検証"
+      },
+      "promptSha256": "0476ca1abba8d642139db2e6431873225fc1689ab8b32507d8688d23a378ec99",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-05/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-06": {
+      "title": {
+        "zh": "M12-06 验证伴侣拾取过滤、喂食和升级",
+        "en": "M12-06 Verify companion loot filters, feeding and leveling",
+        "ja": "M12-06 ペットの拾得フィルター・餌やり・レベルアップを検証"
+      },
+      "promptSha256": "01b95a2559888bfe225a69a63df23293ce9058205fd3a12805c7d140f996264b",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-06/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-07": {
+      "title": {
+        "zh": "M12-07 核查买马商缺失已知限制",
+        "en": "M12-07 Confirm the known issue of the missing horse vendor",
+        "ja": "M12-07 馬の販売NPCが不在という既知の制約を確認"
+      },
+      "promptSha256": "bce1acd029efb0545fc7e02029a280088015d736f2bf615ee522b16da0d1500f",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-07/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-08": {
+      "title": {
+        "zh": "M12-08 验证上马下马、速度和双端外观",
+        "en": "M12-08 Verify mounting, dismounting, speed and appearance on both clients",
+        "ja": "M12-08 乗馬・下馬・移動速度と両クライアントでの外見を検証"
+      },
+      "promptSha256": "52ab704728b96179f766be1ef354b27ea46e2fd5e766a75b5a273af63b675607",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-08/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-09": {
+      "title": {
+        "zh": "M12-09 验证禁骑区域和骑马战斗规则",
+        "en": "M12-09 Verify no-mount zones and mounted combat rules",
+        "ja": "M12-09 騎乗禁止エリアと騎乗戦闘のルールを検証"
+      },
+      "promptSha256": "ce8c7a1ed3eec802dc8d8db24c9fcca799f2fbdf3ec22581dec2c4758d3aa0cf",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-09/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-10": {
+      "title": {
+        "zh": "M12-10 验证副本列表、组队进入和计时器",
+        "en": "M12-10 Verify the instance list, party entry and timer",
+        "ja": "M12-10 インスタンス一覧・パーティーでの入場・タイマーを検証"
+      },
+      "promptSha256": "071b33b2a355afb067c442f4a954ab9d8b7b3ce952f1cf98d1e4c622692bdecb",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-10/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-11": {
+      "title": {
+        "zh": "M12-11 核查无副本配置的安全表现",
+        "en": "M12-11 Check safe handling when no instances are configured",
+        "ja": "M12-11 インスタンス未設定時に安全に動作することを確認"
+      },
+      "promptSha256": "b1fbb588446ddb11809f3ca7bcdc9bdb81815b44f813f986c7b546a44bcd10cd",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-11/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-12": {
+      "title": {
+        "zh": "M12-12 核查 Crafting 前端缺口并记已知限制",
+        "en": "M12-12 Check for missing Crafting UI features and document known limitations",
+        "ja": "M12-12 CraftingのUIで未実装の機能を確認し、既知の制約として記録"
+      },
+      "promptSha256": "60f7f08ed50971c421aa2498aaa7d80308591c40235e3a30cd9993e3fff4d0ce",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-12/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-13": {
+      "title": {
+        "zh": "M12-13 启动 8 BotRunner 并核对行为计数",
+        "en": "M12-13 Start 8 BotRunner instances and check action counts",
+        "ja": "M12-13 BotRunnerを8つ起動し、行動回数を確認"
+      },
+      "promptSha256": "c5952b4bf1063865205ac5f77c58c3195e25f65a56812d16f536299bb9fdc9e6",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-13/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-14": {
+      "title": {
+        "zh": "M12-14 执行双客户端与机器人 15 分钟并发长稳",
+        "en": "M12-14 Run a 15-minute stability test with two clients and bots running concurrently",
+        "ja": "M12-14 クライアント2台とボットの同時稼働で15分間の安定性テストを実施"
+      },
+      "promptSha256": "c7415f96c75ef579c77304648861476b728326f2f56e2879883ab94d90e0f07f",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-14/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-15": {
+      "title": {
+        "zh": "M12-15 重登核对并发期间交易邮件资产",
+        "en": "M12-15 Relog and reconcile assets traded or mailed during the concurrency test",
+        "ja": "M12-15 再ログインし、同時稼働中に取引・メールでやり取りした資産を照合"
+      },
+      "promptSha256": "a2d7b97e2327b3b10b4357f89044621b640a2f64649560f1069f206c83f1d2c8",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-15/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m12-16": {
+      "title": {
+        "zh": "M12-16 归档 M12 压测报告",
+        "en": "M12-16 Archive the M12 stress test report",
+        "ja": "M12-16 M12負荷テストレポートを保管"
+      },
+      "promptSha256": "cbc727c7c37629ff31e7c1eeb0db2c34ed06709108811a2ef29f6ff5975236d3",
+      "report": "reports/zircon/m12/2026-12-21-zircon-m12-16/README.md",
+      "card": "M12"
+    },
+    "zircon-accept-m13-01": {
+      "title": {
+        "zh": "M13-01 运行 HUD UI audit 并整理异常清单",
+        "en": "M13-01 Run the HUD UI audit and list issues",
+        "ja": "M13-01 HUDのUI監査を実行し、問題点を一覧化"
+      },
+      "promptSha256": "b1cb098961e43a9dfb3225f2884a0cdc8bfb11b8589daac99b4df62769c0283c",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-01/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-02": {
+      "title": {
+        "zh": "M13-02 实点 HUD 状态/背包/技能/组队/行会入口",
+        "en": "M13-02 Click the HUD buttons for Status, Inventory, Skills, Party and Guild",
+        "ja": "M13-02 HUDのステータス・バッグ・スキル・パーティー・ギルドの各ボタンをクリック"
+      },
+      "promptSha256": "dce2cd4370fe499c0f587800f4e24beb4d3e5e020ab4149e307a2dda3b42d633",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-02/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-03": {
+      "title": {
+        "zh": "M13-03 实点通信/任务/地图/商城/排行入口",
+        "en": "M13-03 Click the buttons for Communication, Quests, Map, Shop and Rankings",
+        "ja": "M13-03 通信・クエスト・マップ・ショップ・ランキングの各ボタンをクリック"
+      },
+      "promptSha256": "320d5c737e9bb2418980b079cd98458e89b65b814ba225b45aff7fca6858ecb5",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-03/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-04": {
+      "title": {
+        "zh": "M13-04 实点设置/帮助/菜单/注销入口",
+        "en": "M13-04 Click the Settings, Help, Menu and Log Out buttons",
+        "ja": "M13-04 設定・ヘルプ・メニュー・ログアウトの各ボタンをクリック"
+      },
+      "promptSha256": "ef43d33665f85c98bbe73cc316ad0a764aa1a84e369318b73eb6f61cc565963c",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-04/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-05": {
+      "title": {
+        "zh": "M13-05 复核关闭按钮、Z-order 和灰块问题",
+        "en": "M13-05 Recheck close buttons, Z-order and gray block artifacts",
+        "ja": "M13-05 閉じるボタン・Zオーダー・灰色のブロックが表示される問題を再確認"
+      },
+      "promptSha256": "3d1b107f358ad1247259645684d3b3ff06dd694b170c4ffe0a8491870ac2355c",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-05/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-06": {
+      "title": {
+        "zh": "M13-06 操作 ConfigDialog 画面与游戏开关",
+        "en": "M13-06 Test graphics and gameplay toggles in ConfigDialog",
+        "ja": "M13-06 ConfigDialogの画面・ゲーム設定をオン／オフ"
+      },
+      "promptSha256": "16a7164887b585ea73e5aeae61ba580d1ba86ecb1ff9331b394e48dba413e873",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-06/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-07": {
+      "title": {
+        "zh": "M13-07 操作 ConfigDialog 声音开关与音量",
+        "en": "M13-07 Test sound toggles and volume controls in ConfigDialog",
+        "ja": "M13-07 ConfigDialogでサウンドのオン／オフと音量調整をテスト"
+      },
+      "promptSha256": "a42ac76938ac123a0f8e6d879771bc2ae9cb0a6138949e3b06b3129c0927ce90",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-07/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-08": {
+      "title": {
+        "zh": "M13-08 修改 KeyBind 并验证新键位",
+        "en": "M13-08 Change KeyBind settings and verify the new bindings",
+        "ja": "M13-08 KeyBindを変更し、新しいキー割り当てを検証"
+      },
+      "promptSha256": "3683d60b225cc8f748b72a1f98bbd8da9fe1f51893fddd553cb06d98ea68547f",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-08/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-09": {
+      "title": {
+        "zh": "M13-09 完全退出重启核对设置持久化",
+        "en": "M13-09 Quit completely and restart to check saved settings",
+        "ja": "M13-09 ゲームを完全に終了し、再起動後も設定が保持されることを確認"
+      },
+      "promptSha256": "584170945de567bcd89e582639e2fb95486ccc43edfba90cfe3abc02b11fb7dc",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-09/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-10": {
+      "title": {
+        "zh": "M13-10 核对角色面板全部页签",
+        "en": "M13-10 Check every tab in the character panel",
+        "ja": "M13-10 キャラクター画面の全タブを確認"
+      },
+      "promptSha256": "a1c1a9350602cc62d2ec9f580474265f7181110adfcb9745d3ef31d0232e87f2",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-10/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-11": {
+      "title": {
+        "zh": "M13-11 核对 Tooltip 与装备对比边界",
+        "en": "M13-11 Check edge cases for tooltips and gear comparisons",
+        "ja": "M13-11 ツールチップと装備比較の境界条件を確認"
+      },
+      "promptSha256": "cee710dc3131435c442e43029e77584c6f0a11a70c86e23abf4eef7219c516fd",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-11/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-12": {
+      "title": {
+        "zh": "M13-12 核对多窗口置顶、拖动和滚动",
+        "en": "M13-12 Check bringing windows to the front, dragging and scrolling with multiple windows open",
+        "ja": "M13-12 複数ウィンドウでの最前面表示・ドラッグ・スクロールを確認"
+      },
+      "promptSha256": "8988a8456cdb303998090cd6b0809d744c1feefa1e93078ed655a8e329940fb1",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-12/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-13": {
+      "title": {
+        "zh": "M13-13 核对窗口点击不穿透与 ESC/聊天焦点",
+        "en": "M13-13 Check that windows block click-through and verify Esc and chat focus behavior",
+        "ja": "M13-13 クリックが背後の画面に伝わらないことと、Escキー・チャットのフォーカス動作を確認"
+      },
+      "promptSha256": "45746cc860131a7d11859abb7bc4b25aa699fea2432301b3ba177e0dcf9058c3",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-13/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-14": {
+      "title": {
+        "zh": "M13-14 核对帮助菜单货币过滤聊天设置控件",
+        "en": "M13-14 Check controls for Help, Menu, Currency, Filters and Chat Settings",
+        "ja": "M13-14 ヘルプ・メニュー・通貨・フィルター・チャット設定の操作項目を確認"
+      },
+      "promptSha256": "e07a5a98d131bf767a5940ba0e507efa76498e6d1470ed39c911f36401b946b6",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-14/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-15": {
+      "title": {
+        "zh": "M13-15 实测 1280x720 布局和热区",
+        "en": "M13-15 Test layout and hit areas at 1280x720",
+        "ja": "M13-15 1280x720でレイアウトとクリック判定範囲を実測"
+      },
+      "promptSha256": "5fcf9e44b36d902c214e233c81a5f175369be16789cdf5ed9c0dac6c49f0755c",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-15/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-16": {
+      "title": {
+        "zh": "M13-16 实测 1920x1080 布局和热区",
+        "en": "M13-16 Test layout and hit areas at 1920x1080",
+        "ja": "M13-16 1920x1080でレイアウトとクリック判定範囲を実測"
+      },
+      "promptSha256": "ede2e4d4534e4de81f07185a6f4d70f6041b126010d058acfb89204afd6fa9f3",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-16/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-17": {
+      "title": {
+        "zh": "M13-17 实测 UI_SCALE=2 的 2560x1440 布局",
+        "en": "M13-17 Test the 2560x1440 layout with UI_SCALE=2",
+        "ja": "M13-17 UI_SCALE=2で2560x1440のレイアウトを実測"
+      },
+      "promptSha256": "50ab28dc6caa9c27cdfd0ef71e8100f09e4aece4e7717fed6dbb9b725248a844",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-17/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-18": {
+      "title": {
+        "zh": "M13-18 核对登录选角地图 BGM 切换",
+        "en": "M13-18 Check BGM transitions between login, character selection and maps",
+        "ja": "M13-18 ログイン・キャラクター選択・マップ間のBGM切り替えを確認"
+      },
+      "promptSha256": "3259e76c56d14d06953cbb6f316ea6671c40f8d74899f0c66dcbc89715c1b404",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-18/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-19": {
+      "title": {
+        "zh": "M13-19 核对普攻技能受击死亡拾取 UI 音效",
+        "en": "M13-19 Check sound effects for basic attacks, skills, taking hits, death, looting and UI actions",
+        "ja": "M13-19 通常攻撃・スキル・被弾・死亡・アイテム拾得・UI操作の効果音を確認"
+      },
+      "promptSha256": "78f9135648af0a4dda65e0282dd6c872c133f5b0cb69e1be1708338efe193da2",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-19/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-20": {
+      "title": {
+        "zh": "M13-20 核对暗图照明火把和天气层",
+        "en": "M13-20 Check dark-map lighting, torches and weather overlays",
+        "ja": "M13-20 暗いマップの照明・たいまつ・天候レイヤーを確認"
+      },
+      "promptSha256": "d20ad7f766fa256393fc0c9fb5f4e918209c840aa7dd89e725251d7148369866",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-20/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m13-21": {
+      "title": {
+        "zh": "M13-21 归档 M13 控件台账",
+        "en": "M13-21 Archive the M13 UI control inventory",
+        "ja": "M13-21 M13のUIコントロール台帳を保管"
+      },
+      "promptSha256": "74e7542237f96791b6ab36d88b06e5a101da656475848efe62da21fc7f650db7",
+      "report": "reports/zircon/m13/2026-12-21-zircon-m13-21/README.md",
+      "card": "M13"
+    },
+    "zircon-accept-m14-01": {
+      "title": {
+        "zh": "M14-01 运行 NPC 摆放健康检查",
+        "en": "M14-01 Run NPC placement checks",
+        "ja": "M14-01 NPCの配置を一括チェック"
+      },
+      "promptSha256": "b025288e8ed53d68a045cf0f678e25c12d42ea8bf018106d8ba66756f7d4fd5a",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-01/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-02": {
+      "title": {
+        "zh": "M14-02 生成 230 NPC 分类与位置清单",
+        "en": "M14-02 List all 230 NPCs by category and location",
+        "ja": "M14-02 全230体のNPCの分類・配置場所を一覧化"
+      },
+      "promptSha256": "cfb55cd5eb3c75a176e3a348dcb1a750c81f852a6c84b887424d3599292ee650",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-02/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-03": {
+      "title": {
+        "zh": "M14-03 扫描 NPC 对话空文本和模板变量",
+        "en": "M14-03 Scan NPC dialogue for blank text and template variables",
+        "ja": "M14-03 NPCの会話文の空欄とテンプレート変数を検出"
+      },
+      "promptSha256": "ed9beee17baf178af651aa090ae10d988db07363b29238b91e2ba3eb2657df37",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-03/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-04": {
+      "title": {
+        "zh": "M14-04 扫描残留语言乱码和文本溢出",
+        "en": "M14-04 Scan for untranslated text, garbled characters and text overflow",
+        "ja": "M14-04 未翻訳の文言・文字化け・表示枠からのはみ出しを検出"
+      },
+      "promptSha256": "f1f2e109eb068d422b4b32e5a8009008ca893d5d82b5be2ed347ce4bbcbd2336",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-04/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-05": {
+      "title": {
+        "zh": "M14-05 扫描子链接死链/死循环/关闭按钮",
+        "en": "M14-05 Check dialogue branches for broken links, endless loops and close buttons",
+        "ja": "M14-05 会話の分岐先でリンク切れ・無限ループ・閉じるボタンを確認"
+      },
+      "promptSha256": "6b5eccf366d35df5f7b38c8e4a534ae9aaf66c0c56f6e1f43837b7d91c72447d",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-05/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-06": {
+      "title": {
+        "zh": "M14-06 区分已知缺脚本与新增 BUG",
+        "en": "M14-06 Separate known missing scripts from new bugs",
+        "ja": "M14-06 既知のスクリプト欠落と新規不具合を切り分け"
+      },
+      "promptSha256": "88c15c6eec695ba6a2c7cecd3bbf18c0f848fa22bc3b6e51d4ed47a386727b7f",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-06/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-07": {
+      "title": {
+        "zh": "M14-07 实测药店和杂货店买卖翻页",
+        "en": "M14-07 Test buying, selling and paging at potion and general stores",
+        "ja": "M14-07 薬屋と雑貨屋で売買とページ切り替えを実機検証"
+      },
+      "promptSha256": "fd3b29ae4579548fd5541818fc815bc69d7825413a999b8cb560b52d59d76e90",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-07/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-08": {
+      "title": {
+        "zh": "M14-08 实测武器防具首饰购买出售修理",
+        "en": "M14-08 Test buying, selling and repairing weapons, armor and accessories",
+        "ja": "M14-08 武器・防具・アクセサリーの売買と修理を実機検証"
+      },
+      "promptSha256": "d80358e7c649e296800229aae8cf71f8c5c9c80cc3ca68af2fd4053a424b254f",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-08/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-09": {
+      "title": {
+        "zh": "M14-09 实测仓库存取金币和物品",
+        "en": "M14-09 Test depositing and withdrawing gold and items at the warehouse",
+        "ja": "M14-09 倉庫でゴールドとアイテムの出し入れを実機検証"
+      },
+      "promptSha256": "fcf03bd96ec2621426030932cf3ec69583b556d8b971183d2d05adcd6d2c77c9",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-09/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-10": {
+      "title": {
+        "zh": "M14-10 实测传送 NPC 收费取消和金币不足",
+        "en": "M14-10 Test teleport NPC fees, cancellation and insufficient gold",
+        "ja": "M14-10 転送NPCの料金・キャンセル・ゴールド不足時の挙動を実機検証"
+      },
+      "promptSha256": "6196f1969675e0589f761c3b0a3bad8825dac6fb19e590f63d223e89a5c47944",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-10/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-11": {
+      "title": {
+        "zh": "M14-11 实测书店修炼和学习门槛",
+        "en": "M14-11 Test training and skill learning requirements at the bookstore",
+        "ja": "M14-11 書店で修練とスキル習得の条件を実機検証"
+      },
+      "promptSha256": "c99d93b9273c8f6392c093f212364b99f4f24517dd67ceaa0c7ae7e7b8359863",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-11/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-12": {
+      "title": {
+        "zh": "M14-12 实测任务 NPC 接取提交",
+        "en": "M14-12 Test accepting and turning in quests at quest NPCs",
+        "ja": "M14-12 クエストNPCで受注と完了報告を実機検証"
+      },
+      "promptSha256": "1da96f13b00d49009b28a1b2be06b7b79782293328b73d29b6ea00dbc156531b",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-12/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-13": {
+      "title": {
+        "zh": "M14-13 实测管理 NPC 行会婚姻入口",
+        "en": "M14-13 Test access to guild and marriage menus via admin NPCs",
+        "ja": "M14-13 管理NPCからギルド・結婚メニューを開けるか実機検証"
+      },
+      "promptSha256": "ebb3a66d8a184d4cc0862c4bc7a201be2cd430ceb20ff08381bf77108e422b82",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-13/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-14": {
+      "title": {
+        "zh": "M14-14 实测宠物 NPC 领养入口",
+        "en": "M14-14 Test access to pet adoption via the pet NPC",
+        "ja": "M14-14 ペットNPCからペットの引き取り画面を開けるか実機検証"
+      },
+      "promptSha256": "f8ddced3e171a09ca798048c58aa4230d98fa97134fa8bdb2bd5537c0f367179",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-14/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-15": {
+      "title": {
+        "zh": "M14-15 实测收购肉店估价买卖",
+        "en": "M14-15 Test appraisals and trading at item buyers and butcher shops",
+        "ja": "M14-15 買取商と肉屋で査定と売買を実機検証"
+      },
+      "promptSha256": "1ce7ce02194a9817b8bb8aacf89c8b3d57d0b21442cbe1093c39a3b281d9560e",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-15/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-16": {
+      "title": {
+        "zh": "M14-16 实测特殊公告 NPC 精炼铸造寄售入口",
+        "en": "M14-16 Test access to refining, forging and consignment via special and announcement NPCs",
+        "ja": "M14-16 特殊NPC・告知NPCから精錬・鋳造・委託販売メニューを開けるか実機検証"
+      },
+      "promptSha256": "86ad1b2ffe21511bec3daa7eb9a32a485e44da1ec0ac8dcad269582ecb94818d",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-16/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-17": {
+      "title": {
+        "zh": "M14-17 验证远距离 NPC 操作拒绝",
+        "en": "M14-17 Verify that out-of-range NPC interactions are rejected",
+        "ja": "M14-17 範囲外からのNPC操作が拒否されることを確認"
+      },
+      "promptSha256": "3325861171a667da4b9cdaec29fd5856e923f4397ab64330200a05b9b10f827d",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-17/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-18": {
+      "title": {
+        "zh": "M14-18 验证关闭/取消不穿透移动",
+        "en": "M14-18 Verify that Close and Cancel clicks do not move the character",
+        "ja": "M14-18 「閉じる」「キャンセル」のクリックが背後のマップに通って移動しないことを確認"
+      },
+      "promptSha256": "290515b99d91f2e6048d58d3e0615d602113a4a6181d7e251627ed711cd71310",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-18/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-19": {
+      "title": {
+        "zh": "M14-19 抽查十件商品价格与实际扣款入账",
+        "en": "M14-19 Spot-check listed prices against actual gold debits and credits for 10 items",
+        "ja": "M14-19 商品10点の表示価格と実際のゴールド増減額を照合"
+      },
+      "promptSha256": "791d26e3aeb44a855422ab790e2c50278eb88d46b7a83c556f87d9f95ceea3ef",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-19/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m14-20": {
+      "title": {
+        "zh": "M14-20 归档 M14 全量表",
+        "en": "M14-20 Archive the complete M14 results table",
+        "ja": "M14-20 M14の全件結果表を保存"
+      },
+      "promptSha256": "f714ce9c955e18f03487a4208e9669aa11413452cd86dc8931cbb74cbe586ab7",
+      "report": "reports/zircon/m14/2026-12-21-zircon-m14-20/README.md",
+      "card": "M14"
+    },
+    "zircon-accept-m15-01": {
+      "title": {
+        "zh": "M15-01 核对 BaseStat/ExperienceList/倍率配置",
+        "en": "M15-01 Check BaseStat, ExperienceList and multiplier settings",
+        "ja": "M15-01 BaseStat・ExperienceList・各種倍率の設定を確認"
+      },
+      "promptSha256": "f37bfdc0eb0b6e3b543186c04d0adec799c03564533183f7574a11f79c1556ad",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-01/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-02": {
+      "title": {
+        "zh": "M15-02 对账战士多等级裸装属性",
+        "en": "M15-02 Cross-check unequipped Warrior stats at multiple levels",
+        "ja": "M15-02 複数レベルで戦士の装備なしのステータスを照合"
+      },
+      "promptSha256": "a1a98453424ed1fb19cc40f7484095a4f7f92eefa1c526dfec2e39c8d76d6223",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-02/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-03": {
+      "title": {
+        "zh": "M15-03 对账法师多等级裸装属性",
+        "en": "M15-03 Cross-check unequipped Wizard stats at multiple levels",
+        "ja": "M15-03 複数レベルで魔法使いの装備なしのステータスを照合"
+      },
+      "promptSha256": "50805412b2c4340f3fdb3dbeb07edc126898148a765721b7ca7cb8be6d4c0a1a",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-03/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-04": {
+      "title": {
+        "zh": "M15-04 对账道士多等级裸装属性",
+        "en": "M15-04 Cross-check unequipped Taoist stats at multiple levels",
+        "ja": "M15-04 複数レベルで道士の装備なしのステータスを照合"
+      },
+      "promptSha256": "1a673a2932ef8b9edaf0a1c5b5fffabf16c281c3e758f491fbeeb6e048653130",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-04/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-05": {
+      "title": {
+        "zh": "M15-05 核对 91 级以上 90 级封顶与负重",
+        "en": "M15-05 Check the level 90 stat cap and carrying capacity at level 91 and above",
+        "ja": "M15-05 Lv91以上でのステータスのLv90上限と所持重量上限を確認"
+      },
+      "promptSha256": "917f1265f014e2e200cef6bb66c719aecc2160a65e79df2dfc7ca376f8cb7cfc",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-05/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-06": {
+      "title": {
+        "zh": "M15-06 验证普通装备与极品词条加成回退",
+        "en": "M15-06 Verify that standard gear and bonus affix effects revert on unequip",
+        "ja": "M15-06 装備を外すと通常装備とレア追加オプションの補正が解除されることを確認"
+      },
+      "promptSha256": "645c1dd6d9c3bbb8a261049d9eab18fc734c89e3250f64b9785a8510bb0f5715",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-06/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-07": {
+      "title": {
+        "zh": "M15-07 验证五套有效套装触发与拆件失效",
+        "en": "M15-07 Verify that five gear sets grant bonuses and lose them when a piece is removed",
+        "ja": "M15-07 装備5セットでセット効果の発動と1部位を外した際の解除を確認"
+      },
+      "promptSha256": "2c1520597d0a4188bc235c43d153f48a0d87be3726b4d28a60c60ac11173e24a",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-07/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-08": {
+      "title": {
+        "zh": "M15-08 验证道士/法师 Buff 属性叠加和移除",
+        "en": "M15-08 Verify stat buff stacking and removal for Taoists and Wizards",
+        "ja": "M15-08 道士・魔法使いのステータスバフの重複と解除を確認"
+      },
+      "promptSha256": "b6ae96c6a91478acfc57df0f8bc481615eb6ba55a67ab00102f9dd1cd300b770",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-08/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-09": {
+      "title": {
+        "zh": "M15-09 验证 Discipline/Fame/Hermit 加点与持久化",
+        "en": "M15-09 Verify point allocation and persistence for Discipline, Fame and Hermit",
+        "ja": "M15-09 Discipline・Fame・Hermitのポイント振り分けと保存を確認"
+      },
+      "promptSha256": "2849d41bb8ba6a5adab4099526cb84c7d1d4f6b46a068404f775f1b7024c1804",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-09/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-10": {
+      "title": {
+        "zh": "M15-10 采样物理 DC/AC 伤害和未命中",
+        "en": "M15-10 Sample physical damage and misses across DC/AC values",
+        "ja": "M15-10 DC・AC別に物理ダメージとミスをサンプリング"
+      },
+      "promptSha256": "39d6cedac07cce1451ed57b98e0e8a0b5e515a800e0a0ac21a740abff71ac7d7",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-10/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-11": {
+      "title": {
+        "zh": "M15-11 采样法师 MC 技能伤害和蓝耗",
+        "en": "M15-11 Sample Wizard skill damage and MP costs across MC values",
+        "ja": "M15-11 MC別に魔法使いのスキルダメージと消費MPをサンプリング"
+      },
+      "promptSha256": "df2ea84dc4f5b590003cea587785f35abc66ae7232fc75042fbfe691c513ea55",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-11/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-12": {
+      "title": {
+        "zh": "M15-12 采样道士 SC 灵魂火符伤害",
+        "en": "M15-12 Sample Taoist Soul Fire Ball damage across SC values",
+        "ja": "M15-12 SC別に道士の霊魂火符のダメージをサンプリング"
+      },
+      "promptSha256": "137416a6226d58f8494cf8c87f236939b0721701df816eb3108d7258f7ec75dc",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-12/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-13": {
+      "title": {
+        "zh": "M15-13 采样七元素弱强属性与亲和道具",
+        "en": "M15-13 Sample weaknesses, resistances and affinity items for all seven elements",
+        "ja": "M15-13 全7属性の弱点・耐性と属性親和アイテムを抽出検証"
+      },
+      "promptSha256": "88875c6d0636939a805623a382db4e195cfaa82ce8bdaa5fa49c8239fc99a51f",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-13/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-14": {
+      "title": {
+        "zh": "M15-14 核对药水回血回蓝、毒和火墙持续伤害",
+        "en": "M15-14 Check potion HP/MP recovery and damage over time from poison and Fire Wall",
+        "ja": "M15-14 ポーションのHP・MP回復量と毒・火壁の継続ダメージを確認"
+      },
+      "promptSha256": "34fcbefb38891e97f7903d1ad2a14bcd46be409dea7a97062fd1f7f38fd55185",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-14/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-15": {
+      "title": {
+        "zh": "M15-15 核对装备耐久损耗和 0 耐久警告",
+        "en": "M15-15 Check gear durability loss and the zero-durability warning",
+        "ja": "M15-15 装備の耐久度低下と耐久度ゼロ時の警告を確認"
+      },
+      "promptSha256": "ddb8f84f8629b5f1d5aae9486653bec0da7fbd1f051e21b2b3b016f1c5eec942",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-15/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-16": {
+      "title": {
+        "zh": "M15-16 核对同级/越级/低级怪经验",
+        "en": "M15-16 Check XP from monsters at, above and below the player's level",
+        "ja": "M15-16 同格・格上・格下のモンスターから得られる経験値を確認"
+      },
+      "promptSha256": "715ea6dee9580a53bc41c802983851ac8fa755a29e195ac0071ee7f6236b2a8e",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-16/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-17": {
+      "title": {
+        "zh": "M15-17 核对经验令牌或 Buff 加成",
+        "en": "M15-17 Check XP bonuses from tokens or buffs",
+        "ja": "M15-17 経験値トークンやバフによる経験値ボーナスを確認"
+      },
+      "promptSha256": "d43d6080fd4b30050c311478ceae0c04d183dd6cd0b97e757ba3298fe1297891",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-17/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-18": {
+      "title": {
+        "zh": "M15-18 核对组队经验分配",
+        "en": "M15-18 Check party XP distribution",
+        "ja": "M15-18 パーティー内の経験値分配を確認"
+      },
+      "promptSha256": "787b9c605f03b47c7eaf7f89d39a1ec7336f418391d1301db415702f4b50eabc",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-18/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-19": {
+      "title": {
+        "zh": "M15-19 记录四档掉率配置和新手怪样本",
+        "en": "M15-19 Record all four drop rate settings and starter monster samples",
+        "ja": "M15-19 ドロップ率の4段階の設定と初心者向けモンスターのサンプルを記録"
+      },
+      "promptSha256": "bfc337598856cbabea3ca1bb357a4c16bd20d70aa626072bcbaf231310cc35eb",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-19/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-20": {
+      "title": {
+        "zh": "M15-20 采样比奇野外和洞穴怪物掉落",
+        "en": "M15-20 Sample monster drops in the Bichon wilderness and caves",
+        "ja": "M15-20 比奇のフィールドと洞窟でモンスターのドロップをサンプリング"
+      },
+      "promptSha256": "7b65fa3a78b09c4c6b7da9dd2bc2d680884c745f6274d476b8da57bef630d8de",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-20/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-21": {
+      "title": {
+        "zh": "M15-21 采样精英/BOSS 掉落和极品词条",
+        "en": "M15-21 Sample elite and boss drops and rare bonus affixes",
+        "ja": "M15-21 エリート・ボスのドロップとレア追加オプションをサンプリング"
+      },
+      "promptSha256": "0ff359bc4b6c9d5bba117aa7f3fb55bb3158038ed21e2202457a926bc2d4f404",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-21/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-22": {
+      "title": {
+        "zh": "M15-22 核对任务物品掉落条件",
+        "en": "M15-22 Check quest item drop conditions",
+        "ja": "M15-22 クエストアイテムのドロップ条件を確認"
+      },
+      "promptSha256": "884c59466c243818ec63b57efb2b8573e538efe7601ce9c0eac649dd30627fba",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-22/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-23": {
+      "title": {
+        "zh": "M15-23 核查 EventInfo 并触发一条事件或记已知限制",
+        "en": "M15-23 Review EventInfo and trigger one event or document known limitations",
+        "ja": "M15-23 EventInfoを確認し、イベントを1件発生させるか既知の制約を記録"
+      },
+      "promptSha256": "52952461f9bd7c1c43387c871fbb7b96307f1612826b57f9d460e15e55f8c5e4",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-23/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m15-24": {
+      "title": {
+        "zh": "M15-24 归档 M15 数值报告",
+        "en": "M15-24 Archive the M15 game mechanics and balance report",
+        "ja": "M15-24 M15のゲーム内数値検証レポートを保存"
+      },
+      "promptSha256": "ef1daba5063188fd79884883bff1940d2d396d34d89c4c1c13e1b03cbfd68cbc",
+      "report": "reports/zircon/m15/2026-12-21-zircon-m15-24/README.md",
+      "card": "M15"
+    },
+    "zircon-accept-m16-01": {
+      "title": {
+        "zh": "M16-01 读取六类资料站 JSON 和 alignment 主数据",
+        "en": "M16-01 Load six categories of reference site JSON and the alignment master data",
+        "ja": "M16-01 攻略情報サイトの6分類のJSONとalignmentのマスターデータを読み込み"
+      },
+      "promptSha256": "9dba32251c4925a6f14164e508e781a930976b296267d3f8a1619281b7f58217",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-01/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-02": {
+      "title": {
+        "zh": "M16-02 对账 61 技能职业归属和技能书",
+        "en": "M16-02 Cross-check class assignments and skill books for 61 skills",
+        "ja": "M16-02 スキル61種の対応職業とスキルブックを照合"
+      },
+      "promptSha256": "478927e3761bb71e2f9030d6bc57dad4204ce5aebe350531e6b75de0b5b22c6a",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-02/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-03": {
+      "title": {
+        "zh": "M16-03 对账 366 单件物品索引、名称和属性",
+        "en": "M16-03 Cross-check indices, names and stats for 366 individual items",
+        "ja": "M16-03 アイテム366点のインデックス・名称・性能を個別に照合"
+      },
+      "promptSha256": "926946b36aadf9c3803a6d702b4039238ebfb64e024a79aa962a5380180cf9df",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-03/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-04": {
+      "title": {
+        "zh": "M16-04 对账 191 怪物映射、三种未映射怪和零刷怪清单",
+        "en": "M16-04 Cross-check 191 monster mappings, three unmapped types and the zero-spawn list",
+        "ja": "M16-04 モンスター191種の対応関係・未対応の3種・出現数ゼロの一覧を照合"
+      },
+      "promptSha256": "d786b4c9861f2a305dccd98261ca40330c27a289f39422236a7cf7c1a92c130c",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-04/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-05": {
+      "title": {
+        "zh": "M16-05 对账 24 任务、230 NPC 和 627 地图连接",
+        "en": "M16-05 Cross-check 24 quests, 230 NPCs and connections across 627 maps",
+        "ja": "M16-05 クエスト24件・NPC230体・マップ627枚の接続関係を照合"
+      },
+      "promptSha256": "f59cf9146f8d2472665690f4bc11146c81910f5029147b4e1485497c2282e4c0",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-05/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-06": {
+      "title": {
+        "zh": "M16-06 分流白名单外残留和 NEEDS_DB_DECISION",
+        "en": "M16-06 Triage non-allowlisted leftovers and NEEDS_DB_DECISION cases separately",
+        "ja": "M16-06 許可リスト外の残存データとNEEDS_DB_DECISION案件を分類"
+      },
+      "promptSha256": "4c888abd3c0822c1b84d6e01ab89f7d21fd08cf6cdfaf5118df8e60d023ee52a",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-06/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-07": {
+      "title": {
+        "zh": "M16-07 建立白名单物品产出图谱",
+        "en": "M16-07 Map acquisition sources for allowlisted items",
+        "ja": "M16-07 許可リスト内アイテムの入手経路図を作成"
+      },
+      "promptSha256": "f585a5e7d2a1176e2e3d4ed0b3707db812e881b4d5474173a62d78cb55333b90",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-07/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-08": {
+      "title": {
+        "zh": "M16-08 审计技能书掉落/书店可达性",
+        "en": "M16-08 Audit skill book availability from drops and bookstores",
+        "ja": "M16-08 ドロップと書店でのスキルブックの入手可否を調査"
+      },
+      "promptSha256": "7fae864c21e595923f2813a410c9536049d41a9795274b5dfae837d2709875b4",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-08/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-09": {
+      "title": {
+        "zh": "M16-09 审计装备饰品和消耗任务道具可获取性",
+        "en": "M16-09 Audit availability of gear, accessories, consumables and quest items",
+        "ja": "M16-09 装備・アクセサリー・消耗品・クエストアイテムの入手可否を調査"
+      },
+      "promptSha256": "5f5b36b03e4d9a9dc4a6680457e915e4e5d331acd8d9baa16d33e45240536412",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-09/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-10": {
+      "title": {
+        "zh": "M16-10 核对任务/矿产/钓鱼/商城/宝箱其它产出",
+        "en": "M16-10 Check other item sources: quests, mining, fishing, the cash shop and chests",
+        "ja": "M16-10 クエスト・採掘・釣り・課金ショップ・宝箱などの入手経路を確認"
+      },
+      "promptSha256": "32b770d17d9e3e204ac33f021ca7013b461d13a8fea9de9a8b71b519e2f8aaf8",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-10/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-11": {
+      "title": {
+        "zh": "M16-11 抽样 15 件物品技能书实机获取使用",
+        "en": "M16-11 Test obtaining and using 15 sample items and skill books in-game",
+        "ja": "M16-11 アイテムとスキルブックから計15点を抽出し、入手と使用を実機検証"
+      },
+      "promptSha256": "59460bf2934ae46c1d623bb51f3c94252faaba16f4960f5393080f884540ec41",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-11/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-12": {
+      "title": {
+        "zh": "M16-12 静态核查在刷怪物属性和掉落",
+        "en": "M16-12 Check stats and drops for monsters with active spawns in the game data",
+        "ja": "M16-12 出現設定のあるモンスターの能力値とドロップをデータ上で確認"
+      },
+      "promptSha256": "00e79365555407d458291c5bbecd47db8fbb116f2ec0140c7537ec77c71e10be",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-12/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-13": {
+      "title": {
+        "zh": "M16-13 实机抽查比奇银杏半兽地图刷怪",
+        "en": "M16-13 Spot-check spawns in-game on Bichon, Ginkgo and Orc maps",
+        "ja": "M16-13 比奇・銀杏・半獣の各マップでモンスターの出現を実機で抜き取り確認"
+      },
+      "promptSha256": "c1dc2a11dd8375ab8b31dc0aa73e6249cac9d1c24ed6450f474acd5ebae41853",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-13/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-14": {
+      "title": {
+        "zh": "M16-14 实机抽查废矿石阁沃玛祖玛地图刷怪",
+        "en": "M16-14 Spot-check spawns in-game on Deserted Mine, Stone Pavilion, Wooma and Zuma maps",
+        "ja": "M16-14 廃鉱・石閣・沃瑪・祖瑪の各マップでモンスターの出現を実機で抜き取り確認"
+      },
+      "promptSha256": "bd6a818eb7c17a3001b9f31a1633527c0d01279fdc0b42bc90b069091aa105ab",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-14/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-15": {
+      "title": {
+        "zh": "M16-15 实机抽查沙漠真天冰原地图刷怪",
+        "en": "M16-15 Spot-check spawns in-game on Desert, Zhen Tian and Ice Field maps",
+        "ja": "M16-15 砂漠・真天・氷原の各マップでモンスターの出現を実機で抜き取り確認"
+      },
+      "promptSha256": "60017cf37566f6fa867f3fc436b63d6e6353c0e5edeadc11cad1e554fd43ce5f",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-15/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-16": {
+      "title": {
+        "zh": "M16-16 记录卡墙怪、空图、外观血条音效异常",
+        "en": "M16-16 Log monsters stuck in walls, empty maps and issues with visuals, HP bars or sound effects",
+        "ja": "M16-16 壁に埋まったモンスター・空のマップ・外見やHPバー、効果音の異常を記録"
+      },
+      "promptSha256": "e801f790c243f7e92a1703f9e0e8085cc786aa06757a364a381df4929cc9bb88",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-16/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-17": {
+      "title": {
+        "zh": "M16-17 运行地图连通图审计",
+        "en": "M16-17 Run the map connectivity graph audit",
+        "ja": "M16-17 マップ接続グラフの監査を実行"
+      },
+      "promptSha256": "a815d79e7d4d3fd056f400421379360128208cf3fcb397869a5f9224a8e9215d",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-17/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-18": {
+      "title": {
+        "zh": "M16-18 分析不可达孤岛与单向陷阱",
+        "en": "M16-18 Analyze unreachable map clusters and one-way traps",
+        "ja": "M16-18 到達不能な孤立マップ群と一方通行で戻れなくなる箇所を分析"
+      },
+      "promptSha256": "b3f3011a7aec89a742e0e7ea69f6968bb2e5921e212b4885a0b2ef8e77fb1d6d",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-18/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-19": {
+      "title": {
+        "zh": "M16-19 核查高风险传送端点可站性",
+        "en": "M16-19 Check whether players can stand at high-risk teleport destinations",
+        "ja": "M16-19 高リスクの転送先にキャラクターが立てるか確認"
+      },
+      "promptSha256": "02743aaa947b0ce1dc61cf1e774d7eb4776c0a8010e89a9fd4cd9c917c04b508",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-19/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-20": {
+      "title": {
+        "zh": "M16-20 实机验证新发现传送门去回程",
+        "en": "M16-20 Test travel in both directions through newly discovered portals in-game",
+        "ja": "M16-20 新たに見つかったポータルの往路と復路を実機検証"
+      },
+      "promptSha256": "4dc3e3e0bcf61fc634f1b3f63b0713b2dbdde82ddcb7c0f6475100747fc0e937",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-20/README.md",
+      "card": "M16"
+    },
+    "zircon-accept-m16-21": {
+      "title": {
+        "zh": "M16-21 归档 M16 四张决策清单",
+        "en": "M16-21 Archive the four M16 decision lists",
+        "ja": "M16-21 M16の判断リスト4件を保存"
+      },
+      "promptSha256": "bb30b44a09c56ff2485aec1fefa2e9d90611a509986111f2b790c56048ce01a1",
+      "report": "reports/zircon/m16/2026-12-21-zircon-m16-21/README.md",
+      "card": "M16"
+    }
+  }
+}

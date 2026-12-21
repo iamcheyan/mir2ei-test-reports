@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "id": "zircon-game-acceptance",
+  "title": "Zircon 全系统游戏验收",
+  "summary": "按 goal-list M00–M16 推进 17 个游戏验收模块。正式进度看板尚未同步 M01 恢复报告；M01 有部分测试记录但仍未收口，后续模块尚无可核对的完成记录。",
+  "updatedAt": "2026-12-21T23:55:17+09:00",
+  "projects": [
+    {
+      "id": "zircon-full-game-acceptance",
+      "title": "Zircon 全系统游戏验收",
+      "summary": "覆盖隔离测试环境、账号移动、物品战斗、多人交互、社会经济系统、UI/NPC 专项及资料站和世界生态核验。",
+      "color": "blue",
+      "phases": [
+        {
+          "id": "zircon-wave-0-1",
+          "title": "Wave 0–1：环境与基础玩法",
+          "summary": "先建立隔离测试基线，再验收账号移动、物品装备和三职业战斗。",
+          "items": [
+            {
+              "id": "zircon-m00",
+              "title": "建立隔离测试服、可丢弃数据库副本和三职业普通账号联机基线",
+              "progress": 6,
+              "status": "blocked"
+            },
+            {
+              "id": "zircon-m01",
+              "title": "完成账号选角、移动与负重、地图门、地图界面、卷轴神石和重登验收",
+              "progress": 60,
+              "status": "blocked"
+            },
+            {
+              "id": "zircon-m02",
+              "title": "验收装备属性与外观、背包操作、地面掉落、商店修理、仓库和腰带",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m03",
+              "title": "验收三职业战斗与技能、道士召唤辅助、怪物 AI、死亡和复活",
+              "progress": 0,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "zircon-wave-2",
+          "title": "Wave 2：多人核心交互",
+          "summary": "在隔离普通账号之间验证社交、组队、交易安全和 PK 规则。",
+          "items": [
+            {
+              "id": "zircon-m04",
+              "title": "验收聊天频道、好友在线状态、黑名单和邮件附件持久化",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m05",
+              "title": "验收组队邀请与权限、LFG、协作打怪、治疗和经验共享",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m06",
+              "title": "验收面对面交易防骗解锁、资产守恒和异常条件拦截",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m07",
+              "title": "验收五种攻击模式、安全区保护、灰红名和守卫惩罚",
+              "progress": 0,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "zircon-wave-3",
+          "title": "Wave 3：社会经济与长稳玩法",
+          "summary": "覆盖异步经济、行会关系、进阶任务系统、生活玩法和并发稳定性。",
+          "items": [
+            {
+              "id": "zircon-m08",
+              "title": "验收寄售上架撤单、购买税费结算、商城购买和赠礼",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m09",
+              "title": "验收行会创建权限、行会仓库、行会战和沙巴克攻城",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m10",
+              "title": "验收婚姻绑定规则、外观、排行榜装备检视和观战",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m11",
+              "title": "验收任务追踪领奖、成就里程碑、精炼镶嵌和宝箱礼包",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m12",
+              "title": "验收挖矿钓鱼、伴侣坐骑、副本与机器人并发长稳",
+              "progress": 0,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "id": "zircon-wave-4",
+          "title": "Wave 4：全量专项与生态终审",
+          "summary": "对控件可用性、NPC 服务、核心数值和资料站白名单进行深度核验。",
+          "items": [
+            {
+              "id": "zircon-m13",
+              "title": "完成 HUD 与窗口交互、多分辨率缩放、设置持久化和音画检查",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m14",
+              "title": "扫描在用 NPC 对话脚本并实测主城核心服务与交易价格",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m15",
+              "title": "对账三职业成长属性、战斗元素公式、经验曲线和怪物爆率",
+              "progress": 0,
+              "status": "planned"
+            },
+            {
+              "id": "zircon-m16",
+              "title": "完成资料站与游戏数据对账、物品可获取性、刷怪和地图连通审计",
+              "progress": 0,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
