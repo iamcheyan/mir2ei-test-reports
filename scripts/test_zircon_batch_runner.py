@@ -43,6 +43,7 @@ class BrokerStateTests(unittest.TestCase):
   self.assertEqual(zbr.command_for({'id':'singleplayer-dev-checks','kind':'test','project':zbr.BATCHES['singleplayer-dev-checks'][1]})[1:3],['run','--project'])
   command=zbr.command_for({'id':'client-build','kind':'build','project':zbr.BATCHES['client-build'][1]})
   self.assertEqual(command[1:4],['build','Client/Client.csproj','-c'])
+  self.assertIn('-p:EnableWindowsTargeting=true',command)
   self.assertIn('-p:EnableWindowsTargeting=true',zbr.command_for({'id':'label-rendering-check-build','kind':'build','project':zbr.BATCHES['label-rendering-check-build'][1]}))
  def test_private_token_mode_is_enforced(self):
   p=pathlib.Path(self.tmp.name)/'token'; p.write_text('x'*48); p.chmod(0o644)

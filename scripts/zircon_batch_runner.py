@@ -76,8 +76,7 @@ def finish(db,d):
  db.execute('UPDATE jobs SET status=?,updated_at=?,exit_code=?,pi_exit_code=?,summary=?,result_hash=? WHERE id=?',(state,now(),d['exit_code'],d['pi_exit_code'],d['summary'],h,d['id'])); return True
 def command_for(j):
  if j['id'] not in BATCHES or BATCHES[j['id']]!=(j['kind'],j['project']): raise ValueError('not allow-listed')
- command=[DOTNET,'run','--project',j['project'],'-c','Release'] if j['kind']=='test' else [DOTNET,'build',j['project'],'-c','Release']
- if j['id'] in {'rendering-cache-check-build','label-rendering-check-build'}: command.append('-p:EnableWindowsTargeting=true')
+ command=[DOTNET,'run','--project',j['project'],'-c','Release'] if j['kind']=='test' else [DOTNET,'build',j['project'],'-c','Release','-p:EnableWindowsTargeting=true']
  return command
 def run_pi(j,timeout,worktree):
  head=subprocess.run(['git','rev-parse','--short=12','HEAD'],cwd=worktree,capture_output=True,text=True,check=True).stdout.strip()
